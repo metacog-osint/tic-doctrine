@@ -219,6 +219,24 @@ class Files(unittest.TestCase):
         self.assertEqual([(x["change"], x["id"]) for x in lines],
                          [("new", "p:a:1"), ("new", "p:a:2"), ("ended", "p:a:1")])
 
+    def test_a_late_run_for_a_closed_day_adds_to_it_and_loses_no_line(self):
+        """A run whose time falls on a day already closed (a feed built before midnight, logged after a later run
+        closed that day): its lines join the closed day, and the lines already there are kept."""
+        day1, day2 = datetime(2026, 11, 13, 23, 50, tzinfo=timezone.utc), datetime(2026, 11, 14, 0, 10, tzinfo=timezone.utc)
+        history.run(feed(item("p:a:1")), self.root, day1, health(day1, "src-a"))
+        history.run(feed(item("p:a:1"), item("p:a:2")), self.root, day2, health(day2, "src-a"))   # closes the 13th
+        late, day3 = datetime(2026, 11, 13, 23, 55, tzinfo=timezone.utc), datetime(2026, 11, 14, 1, 0, tzinfo=timezone.utc)
+        three = feed(item("p:a:1"), item("p:a:2"), item("p:a:3"))
+        history.run(three, self.root, late, health(late, "src-a"))                       # p:a:3 new, on the 13th
+        closed, plain = history.log_path(self.root, "2026-11-13", True), history.log_path(self.root, "2026-11-13")
+        self.assertFalse(plain.exists())                                  # no plain file left beside a closed day
+        self.assertEqual(closed.read_bytes()[4:8], b"\x00\x00\x00\x00")
+        history.run(three, self.root, day3, health(day3, "src-a"))                       # nothing new
+        self.assertFalse(plain.exists())
+        self.assertEqual([(x["change"], x["id"]) for x in history.read_days(self.root, "2026-11-13", "2026-11-13")],
+                         [("new", "p:a:1"), ("new", "p:a:3")])
+        self.assertEqual([x["id"] for x in history.read_days(self.root, "2026-11-14", "2026-11-14")], ["p:a:2"])
+
     def test_state_round_trip_one_item_per_line(self):
         history.run(feed(item("p:a:1"), item("p:a:2")), self.root, T0, health(T0, "src-a"))
         text = (self.root / "state.json").read_text(encoding="utf-8")
