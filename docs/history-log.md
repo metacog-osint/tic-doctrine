@@ -51,8 +51,9 @@ Because every line carries the full item, the log alone rebuilds the picture at 
 
 ## Files
 
-- `history/log/YYYY/MM/DD.jsonl`: today's lines. A day that has closed is gzipped once as `DD.jsonl.gz`, with no
-  timestamp in the gzip header, and never rewritten.
+- `history/log/YYYY/MM/DD.jsonl`: today's lines. A day that has closed is gzipped as `DD.jsonl.gz`, with no
+  timestamp in the gzip header. A late line for a day already closed (a run whose time falls on that day, logged after
+  a later run closed it) is added to the closed day, never written over it.
 - `history/state.json`: the items open after the last run, one per line, keyed by subject or id. From kit 0.6.0 it
   also holds `since` (the log's first run) and, per entry, `last_change` and `last_change_at` (when its state last
   moved, as the log saw it).
