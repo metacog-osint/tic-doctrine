@@ -512,6 +512,16 @@ class Edits(unittest.TestCase):
         self.assertEqual(l1, [])
         self.assertEqual(state["open"]["p:a:1"]["updates"], 0)
 
+    def test_an_items_own_health_check_time_is_no_edit(self):
+        a = item("p:a:1", title="Same", health={"state": "fresh", "days_behind": 1, "checked_at": "2026-11-14T01:00:00Z"})
+        b = item("p:a:1", title="Same", health={"state": "fresh", "days_behind": 1, "checked_at": "2026-11-14T03:00:00Z"})
+        c = item("p:a:1", title="Same", health={"state": "late", "days_behind": 3, "checked_at": "2026-11-14T05:00:00Z"})
+        state, (_, l1, l2) = self.runs(feed(a), feed(b), feed(c))
+        self.assertEqual(l1, [])
+        (x,) = l2
+        self.assertEqual(x["fields"], {"health": c["properties"]["health"]}, "the edit carries the item's whole health")
+        self.assertEqual(state["open"]["p:a:1"]["updates"], 1)
+
     def test_a_status_move_is_a_changed_line_only(self):
         _, (_, l1) = self.runs(feed(item("p:a:1", title="A")), feed(item("p:a:1", title="B", tier="anomaly")))
         self.assertEqual([x["change"] for x in l1], ["changed"])
