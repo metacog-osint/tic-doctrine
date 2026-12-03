@@ -558,6 +558,18 @@ class Edits(unittest.TestCase):
         self.assertEqual(lines, [])
         self.assertEqual(state["open"]["p:a:1"]["updates"], 0)
 
+    def test_a_filled_last_change_is_no_edit_on_the_next_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(3):
+                now = T0 + timedelta(hours=2 * i)
+                fd = feed(item("p:a:1", title="A"))
+                fd["features"][0]["properties"].pop("last_change", None)
+                fd["features"][0]["properties"].pop("last_change_at", None)
+                lines = history.run(fd, Path(tmp), now, health(now, "src-a"), fill=True, edits=True)
+                self.assertIn("last_change", fd["features"][0]["properties"])
+                self.assertEqual([x["change"] for x in lines], ["new"] if i == 0 else [])
+            self.assertEqual(history.load_state(Path(tmp))["open"]["p:a:1"]["updates"], 0)
+
     def test_the_command_line_option(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
