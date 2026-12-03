@@ -469,5 +469,110 @@ class FillLastChange(unittest.TestCase):
         self.assertEqual(history.run_time({"generated_at": "2026-11-19T00:00:00Z"}, wall), wall)
 
 
+
+class Edits(unittest.TestCase):
+    """Kit 0.6.20: an edited line, opt-in, with only the changed fields."""
+
+    def runs(self, *feeds, edits=True):
+        state, out = {}, []
+        for i, fd in enumerate(feeds):
+            now = T0 + timedelta(hours=2 * i)
+            state, lines = history.update(state, fd, health(now, "src-a"), now, edits=edits)
+            out.append(lines)
+        return state, out
+
+    def test_a_content_edit_writes_one_edited_line_with_only_the_changes(self):
+        a, b = item("p:a:1", title="First"), item("p:a:1", title="Second")
+        state, (l0, l1) = self.runs(feed(a), feed(b))
+        self.assertEqual([x["change"] for x in l0], ["new"])
+        (x,) = l1
+        self.assertEqual(x["change"], "edited")
+        self.assertEqual(x["fields"], {"title": "Second"})
+        self.assertNotIn("item", x)
+        self.assertNotIn("removed", x)
+        self.assertNotIn("geometry", x)
+        self.assertEqual(x["was_hash"], history.fingerprint(a))
+        self.assertEqual(x["hash"], history.fingerprint(b))
+        self.assertNotEqual(x["was_hash"], x["hash"])
+        self.assertEqual(x["updates"], 1)
+        self.assertEqual(state["open"]["p:a:1"]["updates"], 1)
+
+    def test_without_the_option_only_updates_move(self):
+        state, (_, l1) = self.runs(feed(item("p:a:1", title="First")), feed(item("p:a:1", title="Second")), edits=False)
+        self.assertEqual(l1, [])
+        self.assertEqual(state["open"]["p:a:1"]["updates"], 1)
+
+    def test_fields_that_move_on_every_run_are_no_edit(self):
+        a = item("p:a:1", title="Same", valid_until="2026-11-15T00:00:00Z", data_as_of="2026-11-14T01:00:00Z",
+                 published_at="2026-11-14T02:00:00Z")
+        b = item("p:a:1", title="Same", valid_until="2026-11-15T02:00:00Z", data_as_of="2026-11-14T03:00:00Z",
+                 published_at="2026-11-14T04:00:00Z")
+        b["properties"]["sources"][0]["accessed_at"] = "2026-11-14T04:00:00Z"
+        state, (_, l1) = self.runs(feed(a), feed(b))
+        self.assertEqual(l1, [])
+        self.assertEqual(state["open"]["p:a:1"]["updates"], 0)
+
+    def test_a_status_move_is_a_changed_line_only(self):
+        _, (_, l1) = self.runs(feed(item("p:a:1", title="A")), feed(item("p:a:1", title="B", tier="anomaly")))
+        self.assertEqual([x["change"] for x in l1], ["changed"])
+        self.assertIn("item", l1[0])
+
+    def test_removed_fields_and_geometry_are_listed(self):
+        a = item("p:a:1", title="A", sector="energy")
+        b = item("p:a:1", title="A")
+        b["properties"].pop("sector")
+        b["geometry"] = {"type": "Point", "coordinates": [10.0, 20.0]}
+        _, (_, l1) = self.runs(feed(a), feed(b))
+        (x,) = l1
+        self.assertEqual(x["removed"], ["sector"])
+        self.assertEqual(x["geometry"], b["geometry"])
+        self.assertNotIn("fields", x)
+
+    def test_a_changed_source_is_logged_as_published(self):
+        a, b = item("p:a:1"), item("p:a:1")
+        b["properties"]["sources"][0]["url"] = "https://example.org/new"
+        b["properties"]["sources"][0]["accessed_at"] = "2026-11-14T04:00:00Z"
+        _, (_, l1) = self.runs(feed(a), feed(b))
+        (x,) = l1
+        self.assertEqual(x["fields"]["sources"], b["properties"]["sources"])
+
+    def test_the_log_rebuilds_the_last_content(self):
+        versions = [item("p:a:1", title="A", sector="energy"), item("p:a:1", title="B", sector="energy"),
+                    item("p:a:1", title="B"), item("p:a:1", title="C", tier="anomaly"), item("p:a:1", title="D", tier="anomaly")]
+        versions[2]["properties"].pop("sector")
+        _, runs = self.runs(*(feed(v) for v in versions))
+        cur = None
+        for line in (x for lines in runs for x in lines):
+            cur = line["item"] if "item" in line else history.apply_edit(cur, line)
+            self.assertEqual(history.fingerprint(cur), line.get("hash") or history.fingerprint(line["item"]))
+        self.assertEqual(history._content(cur), history._content(versions[-1]))
+        self.assertEqual(cur["geometry"], versions[-1]["geometry"])
+
+    def test_a_wider_volatile_set_reports_no_edit_for_an_unchanged_item(self):
+        # an entry written by an older kit holds a hash taken with the narrower set: the stored item is compared
+        a = item("p:a:1", valid_until="2026-11-15T00:00:00Z")
+        state, _ = history.update({}, feed(a), health(T0, "src-a"), T0, volatile=("published_at",))
+        b = item("p:a:1", valid_until="2026-11-15T02:00:00Z")
+        t1 = T0 + timedelta(hours=2)
+        state, lines = history.update(state, feed(b), health(t1, "src-a"), t1, edits=True)
+        self.assertEqual(lines, [])
+        self.assertEqual(state["open"]["p:a:1"]["updates"], 0)
+
+    def test_the_command_line_option(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path = tmp / "feed.geojson"
+            args = [str(path), "--dir", str(tmp / "h"), "--log-edits"]
+            path.write_text(json.dumps(feed(item("p:a:1", title="A"), health=health(T0, "src-a"))), encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(history.main(args + ["--now", "2026-11-14T02:00:00Z"]), 0)
+            t1 = T0 + timedelta(hours=2)
+            path.write_text(json.dumps(feed(item("p:a:1", title="B"), health=health(t1, "src-a"))), encoding="utf-8")
+            with redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(history.main(args + ["--now", "2026-11-14T04:00:00Z"]), 0)
+            self.assertIn("0 new, 0 changed, 0 ended, 1 edited (health record)", out.getvalue())
+            lines = history.read_days(tmp / "h", "2026-11-14", "2026-11-14")
+            self.assertEqual([x["change"] for x in lines], ["new", "edited"])
+
 if __name__ == "__main__":
     unittest.main()
