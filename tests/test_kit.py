@@ -774,6 +774,56 @@ class Revision21(unittest.TestCase):
                                 ["properties"]), sorted(contract.HEALTH_KEYS))
 
 
+GOOD22_PATH = ROOT / "tests" / "fixtures" / "good-2.2.geojson"
+
+
+class Revision22(unittest.TestCase):
+    """Kit 0.6.24, contract revision 2.2: a feed that states it must carry subject_id, last_change and
+    precision_class on every item, and kit and health in its header."""
+
+    def errors(self, item, rev=None):
+        return " | ".join(m for s, sev, m in contract.check(item, rev=rev) if sev == "error")
+
+    def test_the_2_2_fixture_is_clean(self):
+        g = json.loads(GOOD22_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(g["contract_rev"], "2.2")
+        self.assertIn("2.2", vocab.enum("contract_rev"))
+        rep = lint.lint_files([GOOD22_PATH])
+        self.assertFalse(any(v["error"] for v in rep["standards"].values()), rep)
+        self.assertEqual(lint.main([str(GOOD22_PATH)]), 0)
+
+    def test_the_three_fields_are_required_at_2_2_and_notices_before(self):
+        for key in ("subject_id", "last_change", "precision_class"):
+            f = copy.deepcopy(GOOD21["features"][0])
+            f["properties"].pop(key)
+            if key == "last_change":
+                f["properties"].pop("last_change_at", None)
+            self.assertIn(f"{key} missing (required at revision 2.2)", self.errors(f, rev="2.2"), key)
+            self.assertNotIn(key, self.errors(f, rev="2.1"), key)
+            notes = [m for s, sev, m in contract.check(f, rev="2.1") if s == contract.REVISION]
+            self.assertTrue(any(m.startswith(f"rev 2.1: {key} absent") for m in notes), (key, notes))
+
+    def test_the_other_fields_stay_optional_at_2_2(self):
+        f = copy.deepcopy(GOOD21["features"][0])
+        for key in ("event_start", "event_end", "event_time_precision", "signal", "sea_areas", "place_basis"):
+            f["properties"].pop(key, None)
+        self.assertEqual(self.errors(f, rev="2.2"), "")
+
+    def test_the_header_needs_kit_and_health_at_2_2(self):
+        h = {k: v for k, v in GOOD21.items() if k != "features"}
+        self.assertEqual(contract.check_header(dict(h, contract_rev="2.2")), [])
+        for key in ("kit", "health"):
+            bad = {k: v for k, v in h.items() if k != key}
+            msgs = [m for s, sev, m in contract.check_header(dict(bad, contract_rev="2.2")) if sev == "error"]
+            self.assertEqual(msgs, [f"feed header {key} missing (required at revision 2.2)"])
+            self.assertFalse(any(sev == "error" for s, sev, m in contract.check_header(bad)))
+
+    def test_2_2_keeps_the_2_1_strict_rules(self):
+        h = dict({k: v for k, v in GOOD21.items() if k != "features"}, contract_rev="2.2",
+                 health={"a": {"state": "up"}})
+        self.assertTrue(any(sev == "error" for s, sev, m in contract.check_header(h)))
+
+
 class Seas(unittest.TestCase):
     """Kit 0.6.0: the sea gazetteer (geo/seas.json, Natural Earth marine areas) and countries by overlap."""
 
