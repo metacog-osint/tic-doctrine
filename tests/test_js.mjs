@@ -13,6 +13,7 @@ const chips = judgmentChips({ probability: 0.7, confidence: "moderate" });
 assert.equal(chips.length, 2, "likelihood and confidence are separate chips");
 assert.equal(chips[1].edge, "dashed");
 assert.ok(!chips[0].text.includes("onfidence"), "likelihood chip never mentions confidence");
+assert.deepEqual(judgmentChips({ kind: "observation", probability: 0.9, confidence: "high" }), [], "an observation gets no likelihood chip");
 
 assert.equal(lifelineStatus("significant").hex, "#C52038");
 assert.equal(lifelineStatus("nonsense").letter, "U", "unknown status falls back to grey");

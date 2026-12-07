@@ -115,9 +115,10 @@ class Update(unittest.TestCase):
 
     def test_the_end_time_is_the_items_own_when_it_ran_out_between_runs(self):
         s1, _ = history.update({}, feed(item("p:a:1", valid_until="2026-11-14T03:10:00Z"),
-                                        item("p:a:2", valid_until="2026-11-14T01:00:00Z")), health(T0, "src-a"), T0)
+                                        item("p:a:2", valid_until="2026-11-14T01:00:00Z"), item("p:a:9")),
+                                   health(T0, "src-a"), T0)
         t1 = T0 + timedelta(hours=2)
-        _, lines = history.update(s1, feed(), health(t1, "src-a"), t1)
+        _, lines = history.update(s1, feed(item("p:a:9")), health(t1, "src-a"), t1)
         self.assertEqual({x["id"]: x["ended_at"] for x in lines},
                          {"p:a:1": "2026-11-14T03:10:00Z", "p:a:2": "2026-11-14T04:00:00Z"})
 
@@ -149,11 +150,18 @@ class Update(unittest.TestCase):
         self.assertEqual(lines, [])
 
     def test_an_item_that_comes_back_is_new_again(self):
-        s1, _ = history.update({}, feed(item("p:a:1")), health(T0, "src-a"), T0)
+        s1, _ = history.update({}, feed(item("p:a:1"), item("p:a:9")), health(T0, "src-a"), T0)
         t1, t2 = T0 + timedelta(hours=2), T0 + timedelta(hours=4)
-        s2, _ = history.update(s1, feed(), health(t1, "src-a"), t1)
-        _, lines = history.update(s2, feed(item("p:a:1")), health(t2, "src-a"), t2)
+        s2, _ = history.update(s1, feed(item("p:a:9")), health(t1, "src-a"), t1)
+        _, lines = history.update(s2, feed(item("p:a:1"), item("p:a:9")), health(t2, "src-a"), t2)
         self.assertEqual([(x["change"], x["first_seen"]) for x in lines], [("new", "2026-11-14T06:00:00Z")])
+
+    def test_an_empty_feed_with_every_lane_read_ends_nothing(self):
+        s1, _ = history.update({}, feed(item("p:a:1"), item("p:a:2")), health(T0, "src-a"), T0)
+        t1 = T0 + timedelta(hours=2)
+        s2, lines = history.update(s1, feed(), health(t1, "src-a"), t1)
+        self.assertEqual(history.ended_ids_in(lines), set())
+        self.assertEqual(set(s2["open"]), {"p:a:1", "p:a:2"})
 
     def test_with_no_health_record_every_lane_counts_as_read(self):
         s1, _ = history.update({}, feed(item("p:a:1"), item("p:a:2")), None, T0)

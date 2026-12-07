@@ -16,12 +16,21 @@ from . import CONTRACT, CONTRACT_REV, __version__, contract, vocab
 from .registers import ids as register_ids
 
 
+def _no_constant(name):
+    raise ValueError(f"{name} is not valid JSON (a browser's JSON.parse refuses the whole file)")
+
+
+def loads(text: str):
+    """json.loads that refuses NaN, Infinity and -Infinity, which Python reads and writes by default."""
+    return json.loads(text, parse_constant=_no_constant)
+
+
 def read_items(path: Path) -> tuple[dict | None, list[dict]]:
     """(feed header or None, items) from .json, .geojson or .jsonl."""
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".jsonl":
-        return None, [json.loads(line) for line in text.splitlines() if line.strip()]
-    data = json.loads(text)
+        return None, [loads(line) for line in text.splitlines() if line.strip()]
+    data = loads(text)
     if isinstance(data, list):
         return None, data
     if data.get("type") == "FeatureCollection":
@@ -47,9 +56,17 @@ def lint_files(paths, doctrine_dir=None) -> dict:
     # forecasts, 7 also on updates and cancellations. With none, the row says so instead of "pass".
     examined = {"judgments": 0, "forecasts": 0, "updates": 0}
     for path in map(Path, paths):
-        header, items = read_items(path)
+        try:
+            header, items = read_items(path)
+        except ValueError as e:                 # bad JSON, NaN or Infinity: the file fails as a whole
+            header, items = None, []
+            problems = [("feed", (contract.GENERAL, "error", f"not readable as JSON: {e}"))]
+        else:
+            problems = [("feed", p) for p in check_header(header)] if header is not None else []
+            if not items:
+                problems.append(("feed", (contract.GENERAL, "warning", "feed has no items (a run that lost its "
+                                                                     "sources looks the same)")))
         rev = (header or {}).get("contract_rev")
-        problems = [("feed", p) for p in check_header(header)] if header is not None else []
         notices = Counter()
         subjects = Counter()
         for item in items:

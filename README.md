@@ -184,6 +184,19 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.25 (7 Dec 2026): checks that were too loose, and two geography fixes.** `geo` follows ISO 3166-1 rather
+than Natural Earth's de facto lines: Crimea is UA, the Golan Heights SY, all of Western Sahara EH, and Somaliland and
+Northern Cyprus, which had no code, are SO and CY (`tools/build_countries.py`, each moved area named in `part`). A
+line or area that crosses the 180th meridian is read as two copies, one either side (`geo.copies()`,
+`geo.geometry_bboxes()`), so a 2-degree line at Fiji names Fiji instead of a band of countries around the globe, and
+`tips` no longer matches it to every area. The linter now fails a file holding `NaN` or `Infinity` (a browser's
+`JSON.parse` refuses the whole file), an impossible time such as month 13 in any time field or in the header's
+`generated_at`, and a probability or likelihood term on an observation; a confidence on an observation is a warning,
+as is a feed with no items. A probability outside a judgment is still checked against its term, and the JS
+`judgmentChips()` draws no chip for an observation. `likelihood.fields()` rounds before it picks the term, so its
+output always passes the linter. The history log ends nothing on a run whose feed is empty while every open item's
+lane reads well; with some lanes failed, the lanes read well still end their items.
+
 **0.6.24 (4 Dec 2026): contract revision 2.2.** A feed that states `contract_rev: "2.2"` must carry
 `subject_id`, `last_change` and `precision_class` on every item and `kit` and `health` in its header; their absence
 is an error. All 14 live feeds already send the three item fields on every item. Feeds that state 2.1 are checked as
