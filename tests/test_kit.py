@@ -1367,8 +1367,8 @@ class Vendoring(unittest.TestCase):
         import subprocess
         with tempfile.TemporaryDirectory() as d:
             repo = Path(d)
-            subprocess.run([sys.executable, str(ROOT / "tools" / "sync.py"), str(repo)], check=True,
-                           capture_output=True)
+            subprocess.run([sys.executable, str(ROOT / "tools" / "sync.py"), str(repo), "--allow-dirty"],
+                           check=True, capture_output=True)
             kit = repo / "doctrine" / "kit"
             check = lambda: subprocess.run([sys.executable, str(kit / "tic.py"), "kitcheck"],  # noqa: E731
                                            capture_output=True).returncode
@@ -1381,6 +1381,43 @@ class Vendoring(unittest.TestCase):
             self.assertEqual(check(), 0)
             doc.write_bytes(doc.read_bytes() + b"edited\r\n")
             self.assertEqual(check(), 1)
+
+
+class Review820(unittest.TestCase):
+    def messages(self, **change):
+        item = copy.deepcopy(GOOD["features"][0])
+        item["properties"].update(change)
+        return [(sev, m) for _, sev, m in contract.check(item)]
+
+    def errors(self, **change):
+        return " | ".join(m for sev, m in self.messages(**change) if sev == "error")
+
+    def test_a_source_that_is_not_an_object_is_an_error_not_a_crash(self):
+        self.assertIn("sources[0] must be an object", self.errors(sources=["x"]))
+
+    def test_wrong_types_and_codes_fail(self):
+        self.assertIn("user-assigned", self.errors(countries=["ZZ", "QQ"]))
+        self.assertNotIn("user-assigned", self.errors(countries=["XK"]))
+        self.assertIn("coverage_fraction", self.errors(coverage_fraction=True))
+        self.assertIn("title must be text", self.errors(title=5))
+
+    def test_a_future_publication_warns(self):
+        self.assertTrue(any("in the future" in m for _, m in self.messages(published_at="2099-01-01T00:00:00Z")))
+
+    def test_the_header_is_compared_with_its_items(self):
+        from tic_doctrine import lint
+        found = lint.against_header(
+            {"data_as_of": "2026-12-07T00:00:00Z", "sources": [{"lane": "gone"}]},
+            {"generated_at": "2026-12-06T00:00:00Z", "health": {"here": {}}})
+        self.assertEqual([sev for _, sev, _ in found], ["warning", "warning"])
+
+    def test_the_check_fails_on_a_lost_file(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            sync = [sys.executable, str(ROOT / "tools" / "sync.py"), d]
+            subprocess.run(sync + ["--allow-dirty"], check=True, capture_output=True)
+            (Path(d) / "doctrine" / "kit" / "docs" / "language-key.md").unlink()
+            self.assertEqual(subprocess.run(sync + ["--check"], capture_output=True).returncode, 1)
 
 
 if __name__ == "__main__":

@@ -184,6 +184,13 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.27 (7 Dec 2026): more lint, and a traceable copy.** New errors: a source that is not an object (it crashed the
+linter), a title that is not text, a boolean `coverage_fraction`, and a user-assigned country code (`ZZ`, `QQ`; XK is
+allowed). New warnings: a `published_at` more than a day ahead, `data_as_of` after the header's `generated_at`, and a
+`sources[].lane` the header's health does not name. A source probe whose newest time is more than a day ahead reads
+"up", not "fresh". `tools/sync.py` refuses uncommitted kit files, records the commit in `KIT.json`, and `--check`
+exits 1 on a lost file or a copy that is behind.
+
 **0.6.26 (7 Dec 2026): link schemes.** An item's `link`, `visual.url` and each `sources[].url` must be an absolute
 http or https address; anything else (`javascript:`, `data:`, a bare path) is a contract error. In COP's snapshot of
 7 Dec 2026 22:04Z every one of these fields on 3,119 items passed.

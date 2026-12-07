@@ -44,6 +44,22 @@ def read_items(path: Path) -> tuple[dict | None, list[dict]]:
 check_header = contract.check_header      # kept here for callers of 0.5.x
 
 
+def against_header(props: dict, header: dict) -> list[tuple[str, str, str]]:
+    """Warnings only the feed's header can show: data newer than the file, and a source lane the health block
+    does not name."""
+    out = []
+    made, asof = contract.parse_utc(header.get("generated_at")), contract.parse_utc(props.get("data_as_of"))
+    if made and asof and asof > made:
+        out.append(("sources", "warning", "data_as_of is later than the feed's generated_at"))
+    health, sources = header.get("health"), props.get("sources")
+    if isinstance(health, dict) and health and isinstance(sources, list):
+        for i, s in enumerate(sources):
+            lane = s.get("lane") if isinstance(s, dict) else None
+            if isinstance(lane, str) and lane and lane not in health:
+                out.append(("sources", "warning", f"sources[{i}].lane={lane!r} is not a lane in the header's health"))
+    return out
+
+
 def lint_files(paths, doctrine_dir=None) -> dict:
     """Problems per standard, with up to five examples each. Revision 2.1 notices (contract.REVISION) are warnings
     only; they are counted per feed and message ("12 of 20 items: rev 2.1: subject_id absent") instead of listed per
@@ -79,6 +95,7 @@ def lint_files(paths, doctrine_dir=None) -> dict:
                 coverage[k] += props.get(k) is not None
             if isinstance(props.get("subject_id"), str):
                 subjects[props["subject_id"]] += 1
+            problems += [(props.get("id", "?"), p) for p in against_header(props, header or {})]
             for p in contract.check(item, regs, rev=rev):
                 if p[0] == contract.REVISION and p[1] == "warning":
                     notices[p[2]] += 1
