@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
 
-from tic_doctrine import CONTRACT_REV, confidence, contract, likelihood, lint, registers, tips, vocab, withhold  # noqa: E402
+from tic_doctrine import CONTRACT_REV, confidence, contract, ladder, likelihood, lint, registers, tips, vocab, withhold  # noqa: E402
 from tic_doctrine.confidence import Evidence  # noqa: E402
 
 GOOD = json.loads((ROOT / "tests" / "fixtures" / "good.geojson").read_text(encoding="utf-8"))
@@ -384,6 +384,25 @@ class Tips(unittest.TestCase):
             if p["status"] == "live":
                 self.assertTrue(p["feed"].startswith("https://") and p.get("terms") and p.get("stale_hours"), p["id"])
 
+    def test_registry_layers(self):
+        """Kit 0.6.18: every program names its one home layer, the hub's seven-layer model, so COP can count layers
+        the way the hub draws them. family stays COP's colour grouping and does not decide the layer."""
+        self.assertEqual([l["key"] for l in tips.layers()],
+                         ["systems", "human", "cyber", "ems", "space", "air", "land"])
+        keys = {l["key"] for l in tips.layers()}
+        for p in tips.registry()["programs"]:
+            self.assertIn("layer", p, p["id"])
+            self.assertIn(p["layer"], keys | {"all", None}, p["id"])
+            if p["status"] == "live" and p["id"] not in ("cop", "verdict"):
+                self.assertIn(p["layer"], keys, p["id"])
+        self.assertEqual(tips.program_layer("cop"), "all")
+        self.assertEqual(tips.program_layer("verdict"), "all")
+        # One family, two layers: Noisefloor is the spectrum, Orbit and Launch are space.
+        self.assertEqual({tips.program_entry(i)["family"] for i in ("noisefloor", "orbit", "launch")},
+                         {"Spectrum and space"})
+        self.assertEqual([tips.program_layer(i) for i in ("noisefloor", "orbit", "launch")], ["ems", "space", "space"])
+        self.assertIsNone(tips.program_layer("no-such-program"))
+
     def test_matching_areas_and_self(self):
         found = tips.tips(self.items(), INTERESTS, now=NOW)
         got = {(t["interest_id"], t["item_id"], tuple(t["areas"])) for t in found}
@@ -755,6 +774,56 @@ class Revision21(unittest.TestCase):
                                 ["properties"]), sorted(contract.HEALTH_KEYS))
 
 
+GOOD22_PATH = ROOT / "tests" / "fixtures" / "good-2.2.geojson"
+
+
+class Revision22(unittest.TestCase):
+    """Kit 0.6.24, contract revision 2.2: a feed that states it must carry subject_id, last_change and
+    precision_class on every item, and kit and health in its header."""
+
+    def errors(self, item, rev=None):
+        return " | ".join(m for s, sev, m in contract.check(item, rev=rev) if sev == "error")
+
+    def test_the_2_2_fixture_is_clean(self):
+        g = json.loads(GOOD22_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(g["contract_rev"], "2.2")
+        self.assertIn("2.2", vocab.enum("contract_rev"))
+        rep = lint.lint_files([GOOD22_PATH])
+        self.assertFalse(any(v["error"] for v in rep["standards"].values()), rep)
+        self.assertEqual(lint.main([str(GOOD22_PATH)]), 0)
+
+    def test_the_three_fields_are_required_at_2_2_and_notices_before(self):
+        for key in ("subject_id", "last_change", "precision_class"):
+            f = copy.deepcopy(GOOD21["features"][0])
+            f["properties"].pop(key)
+            if key == "last_change":
+                f["properties"].pop("last_change_at", None)
+            self.assertIn(f"{key} missing (required at revision 2.2)", self.errors(f, rev="2.2"), key)
+            self.assertNotIn(key, self.errors(f, rev="2.1"), key)
+            notes = [m for s, sev, m in contract.check(f, rev="2.1") if s == contract.REVISION]
+            self.assertTrue(any(m.startswith(f"rev 2.1: {key} absent") for m in notes), (key, notes))
+
+    def test_the_other_fields_stay_optional_at_2_2(self):
+        f = copy.deepcopy(GOOD21["features"][0])
+        for key in ("event_start", "event_end", "event_time_precision", "signal", "sea_areas", "place_basis"):
+            f["properties"].pop(key, None)
+        self.assertEqual(self.errors(f, rev="2.2"), "")
+
+    def test_the_header_needs_kit_and_health_at_2_2(self):
+        h = {k: v for k, v in GOOD21.items() if k != "features"}
+        self.assertEqual(contract.check_header(dict(h, contract_rev="2.2")), [])
+        for key in ("kit", "health"):
+            bad = {k: v for k, v in h.items() if k != key}
+            msgs = [m for s, sev, m in contract.check_header(dict(bad, contract_rev="2.2")) if sev == "error"]
+            self.assertEqual(msgs, [f"feed header {key} missing (required at revision 2.2)"])
+            self.assertFalse(any(sev == "error" for s, sev, m in contract.check_header(bad)))
+
+    def test_2_2_keeps_the_2_1_strict_rules(self):
+        h = dict({k: v for k, v in GOOD21.items() if k != "features"}, contract_rev="2.2",
+                 health={"a": {"state": "up"}})
+        self.assertTrue(any(sev == "error" for s, sev, m in contract.check_header(h)))
+
+
 class Seas(unittest.TestCase):
     """Kit 0.6.0: the sea gazetteer (geo/seas.json, Natural Earth marine areas) and countries by overlap."""
 
@@ -856,7 +925,7 @@ class Kit062(unittest.TestCase):
     def test_corroboration_shape(self):
         c = self.kev["properties"]["corroboration"]
         for change, needle in (
-                ({"state": "confirmed"}, "corroboration.state"),
+                ({"state": "rumoured"}, "corroboration.state"),
                 ({"basis": "rumour"}, "corroboration.basis"),
                 ({"origins": 0}, "at least 1"),
                 ({"origins": True}, "at least 1"),
@@ -865,14 +934,14 @@ class Kit062(unittest.TestCase):
                 ({"basis": "origins", "official": None}, "origins of 2 or more"),
                 ({"basis": "origins"}, "only when basis is official"),
                 ({"basis": None}, "names its basis"),
-                ({"corroborated_at": None}, "needs corroborated_at"),
-                ({"corroborated_at": "2026-10-29T00:00:00Z"}, "before first_reported_at"),
-                ({"corroborated_at": "2026-10-31T00:00:00Z", "first_reported_at": "2026-10-29T00:00:00Z"},
+                ({"verified_at": None}, "needs verified_at"),
+                ({"verified_at": "2026-10-29T00:00:00Z"}, "before first_reported_at"),
+                ({"verified_at": "2026-10-31T00:00:00Z", "first_reported_at": "2026-10-29T00:00:00Z"},
                  "after published_at"),
                 ({"first_reported_at": "yesterday"}, "first_reported_at must be a UTC time"),
                 ({"party_claim": "yes"}, "true or false"),
-                ({"party_claim": True}, "outside the party"),
-                ({"state": "reported"}, "basis and corroborated_at null")):
+                ({"party_claim": True}, "outside them"),
+                ({"state": "reported"}, "a lead has basis")):
             f = copy.deepcopy(self.kev)
             f["properties"]["corroboration"] = dict(c, **change)
             self.assertIn(needle, self.errs(f), change)
@@ -938,6 +1007,211 @@ class Kit062(unittest.TestCase):
         self.assertEqual(assess(Evidence(independent_lines=3))["level"], "moderate")
 
 
+class Kit0613(unittest.TestCase):
+    """Kit 0.6.13: the event ladder (lead, confirmed, verified) and the coverage table (docs/event-ladder.md)."""
+
+    def setUp(self):
+        self.kev = copy.deepcopy(_by_id(GOOD21, "example-kev-2026-10-30"))
+        self.strike = copy.deepcopy(_by_id(GOOD21, "example-strike-2026-10-30-odesa-port"))
+        self.assertEqual(self.kev["properties"]["corroboration"]["rule"], ladder.rule())
+
+    def errs(self, item):
+        return " | ".join(m for s, sev, m in contract.check(item) if sev == "error")
+
+    def notes(self, item):
+        return " | ".join(m for s, sev, m in contract.check(item) if sev == "warning")
+
+    def test_new_names_pass_and_old_names_are_noted(self):
+        self.assertEqual(self.errs(self.kev), "")
+        self.assertEqual(self.errs(self.strike), "")
+        self.assertNotIn("kit 0.6.2 name", self.notes(self.kev))
+        old = copy.deepcopy(self.kev)
+        c = old["properties"]["corroboration"]
+        c.update(state="corroborated", rule="corroborate-1: two independent origins, or one official source within "
+                                           "its remit")
+        c["corroborated_at"] = c.pop("verified_at")
+        self.assertEqual(self.errs(old), "")
+        self.assertEqual(ladder.state_of(old), "verified")
+        self.assertIn("kit 0.6.2 name of 'verified'", self.notes(old))
+
+    def test_states_read_the_same_under_both_names(self):
+        self.assertEqual(ladder.state_of(self.kev), "verified")
+        self.assertEqual(ladder.state_of({"corroboration": {"state": "reported"}}), "lead")
+        self.assertEqual(ladder.state_of(self.strike), "lead")
+        self.assertIsNone(ladder.state_of({"properties": {"tier": "anomaly"}}))
+        self.assertTrue(ladder.rests_on_claim(self.strike))
+        self.assertFalse(ladder.rests_on_claim(self.kev))
+
+    def test_enums_and_ladder_vocab_agree(self):
+        v = vocab.load("event_ladder")
+        ids = [s["id"] for s in v["states"]]
+        self.assertEqual(ids, ["lead", "confirmed", "verified"])
+        self.assertEqual(vocab.enum("corroboration_state"), set(ids) | set(v["earlier_names"]))
+        self.assertTrue(v["rule"]["text"].startswith(v["rule"]["id"] + ": "))
+        self.assertEqual(set(v["basis_labels"]), vocab.enum("corroboration_basis"))
+        self.assertEqual({c["id"] for c in v["coverage"]["classes"]}, vocab.enum("coverage_class"))
+        doc = " ".join((ROOT / "docs" / "event-ladder.md").read_text(encoding="utf-8").replace("> ", "").split())
+        self.assertIn(v["rule"]["text"].replace("ladder-1: ", "**ladder-1:** "), doc)
+        self.assertTrue(v["url"].endswith("/docs/event-ladder.md"))
+
+    def test_confirmed_needs_a_reviewer(self):
+        c = self.strike["properties"]["corroboration"]
+        c.update(state="confirmed", confirmed_at="2026-10-30T05:00:00Z", party_claim=False)
+        self.assertIn("human_review must be 'full'", self.errs(self.strike))
+        self.strike["properties"]["human_review"] = "full"
+        self.assertEqual(self.errs(self.strike), "")
+        c["confirmed_at"] = None
+        self.assertIn("needs confirmed_at", self.errs(self.strike))
+        c.update(confirmed_at="2026-10-30T05:00:00Z", basis="origins")
+        self.assertIn("not verified yet", self.errs(self.strike))
+
+    def test_verified_rules(self):
+        for change, needle in (
+                ({"basis": "geolocation", "official": None}, "geolocation needs geolocation"),
+                ({"basis": "geolocation", "official": None, "geolocation": "nope"}, "geolocation needs geolocation"),
+                ({"geolocation": "cisa-kev"}, "only when basis is geolocation"),
+                ({"verified_at": None}, "needs verified_at"),
+                ({"corroborated_at": "2026-10-30T00:00:00Z"}, "use one"),
+                ({"confirmed_at": "soon"}, "confirmed_at must be a UTC time"),
+                ({"state_media": True}, "never on official"),
+                ({"state_media": "no"}, "state_media must be true or false")):
+            f = copy.deepcopy(self.kev)
+            f["properties"]["corroboration"].update(change)
+            self.assertIn(needle, self.errs(f), change)
+        f = copy.deepcopy(self.kev)
+        f["properties"]["corroboration"].update(basis="geolocation", official=None, geolocation="cisa-kev")
+        self.assertEqual(self.errs(f), "")
+
+    def test_claims_raise_nothing_alone(self):
+        self.strike["properties"]["tier"] = "anomaly"
+        self.assertIn("raises nothing on its own", self.errs(self.strike))
+        c = self.strike["properties"]["corroboration"]
+        c.update(state="verified", basis="origins", origins=1, verified_at="2026-10-30T06:00:00Z")
+        self.assertIn("origins of 2 or more", self.errs(self.strike))
+        c["origins"] = 2
+        self.assertNotIn("raises nothing", self.errs(self.strike))
+        self.assertFalse(ladder.rests_on_claim(self.strike))
+
+    def test_lead_with_a_basis_fails(self):
+        self.strike["properties"]["corroboration"]["basis"] = "origins"
+        self.assertIn("a lead has basis", self.errs(self.strike))
+
+    def test_coverage_classes(self):
+        self.assertEqual([ladder.coverage_class(n) for n in (0, 1, 2, 3, 9)],
+                         ["none", "few", "few", "several", "several"])
+        self.assertEqual(ladder.coverage_label("none"), "Not monitored")
+
+    def test_coverage_place_sets_aside_claims_and_state_media(self):
+        def item(prog, *srcs, **kw):
+            return {"properties": {"program": prog, "sources": list(srcs), **kw}}
+        items = [item("cordon", {"id": "a", "publisher": "US State Department", "independence_group": "us-gov"}),
+                 item("relief", {"id": "b", "publisher": "IFRC"}),
+                 item("watchfloor", {"id": "c", "publisher": "Agency", "owner": "state", "source_type": "news media"}),
+                 self.strike["properties"] | {"program": "watchfloor"},
+                 item("relief", {"id": "b2", "publisher": "IFRC"})]
+        row = ladder.coverage_place("x", "Example", items)
+        self.assertEqual(row["independent"], 2)
+        self.assertEqual(row["class"], "few")
+        self.assertEqual([g["id"] for g in row["groups"]], ["IFRC", "us-gov"])
+        self.assertEqual({g["id"]: g["why"] for g in row["set_aside"]},
+                         {"Agency": "state_media", "ru-gov": "party_claim", "ua-gov": "party_claim"})
+        self.assertEqual(row["programs"], ["cordon", "relief", "watchfloor"])
+        self.assertEqual(ladder.coverage_place("y", "Empty", [])["class"], "none")
+
+    def test_coverage_does_not_count_the_suites_own_sources(self):
+        def item(prog, *srcs):
+            return {"properties": {"program": prog, "sources": list(srcs)}}
+        items = [item("context", {"id": "gdelt", "publisher": "The GDELT Project", "source_type": "aggregator"},
+                      {"id": "context-ai", "publisher": "Context", "source_type": "machine summary"}),
+                 item("wake", {"id": "headwind", "publisher": "Headwind", "source_type": "suite_program"}),
+                 item("vis", {"id": "ephemeris", "publisher": "Vis", "source_type": "Derived"}),
+                 item("orbit", {"id": "m", "publisher": "Orbit", "source_type": "model"})]
+        row = ladder.coverage_place("x", "Example", items)
+        self.assertEqual([g["id"] for g in row["groups"]], ["The GDELT Project"])
+        self.assertEqual((row["independent"], row["class"], row["set_aside"]), (1, "few", []))
+        self.assertTrue(ladder.is_derived({"source_type": "Machine Summary "}))
+        self.assertFalse(ladder.is_derived({"source_type": "official notice"}))
+
+
+class Kit0617(unittest.TestCase):
+    """Kit 0.6.17: a place read only through set-aside or suite sources is not "Not monitored"; the two ladder rules
+    added in 0.6.13 are notes for feeds that use the 0.6.2 names; no dated quotation in the vocabularies."""
+
+    def setUp(self):
+        self.strike = copy.deepcopy(_by_id(GOOD21, "example-strike-2026-10-30-odesa-port"))
+        self.kev = copy.deepcopy(_by_id(GOOD21, "example-kev-2026-10-30"))
+
+    @staticmethod
+    def item(prog, *srcs, **kw):
+        return {"properties": {"program": prog, "sources": list(srcs), **kw}}
+
+    def errs(self, item):
+        return " | ".join(m for s, sev, m in contract.check(item) if sev == "error")
+
+    def notes(self, item):
+        return " | ".join(m for s, sev, m in contract.check(item) if sev == "warning")
+
+    def test_state_media_only_is_no_independent_source(self):
+        row = ladder.coverage_place("x", "Example", [self.item(
+            "watchfloor", {"id": "c", "publisher": "Agency", "owner": "state", "source_type": "news wire"})])
+        self.assertEqual((row["independent"], row["class"]), (0, "no_independent"))
+        self.assertEqual(ladder.coverage_label(row["class"]), "No independent source")
+        self.assertEqual(row["programs"], ["watchfloor"])
+        self.assertEqual([g["why"] for g in row["set_aside"]], ["state_media"])
+
+    def test_party_claim_only_is_no_independent_source(self):
+        row = ladder.coverage_place("x", "Example", [
+            self.item("watchfloor", {"id": "mod", "publisher": "Ministry", "independence_group": "x-gov"},
+                      corroboration={"state": "lead", "party_claim": True})])
+        self.assertEqual((row["independent"], row["class"]), (0, "no_independent"))
+        self.assertEqual([g["why"] for g in row["set_aside"]], ["party_claim"])
+
+    def test_suite_sources_only_name_the_program_and_are_listed(self):
+        row = ladder.coverage_place("x", "Example", [
+            self.item("vis", {"id": "ephemeris", "publisher": "Vis", "source_type": "derived"})])
+        self.assertEqual((row["independent"], row["class"], row["set_aside"]), (0, "no_independent", []))
+        self.assertEqual(row["programs"], ["vis"])
+        self.assertEqual(row["not_counted"], [{"id": "Vis", "label": "Vis", "programs": ["vis"]}])
+        mixed = ladder.coverage_place("x", "Example", [
+            self.item("vis", {"id": "ephemeris", "publisher": "Vis", "source_type": "derived"}),
+            self.item("cordon", {"id": "a", "publisher": "US State Department"})])
+        self.assertEqual((mixed["class"], mixed["programs"]), ("few", ["cordon", "vis"]))
+
+    def test_nothing_held_is_still_not_monitored(self):
+        row = ladder.coverage_place("y", "Empty", [])
+        self.assertEqual((row["class"], row["set_aside"], row["not_counted"]), ("none", [], []))
+        self.assertEqual(ladder.coverage_label("none"), "Not monitored")
+        self.assertEqual([ladder.coverage_class(0), ladder.coverage_class(0, 2), ladder.coverage_class(2, 5)],
+                         ["none", "no_independent", "few"])
+
+    def test_earlier_names_keep_passing_the_two_0613_rules_with_a_note(self):
+        c = self.kev["properties"]["corroboration"]
+        c.update(party_claim=True, origins=2)
+        self.assertIn("never on official", self.errs(self.kev), "an error under the new names")
+        c.update(state="corroborated")
+        c["corroborated_at"] = c.pop("verified_at")
+        self.assertEqual(self.errs(self.kev), "")
+        self.assertIn("never on official", self.notes(self.kev))
+        s = self.strike["properties"]
+        s["tier"] = "anomaly"
+        self.assertIn("raises nothing on its own", self.errs(self.strike))
+        s["corroboration"]["state"] = "reported"
+        self.assertNotIn("raises nothing", self.errs(self.strike))
+        self.assertIn("raises nothing on its own", self.notes(self.strike))
+
+    def test_a_state_of_the_wrong_type_is_an_error_not_a_crash(self):
+        for bad in (["lead"], {"id": "lead"}):
+            self.strike["properties"]["corroboration"]["state"] = bad
+            self.assertIn("corroboration.state", self.errs(self.strike))
+        self.strike["properties"]["corroboration"].update(state="lead", basis=["origins"])
+        self.assertIn("corroboration.basis", self.errs(self.strike))
+
+    def test_no_dated_quotation_in_the_vocabularies_or_schema(self):
+        quote = re.compile(r"\(\d{1,2} [A-Z][a-z]{2} \d{4}: ['\"]")
+        for path in [*sorted((ROOT / "vocab").glob("*.json")), ROOT / "schema" / "feed-item-v2.schema.json"]:
+            self.assertIsNone(quote.search(path.read_text(encoding="utf-8")), path.name)
+
+
 class Zones(unittest.TestCase):
     """Kit 0.6.1: the shared zone list (D4), built from Watchfloor's catalog."""
 
@@ -987,6 +1261,8 @@ class Vendoring(unittest.TestCase):
             check = lambda: subprocess.run([sys.executable, str(kit / "tic.py"), "kitcheck"],  # noqa: E731
                                            capture_output=True).returncode
             self.assertEqual(check(), 0)
+            self.assertFalse((kit / "docs" / "significance.md").exists(), "the draft note is not vendored")
+            self.assertTrue((kit / "docs" / "event-ladder.md").exists())
             doc = kit / "docs" / "language-key.md"
             # what a Windows checkout does: LF first, so a file that is already CRLF stays CRLF, not \r\r\n
             doc.write_bytes(doc.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
