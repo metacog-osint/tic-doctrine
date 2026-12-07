@@ -251,6 +251,82 @@ class Contract(unittest.TestCase):
         self.assertEqual(len(vocab.lifelines()["values"]), 8)
 
 
+class ReviewFixes(unittest.TestCase):
+    """Things that passed the linter before kit 0.6.25."""
+
+    def errors(self, item):
+        return [m for s, sev, m in contract.check(item) if sev == "error"]
+
+    def test_fields_rounds_before_the_term(self):
+        for p in (0.55004, 0.45004, 0.80004, 0.95004, 0.20004, 0.04999):
+            f = likelihood.fields(p)
+            self.assertEqual(f["likelihood_term"], likelihood.term_for(f["probability"])["id"], p)
+        self.assertEqual(likelihood.fields(0.55004), {"probability": 0.55, "likelihood_term": "roughly_even_chance"})
+
+    def _lint_text(self, text, name="feed.geojson"):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / name
+            path.write_text(text, encoding="utf-8")
+            return lint.lint_files([path])
+
+    def test_nan_and_infinity_fail(self):
+        feed = copy.deepcopy(GOOD)
+        for const in ("NaN", "Infinity", "-Infinity"):
+            text = json.dumps(feed).replace('"coverage_fraction": 1.0', '"coverage_fraction": ' + const, 1)
+            self.assertIn(const, text)
+            rep = self._lint_text(text)
+            self.assertTrue(rep["standards"]["general"]["error"], const)
+
+    def test_empty_feed_warns(self):
+        feed = {k: v for k, v in GOOD.items() if k != "features"}
+        feed["features"] = []
+        rep = self._lint_text(json.dumps(feed))
+        self.assertTrue(rep["standards"]["general"]["warning"])
+        self.assertIn("no items", " ".join(rep["standards"]["general"]["examples"]))
+
+    def test_impossible_times_fail(self):
+        f = copy.deepcopy(GOOD["features"][0])
+        f["properties"]["data_as_of"] = "2026-13-45T99:99:99Z"
+        self.assertTrue(any("data_as_of" in m for m in self.errors(f)))
+        header = {k: v for k, v in GOOD.items() if k != "features"}
+        header["generated_at"] = "yesterday"
+        self.assertTrue(any("generated_at" in m and sev == "error" for _, sev, m in contract.check_header(header)))
+        header["generated_at"] = "2026-02-30T00:00:00Z"
+        self.assertTrue(any("generated_at" in m for _, _, m in contract.check_header(header)))
+
+    def test_observation_carries_no_likelihood(self):
+        f = copy.deepcopy(next(x for x in GOOD["features"] if x["properties"]["kind"] == "observation"))
+        f["properties"].update(probability=0.9, likelihood_term="likely")
+        errs = self.errors(f)
+        self.assertTrue(any("observation carries no probability" in m for m in errs), errs)
+        self.assertTrue(any("observation carries no likelihood_term" in m for m in errs), errs)
+        f = copy.deepcopy(next(x for x in GOOD["features"] if x["properties"]["kind"] == "observation"))
+        f["properties"]["confidence"] = "high"
+        self.assertTrue(any("no confidence" in m and sev == "warning" for _, sev, m in contract.check(f)))
+
+
+class Antimeridian(unittest.TestCase):
+    def test_a_shape_across_180_stays_narrow(self):
+        from tic_doctrine import geo
+        line = {"type": "LineString", "coordinates": [[179, -17], [-179, -17]]}
+        self.assertTrue(geo.crosses_antimeridian(line))
+        self.assertEqual(geo.countries_overlapping(line), ["FJ"])
+        self.assertEqual(geo.sea_areas_for_geometry(line), ["south-pacific-ocean"])
+        box = {"type": "Polygon", "coordinates": [[[177, -19], [-179, -19], [-179, -16], [177, -16], [177, -19]]]}
+        self.assertEqual(geo.countries_overlapping(box), ["FJ"])
+        self.assertEqual(len(geo.geometry_bboxes(box)), 2)
+        self.assertTrue(all(b[2] - b[0] == 4 for b in geo.geometry_bboxes(box)))
+        wide = {"type": "LineString", "coordinates": [[-170, 0], [0, 0], [170, 0]]}   # the long way, in steps
+        self.assertFalse(geo.crosses_antimeridian(wide))
+        self.assertEqual(geo.copies(wide), [wide])
+
+    def test_tips_do_not_match_every_area(self):
+        item = {"geometry": {"type": "LineString", "coordinates": [[179, -17], [-179, -17]]}, "countries": []}
+        areas = {"africa": ["ZA"], "fiji": ["FJ"]}
+        boxes = {"africa": [-20, -35, 52, 38], "fiji": [176, -21, 180, -12]}
+        self.assertEqual(tips.areas_for(item, {}, areas, boxes), ["fiji"])
+
+
 class Linter(unittest.TestCase):
     def test_report(self):
         rep = lint.lint_files([ROOT / "tests" / "fixtures" / "good.geojson"])
@@ -320,6 +396,23 @@ class Geo(unittest.TestCase):
         self.assertEqual(bc.entry("AU", "Ashmore and Cartier Is."),
                          {"cc": "AU", "name": "Australia", "part": "Ashmore and Cartier Islands"})
         self.assertEqual(bc.entry("BR", "Brazil"), {"cc": "BR", "name": "Brazil"})
+        ins, outs = bc.split([[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]], [2, 2, 4, 4])
+        self.assertEqual(sorted(map(tuple, ins[:-1])), [(2, 2), (2, 4), (4, 2), (4, 4)])
+        self.assertEqual(len(outs), 4)
+
+    def test_iso_worldview(self):
+        """Codes follow ISO 3166-1, not Natural Earth's de facto lines."""
+        from tic_doctrine import geo
+        for name, lat, lon, want in (
+                ("Simferopol", 44.95, 34.10, "UA"), ("Sevastopol", 44.60, 33.52, "UA"), ("Kerch", 45.36, 36.47, "UA"),
+                ("Krasnodar", 45.04, 38.98, "RU"), ("Laayoune", 27.15, -13.20, "EH"), ("Dakhla", 23.70, -15.95, "EH"),
+                ("Tan-Tan", 28.44, -11.10, "MA"), ("Majdal Shams", 33.27, 35.77, "SY"), ("Haifa", 32.80, 35.00, "IL"),
+                ("Tiberias", 32.79, 35.53, "IL"), ("Hargeisa", 9.56, 44.06, "SO"), ("north of Nicosia", 35.30, 33.35, "CY"),
+                ("Limassol", 34.70, 33.04, "CY")):
+            self.assertEqual(geo.country_at(lat, lon), want, name)
+        crimea = {"type": "Polygon", "coordinates": [[[33, 44.5], [35, 44.5], [35, 45.5], [33, 45.5], [33, 44.5]]]}
+        self.assertEqual(geo.countries_overlapping(crimea), ["UA"])
+        self.assertIn("ISO 3166-1 worldview", json.loads(geo.FILE.read_text(encoding="utf-8"))["source"])
 
 
 class Registers(unittest.TestCase):

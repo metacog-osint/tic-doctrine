@@ -2,7 +2,9 @@
 
 Coarse by design (rings thinned to about 5 km): use it to tag items, not to draw borders. Points at sea return no
 country; the named sea areas are in geo/seas.json (sea_at, sea_areas_for_geometry; kit 0.6.0). Codes are ISO 3166-1 alpha-2 (Taiwan is TW, Kosovo XK), as the feed
-contract requires, and names are full names ("South Sudan", not "S. Sudan").
+contract requires, and names are full names ("South Sudan", not "S. Sudan"). The worldview is ISO 3166-1's, not
+Natural Earth's de facto lines: Crimea is UA, the Golan Heights SY, Western Sahara EH, Somaliland SO and Northern
+Cyprus CY (kit 0.6.25).
 """
 
 import json
@@ -91,6 +93,44 @@ def geometry_bbox(geom: dict | None) -> list[float] | None:
     return [min(lons), min(lats), max(lons), max(lats)]
 
 
+def _map_coords(c, f):
+    if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)) and not isinstance(c[0], bool):
+        return [f(float(c[0])), *c[1:]]
+    if isinstance(c, (list, tuple)):
+        return [_map_coords(x, f) for x in c]
+    return c
+
+
+def _map_geom(geom: dict, f) -> dict:
+    if geom.get("type") == "GeometryCollection":
+        return {**geom, "geometries": [_map_geom(g, f) for g in geom.get("geometries") or []]}
+    return {**geom, "coordinates": _map_coords(geom.get("coordinates"), f)}
+
+
+def crosses_antimeridian(geom: dict | None) -> bool:
+    """Whether a line or ring of the shape steps more than 180 degrees of longitude between two vertices, which
+    GeoJSON writers do when a shape crosses the 180th meridian ([[179, -17], [-179, -17]] at Fiji)."""
+    _, lines, polys = _parts(geom)
+    paths = lines + [r for poly in polys for r in poly]
+    return any(abs(path[i + 1][0] - path[i][0]) > 180 for path in paths for i in range(len(path) - 1))
+
+
+def copies(geom: dict | None) -> list:
+    """The shape as one geometry, or, when it crosses the 180th meridian, two copies: longitudes 0 to 360 and the same
+    shifted west by 360. Each copy is continuous, so a lookup against outlines in -180 to 180 sees both sides of the
+    line, and a shape 2 degrees wide stays 2 degrees wide instead of spanning the globe the other way (kit 0.6.25)."""
+    if not isinstance(geom, dict) or not crosses_antimeridian(geom):
+        return [geom]
+    east = _map_geom(geom, lambda x: x + 360 if x < 0 else x)
+    return [east, _map_geom(east, lambda x: x - 360)]
+
+
+def geometry_bboxes(geom: dict | None) -> list[list[float]]:
+    """[west, south, east, north] boxes for a geometry: one, or two for a shape crossing the 180th meridian (see
+    copies()). Match an area if any of them intersects it."""
+    return [b for b in (geometry_bbox(c) for c in copies(geom)) if b]
+
+
 def boxes_intersect(a: list[float], b: list[float]) -> bool:
     """Whether two [west, south, east, north] bounding boxes overlap."""
     return a[0] <= b[2] and a[2] >= b[0] and a[1] <= b[3] and a[3] >= b[1]
@@ -105,8 +145,8 @@ def countries_for_geometry(geom: dict | None) -> list[str]:
 
 # --- overlap (kit 0.6.0) -------------------------------------------------------------------------------------------
 # Coordinates here are (lon, lat) as GeoJSON writes them. A shape overlaps a target when one of its points lies in
-# the target, one of its edges crosses the target's outline, or the target lies wholly inside it. Shapes that cross
-# the 180th meridian are not split, as elsewhere in the kit.
+# the target, one of its edges crosses the target's outline, or the target lies wholly inside it. A shape that
+# crosses the 180th meridian is read as two copies, one either side (copies(), kit 0.6.25).
 
 def _parts(geom: dict | None) -> tuple[list, list, list]:
     """(points, lines, polygons) of a GeoJSON geometry: points [(x, y)], lines [[(x, y), ...]], polygons
@@ -197,6 +237,12 @@ def _overlaps(parts, target_polys) -> bool:
 
 
 def countries_overlapping(geom: dict | None) -> list[str]:
+    """Sorted ISO alpha-2 codes of the countries a GeoJSON geometry overlaps (see _countries_overlapping); a shape
+    crossing the 180th meridian is read as two copies, one either side (copies())."""
+    return sorted({cc for g in copies(geom) for cc in _countries_overlapping(g)})
+
+
+def _countries_overlapping(geom: dict | None) -> list[str]:
     """Sorted ISO alpha-2 codes of the countries a GeoJSON geometry overlaps: a point in the country, an edge crossing
     its border, or the country wholly inside an area. This is the revision 2.1 meaning of `countries` for an item
     placed by its true footprint (an H3 cell over Doha names Qatar even when no corner of the cell is in Qatar). Same
@@ -249,6 +295,12 @@ def sea_at(lat: float, lon: float) -> str | None:
 
 
 def sea_areas_for_geometry(geom: dict | None) -> list[str]:
+    """Sorted slugs of the sea areas a GeoJSON geometry overlaps (see _sea_areas), reading a shape that crosses the
+    180th meridian as two copies (copies())."""
+    return sorted({s for g in copies(geom) for s in _sea_areas(g)})
+
+
+def _sea_areas(geom: dict | None) -> list[str]:
     """Sorted slugs of the sea areas a GeoJSON geometry overlaps, for an item's `sea_areas` ([] on land). Areas are
     Natural Earth's 1:10m marine areas (geo/seas.json, built by tools/build_seas.py), rounded to about 1 km: a point
     within that distance of a coast or a border between two areas can fall either side. Natural Earth has no separate Strait of Hormuz (it lies in
@@ -295,6 +347,12 @@ def _outer_rings(geom: dict | None) -> list:
 
 
 def subdivisions_for_geometry(geom: dict | None) -> list[str]:
+    """Sorted ISO 3166-2 codes of the states a GeoJSON geometry touches (see _subdivisions_for); a shape crossing the
+    180th meridian (the Aleutians) is read as two copies (copies())."""
+    return sorted({s for g in copies(geom) for s in _subdivisions_for(g)})
+
+
+def _subdivisions_for(geom: dict | None) -> list[str]:
     """Sorted ISO 3166-2 codes of the states a GeoJSON geometry touches: any of its vertices falls in the state, or
     (for an area) any point of the state's outline falls inside it, so an area around a small state (the DC area
     TFR around the District of Columbia) names that state too."""

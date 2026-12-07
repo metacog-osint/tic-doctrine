@@ -273,6 +273,8 @@ def check_header(h: dict) -> list[tuple[str, str, str]]:
     for key in ("program", "generated_at", "licence", "attribution"):
         if not h.get(key):
             out.append((GENERAL, "error", f"feed header {key} missing"))
+    if h.get("generated_at") and parse_utc(h["generated_at"]) is None:
+        out.append((GENERAL, "error", f"feed header generated_at={h['generated_at']!r} is not ISO 8601 UTC ending in Z"))
     if not h.get("language_key"):
         out.append(("uncertainty", "warning", "feed header language_key (link to the likelihood and confidence key) missing"))
     elif h["language_key"] != LANGUAGE_KEY_URL:
@@ -565,7 +567,7 @@ def check(item: dict, registers: dict | None = None, rev: str | None = None) -> 
         if v is None:
             if required:
                 err(std, f"{key} missing")
-        elif not isinstance(v, str) or not UTC_RE.match(v):
+        elif parse_utc(v) is None:             # also refuses a real-looking but impossible time (month 13)
             err(std, f"{key}={v!r} is not ISO 8601 UTC ending in Z")
 
     judged = is_judgment(p)
@@ -690,6 +692,19 @@ def check(item: dict, registers: dict | None = None, rev: str | None = None) -> 
         one_of("uncertainty", "confidence", {"low", "moderate", "high"})
         if not p.get("confidence_basis"):
             err("uncertainty", "confidence_basis missing")
+    elif p.get("kind") == "observation":
+        for key in ("probability", "likelihood_term"):
+            if p.get(key) is not None:
+                err("uncertainty", f"an observation carries no {key} (a likelihood belongs to a judgment)")
+        if p.get("confidence") is not None:
+            warn("uncertainty", "an observation carries no confidence (confidence belongs to a judgment)")
+    elif p.get("probability") is not None:
+        try:
+            expected = likelihood.term_for(p["probability"])["id"]
+            if p.get("likelihood_term") is not None and p["likelihood_term"] != expected:
+                err("uncertainty", f"likelihood_term should be {expected!r} for probability {p['probability']}")
+        except (ValueError, TypeError) as e:
+            err("uncertainty", str(e))
     if p.get("tier") == "anomaly" and not p.get("baseline_ref"):
         err("uncertainty", "an anomaly needs baseline_ref (baseline id, window, fixed or rolling)")
 
