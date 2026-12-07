@@ -35,6 +35,13 @@ class GuardTest(unittest.TestCase):
         for line in ("q:\\canaryfolder\\x", "Q:/CanaryFolder/x", "q:\\\\canaryfolder", "cd /q/canaryfolder/x"):
             self.assertTrue(guard.blocked(line, want), line)
 
+    def test_wsl_encoded_and_unicode_forms_are_read(self):
+        path = frozenset({guard.digest("q:/canaryfolder")})
+        for line in ("cd /mnt/q/canaryfolder/x", "file:///q%3A%5Ccanaryfolder"):
+            self.assertTrue(guard.blocked(line, path), line)
+        word = frozenset({guard.digest("canary-host")})
+        self.assertTrue(guard.blocked("see canary‑host", word))
+
     def test_clean_text_passes(self):
         self.assertFalse(guard.blocked("https://example.com/a/b and ordinary words, 12:30 UTC"))
 

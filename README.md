@@ -184,6 +184,9 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.28 (7 Dec 2026): privacy guard.** It also reads WSL and URL-encoded paths and Unicode hyphens, and
+`guard --base` checks the commit messages.
+
 **0.6.27 (7 Dec 2026): more lint, and a traceable copy.** New errors: a source that is not an object (it crashed the
 linter), a title that is not text, a boolean `coverage_fraction`, and a user-assigned country code (`ZZ`, `QQ`; XK is
 allowed). New warnings: a `published_at` more than a day ahead, `data_as_of` after the header's `generated_at`, and a
