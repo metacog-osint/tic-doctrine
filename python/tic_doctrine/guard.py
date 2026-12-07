@@ -1,6 +1,6 @@
 """Stop local machine details reaching a public repo.
 
-    python tic.py guard --base <sha>   check only the lines a pull request adds (and its file names)
+    python tic.py guard --base <sha>   check the lines a pull request adds, its file names and commit messages
     python tic.py guard --all          check every tracked file
     python tic.py guard --hash         read terms from stdin, one per line, and print their hashes
 
@@ -13,7 +13,9 @@ import hashlib
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 SALT = "tic-guard-v1:"
 BLOCKED = frozenset({
@@ -33,6 +35,9 @@ BLOCKED = frozenset({
 
 DRIVE = re.compile(r"(?<![A-Za-z])([A-Za-z]):[\\/]+([^\\/\s\"'`<>|:*?]+)")
 POSIX_DRIVE = re.compile(r"(?<![\w.-])/([a-z])/([\w.~-]+)")
+WSL_DRIVE = re.compile(r"/mnt/([a-z])/([\w.~-]+)")
+# Hyphens and dashes that read as "-" (U+2010 to U+2015, the minus sign U+2212).
+DASHES = dict.fromkeys([*range(0x2010, 0x2016), 0x2212], "-")
 WORD = re.compile(r"[A-Za-z0-9_~-]+")
 
 
@@ -40,9 +45,15 @@ def digest(term: str) -> str:
     return hashlib.sha256((SALT + term).encode("utf-8")).hexdigest()[:24]
 
 
+def plain(line: str) -> list[str]:
+    """The line, and its URL-decoded reading when that differs, with look-alike characters made plain."""
+    forms = [line, unquote(line)] if "%" in line else [line]
+    return [unicodedata.normalize("NFKC", f).translate(DASHES) for f in forms]
+
+
 def tokens(line: str):
     """Yield every candidate token of a line. Words appear as written and in lower case."""
-    for rx in (DRIVE, POSIX_DRIVE):
+    for rx in (DRIVE, POSIX_DRIVE, WSL_DRIVE):
         for m in rx.finditer(line):
             yield f"{m.group(1)}:/{m.group(2)}".lower()
     words = WORD.findall(line)
@@ -54,7 +65,7 @@ def tokens(line: str):
 
 
 def blocked(line: str, terms=BLOCKED) -> bool:
-    return any(digest(t) in terms for t in tokens(line))
+    return any(digest(t) in terms for form in plain(line) for t in tokens(form))
 
 
 def added_lines(diff: str):
@@ -106,6 +117,8 @@ def main(argv) -> int:
         base = argv[argv.index("--base") + 1]
         lines = added_lines(git("-c", "core.quotepath=off", "diff", "--unified=0", "--no-color", "--no-ext-diff",
                                 base, "HEAD"))
+        lines = [*lines, *(("commit message", i, text) for i, text in
+                           enumerate(git("log", "--format=%B", f"{base}..HEAD").splitlines(), 1))]
     else:
         print(__doc__)
         return 2
