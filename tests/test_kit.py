@@ -257,6 +257,25 @@ class ReviewFixes(unittest.TestCase):
     def errors(self, item):
         return [m for s, sev, m in contract.check(item) if sev == "error"]
 
+    def test_links_must_be_web_addresses(self):
+        good = copy.deepcopy(GOOD21["features"][0])
+        self.assertFalse([m for m in self.errors(good) if "http or https" in m])
+        for key, bad in (("link", "javascript:alert(1)"), ("link", "data:text/html,x"), ("link", "/relative"),
+                         ("link", 5)):
+            item = copy.deepcopy(good)
+            item["properties"][key] = bad
+            self.assertTrue([m for m in self.errors(item) if m.startswith("link=")], bad)
+        item = copy.deepcopy(good)
+        item["properties"]["sources"][0]["url"] = "JavaScript:void(0)"
+        self.assertTrue([m for m in self.errors(item) if m.startswith("sources[0].url=")])
+        item = copy.deepcopy(good)
+        item["properties"]["visual"] = {"type": "chart", "url": "file:///etc/passwd"}
+        self.assertTrue([m for m in self.errors(item) if m.startswith("visual.url=")])
+        for ok in ("https://example.org/a", "http://example.org", "HTTPS://Example.org/x"):
+            self.assertTrue(contract.web_address(ok), ok)
+        for no in ("https:///x", "https://", "ftp://example.org", "//example.org", None):
+            self.assertFalse(contract.web_address(no), no)
+
     def test_fields_rounds_before_the_term(self):
         for p in (0.55004, 0.45004, 0.80004, 0.95004, 0.20004, 0.04999):
             f = likelihood.fields(p)
