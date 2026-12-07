@@ -184,6 +184,10 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.26 (7 Dec 2026): link schemes.** An item's `link`, `visual.url` and each `sources[].url` must be an absolute
+http or https address; anything else (`javascript:`, `data:`, a bare path) is a contract error. In COP's snapshot of
+7 Dec 2026 22:04Z every one of these fields on 3,119 items passed.
+
 **0.6.25 (7 Dec 2026): checks that were too loose, and two geography fixes.** `geo` follows ISO 3166-1 rather
 than Natural Earth's de facto lines: Crimea is UA, the Golan Heights SY, all of Western Sahara EH, and Somaliland and
 Northern Cyprus, which had no code, are SO and CY (`tools/build_countries.py`, each moved area named in `part`). A

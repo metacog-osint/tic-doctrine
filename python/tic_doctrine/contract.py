@@ -777,5 +777,21 @@ def check(item: dict, registers: dict | None = None, rev: str | None = None) -> 
     if geom is None and p.get("precision_class") not in (None, "none", "country", "admin1"):
         err("visual", f"precision_class={p.get('precision_class')!r} but geometry is null")
 
+    # Links a page may open (kit 0.6.26): only web addresses, so a feed cannot hand a reader a javascript: or data:
+    # link. http still passes; a page that wants https only tests for it itself.
+    for where, url in [("link", p.get("link")), ("visual.url", vis.get("url") if isinstance(vis, dict) else None)] + \
+            [(f"sources[{i}].url", s.get("url")) for i, s in enumerate(sources or []) if isinstance(s, dict)]:
+        if url is not None and not web_address(url):
+            err("sources" if where.startswith("sources") else "visual",
+                f"{where}={str(url)[:60]!r} is not an http or https address")
+
     _check_revision(p, geom, rev in STRICT_REVS, err, warn, rev22=rev == "2.2")
     return out
+
+
+def web_address(url) -> bool:
+    """True for a string that is an absolute http or https address with a host."""
+    if not isinstance(url, str):
+        return False
+    scheme, sep, rest = url.strip().partition("://")
+    return bool(sep) and scheme.lower() in ("http", "https") and bool(rest) and not rest.startswith("/")
