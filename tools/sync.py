@@ -1,7 +1,9 @@
 """Copy the kit into a program repo as doctrine/kit/ (a vendored, read-only copy).
 
     python tools/sync.py ../noise-floor          # copy, write doctrine/kit/KIT.json
-    python tools/sync.py ../noise-floor --check  # exit 1 if the copy was edited or is behind
+    python tools/sync.py ../noise-floor --check  # exit 1 if the copy was edited, lost a file or is behind
+
+A sync needs the kit's files committed, and KIT.json records that commit.
 
 Repos differ in language and some have no git remote, so a plain copy with a
 manifest of hashes is the simplest way to share one kit at $0. Programs never
@@ -11,6 +13,7 @@ edit doctrine/kit/; they change the kit here and sync.
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -49,6 +52,20 @@ def version() -> str:
     raise RuntimeError("no __version__")
 
 
+def git(*args) -> str | None:
+    """git's output in the kit repo, or None when it cannot run there."""
+    try:
+        done = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    except OSError:
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def uncommitted() -> str:
+    """The vendored files that differ from the kit repo's HEAD ("" when none, or ROOT is not a checkout)."""
+    return git("status", "--porcelain", "--", *PARTS) or ""
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
@@ -62,14 +79,19 @@ def main() -> int:
             return 1
         recorded = json.loads(kit_json.read_text(encoding="utf-8"))["files"]
         have = manifest(target)
-        edited = sorted(k for k in have if recorded.get(k) != have[k])
+        edited = sorted(k for k in set(have) | set(recorded) if recorded.get(k) != have.get(k))
         behind = sorted(k for k in want if recorded.get(k) != want[k])
         if edited:
             print("edited inside doctrine/kit/ (change the kit repo instead):", ", ".join(edited))
         if behind:
             print("kit copy is behind the kit repo:", ", ".join(behind))
         print("kit copy", "OK" if not (edited or behind) else "NOT current")
-        return 1 if edited else 0
+        return 1 if edited or behind else 0
+    dirty = uncommitted()
+    if dirty and "--allow-dirty" not in sys.argv:
+        print("not synced: commit these first, so the copy matches a commit (--allow-dirty to override):")
+        print(dirty)
+        return 1
     if target.exists():
         shutil.rmtree(target)
     for f in files(ROOT):
@@ -77,7 +99,8 @@ def main() -> int:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, dest)
     (target / "KIT.json").write_text(json.dumps(
-        {"kit": "tic-doctrine", "version": version(), "files": want}, indent=2) + "\n", encoding="utf-8")
+        {"kit": "tic-doctrine", "version": version(),
+         "commit": None if dirty else git("rev-parse", "HEAD"), "files": want}, indent=2) + "\n", encoding="utf-8")
     print(f"synced tic-doctrine {version()} to {target} ({len(want)} files)")
     return 0
 
