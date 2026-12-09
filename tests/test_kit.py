@@ -1424,6 +1424,14 @@ class Review820(unittest.TestCase):
             (Path(d) / "doctrine" / "kit" / "docs" / "language-key.md").unlink()
             self.assertEqual(subprocess.run(sync + ["--check"], capture_output=True).returncode, 1)
 
+    def test_the_tradecraft_page_names_every_standard(self):
+        page = (ROOT / "docs" / "tradecraft.md").read_text(encoding="utf-8")
+        icd = json.loads((ROOT / "vocab" / "icd203.json").read_text(encoding="utf-8"))
+        for std in icd["tradecraft_standards"]:
+            self.assertIn(f"| {std['n']} | {std['title']} |", page)
+        self.assertIn(icd["claim"], page)
+        self.assertIn(icd["source"], page)
+
     def test_the_check_tells_behind_from_edited(self):
         import hashlib
         import subprocess
