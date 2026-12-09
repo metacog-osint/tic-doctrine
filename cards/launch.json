@@ -3,7 +3,7 @@
  "program": "launch",
  "read_on": "2026-12-09",
  "method_page": "https://github.com/metacog-osint/launch/blob/main/doctrine/method.md",
- "measures": "The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; and which scheduled launches coincide with them in time, or in time and place.",
+ "measures": "The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; which scheduled launches coincide with them in time, or in time and place; and the launches flown in the last 7 days, at the pad.",
  "judgments": "None. Observations only. A match is a coincidence of time, place or words, and none says an area is for a launch. Patterns are counted, not predicted.",
  "baseline": "For FAA space-operations flight restrictions, the ones the FAA listed 72 hours earlier: a restriction issued within 72 hours is an anomaly. For closures, each pad's own charted history: closure azimuths in 5-degree bands, drop zones used by three or more events, window lengths and notices per year.",
  "failure_modes": [
