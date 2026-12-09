@@ -184,6 +184,9 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.31 (9 Dec 2026): a tradecraft page.** `docs/tradecraft.md` maps each of ICD 203's nine tradecraft standards
+to the contract fields that carry it, what the linter does, counts from the live snapshot and where to look.
+
 **0.6.30 (9 Dec 2026): coast towns, and a check before a lint change ships.** `geo.country_at(lat, lon,
 within_km=5)` gives a point that falls just outside the thinned rings (Kyrenia, Cyprus) its nearest country; without
 `within_km` nothing changes. `tools/sync.py --check` exits 1 for a copy that was edited or lost a file and 3 for a
