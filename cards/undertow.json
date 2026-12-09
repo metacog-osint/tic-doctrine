@@ -1,0 +1,17 @@
+{
+ "card": "tic-method-card/1",
+ "program": "undertow",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/undertow/blob/main/doctrine/method.md",
+ "measures": "Influence operations that platforms and governments have publicly disrupted or named (Meta, Google, OpenAI, TikTok, the EEAS): who published the takedown, when, where the publisher says the operators worked, whom they targeted, at what scale, and which DISARM techniques the publisher's own description shows. Operation level only: no account handles, URLs, domains or names of individuals.",
+ "judgments": "None, and no probability. The publisher's judgment of where the operators worked is kept in its own words with its stated level. Origin is never read as sponsorship.",
+ "baseline": "Each platform's takedown count per period against its own trailing 8 periods. A count outside them is unusual enforcement against the publisher's own record, never a reading of activity. There is no other anomaly rule.",
+ "failure_modes": [
+  "It does not judge whether an operation worked, how far it reached or who sponsored it.",
+  "A platform's report of its own takedown is taken as accurate about the takedown, which cannot be tested from outside (assumption UT-ASM-1).",
+  "Origin can be faked, so a stated origin is the publisher's judgment of where operators worked, and confidence in it is capped (UT-ASM-2).",
+  "OpenAI's report pages and tiktok.com are not read, so OpenAI's Breakout Scale and TikTok's monthly list are missing; TikTok's Code of Conduct reports run 3 to 8 months behind.",
+  "The filter that withholds the names of individuals publishers quote can miss one (UT-ASM-4, strained)."
+ ],
+ "no_data": "The method page read for this card does not say what the feed shows when a source fails; each publisher's page layout is parsed, so a layout change can stop a lane (UT-ASM-3)."
+}

@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "elements",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/elements/blob/main/doctrine/method.md",
+ "measures": "Natural-hazard alerts, hourly, from the authorities that issue them: USGS earthquakes with their PAGER impact alert, GDACS multi-hazard alerts, NOAA National Hurricane Center storms, Copernicus EMS rapid-mapping activations, NASA FIRMS fire and heat detections, weather warnings for the US and Europe, and the US Nuclear Regulatory Commission's event notifications and daily reactor status.",
+ "judgments": "None. Every item is an observation of what an authority said, carrying that authority's own alert ladder.",
+ "baseline": "For most lanes, the issuing authority's own ladder (fixed): an alert above the bottom rung is an anomaly. Fire and heat detections are judged against two baselines for the country, a seasonal one and a rolling median, and are an anomaly only when high against both.",
+ "failure_modes": [
+  "PAGER and GDACS alerts are model estimates published within minutes and then revised; whether they are a fair first estimate of impact is untested (assumption EL-AS-1).",
+  "A revision replaces the earlier value, so an alert level can be an artefact of the first estimate.",
+  "Not covered: weather warnings outside the US and Europe, volcanoes outside the US beyond GDACS's alerts, and radiation dose-rate monitoring.",
+  "US drought has no baseline yet: week-on-week change is reported, not judged."
+ ],
+ "no_data": "A missing source turns its layer grey and reads no data, never quiet."
+}

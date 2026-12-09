@@ -1,0 +1,18 @@
+{
+ "card": "tic-method-card/1",
+ "program": "vigil",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/vigil/blob/main/doctrine/method.md",
+ "measures": "Victims that extortion groups claim on their leak sites, each published as a criminal's claim and never as fact. Beside them: each group's claim trend, and CISA's Known Exploited Vulnerabilities with FIRST's EPSS scores.",
+ "judgments": "None. Every item is an observation. A group whose claims are unusual for it, or a known-exploited vulnerability that meets the EPSS alert rule, is an anomaly.",
+ "baseline": "A group's claims in the last 7 complete UTC days against its own 8 weeks before: at least 5 victims on at least 3 different days, and a count that a negative binomial fitted to the group's weekly counts puts below 1 in 100. The EPSS alert is a fixed rule: in the KEV catalog with known ransomware use, a score of at least 0.5, dated within 3 days.",
+ "failure_modes": [
+  "A leak-site post is a claim; it does not show that the group attacked that victim (assumption VG-AS-1, strained).",
+  "One brand name is not always one operation (VG-AS-2, strained).",
+  "How soon a claim follows an attack is untested, so a week's claims can describe earlier intrusions (VG-AS-3).",
+  "A group with no claims in the 8 weeks has no baseline, and the feed says so.",
+  "Victim countries arrive later than claims, so a new claim is often listed without a map point.",
+  "A source whose terms forbid re-serving its data is left out of the feed, so the feed is not every claim Vigil has read."
+ ],
+ "no_data": "A feed that misses its expected interval is flagged. A missing day reads no data, never quiet."
+}

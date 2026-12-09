@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "verdict",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/verdict/blob/main/doctrine/method.md",
+ "measures": "Every forecast registered in the suite's public ledger, scored when it resolves: the Brier score with Murphy's decomposition (reliability, resolution, uncertainty), by program. Kept apart from that score, the record of COP's weekly direction words.",
+ "judgments": "The forecasts are the judgments. Each has a probability, its ICD 203 term and a separate confidence, with the resolution rule, source and deadline written before the outcome can be known. Nothing registered is edited or deleted; a correction is a new line.",
+ "baseline": "Each question's own reference probability, written at registration from a plain rule (a base rate, a market, no change), so a forecast is scored against what could have been said without judgment. Questions that one decision settles together are a cluster, and each member of a cluster of k weighs 1/k.",
+ "failure_modes": [
+  "With fewer than 30 resolved forecasts in a program, the base rate comes from the same few outcomes, so no skill figure is given.",
+  "Forecasts registered before 15 Nov 2026 carry no reference probability.",
+  "A resolution source may publish late or become unreachable (assumption VD-AS-1, untested).",
+  "A rule written at issue time may need judgment to apply later (VD-AS-2, untested). A forecast whose own void condition is met is voided, shown on the scorecard and never scored."
+ ],
+ "no_data": "A forecast is not due before its rule's earliest check time and cannot be resolved before it; until then it stays open."
+}

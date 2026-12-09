@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "orbit",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/orbit/blob/main/doctrine/method.md",
+ "measures": "What changed in Earth orbit: launches, scheduled launches, reentries and predicted reentries; satellite catalog changes, as the difference between two of Orbit's own readings of GCAT; orbit changes in watched objects; objects near geostationary orbit and their close approaches; and launch hazard warnings.",
+ "judgments": "None. Every item is an observation, measured or reported. Orbit reports which objects changed, not why, and makes no warnings.",
+ "baseline": "Counts from GCAT's own history: the last 30 days against each of the 24 thirty-day windows before them, about two years. Above or below means outside every prior window, not a threshold of Orbit's choosing.",
+ "failure_modes": [
+  "Public element sets may not update often enough on a watched object to tell a thruster burn from drift (assumption OR-ASM-1, untested).",
+  "The newest window fills in late for payloads and reentries, because GCAT adds them as it learns of them, so a low count there can be lag (OR-ASM-3, untested).",
+  "Launch schedules move, and some launches, notably Chinese and Russian military ones, are listed late or not at all (OR-ASM-4).",
+  "A new catalog entry from an old launch can be a release from a host, a breakup or an object only now identified; Orbit does not say which."
+ ],
+ "no_data": "A catalog reading with under 90% of the previous reading's objects fails the lane and is not read as a change. The feed carries health per source."
+}

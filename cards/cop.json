@@ -1,0 +1,15 @@
+{
+ "card": "tic-method-card/1",
+ "program": "cop",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/verdict/blob/main/doctrine/method.md",
+ "measures": "The latest items of every live program merged into one snapshot every two hours, each item keeping its program's sources and licence. Each Monday it also locks one direction word per place in a hash-chained, append-only log, from data through Sunday.",
+ "judgments": "None of its own. An item keeps the kind its program gave it. A direction word is not a forecast and carries no probability, so its record is kept apart from the Brier score.",
+ "baseline": "For direction words, the frozen 14-day baseline logged with the word. The following week each layer that moved is put through the same move test, and the word held, reversed or faded. The method page linked here is Verdict's, where that rule is written.",
+ "failure_modes": [
+  "A layer read on fewer than 5 of the 7 days voids the direction call.",
+  "Skill per word is given only from 30 independent scored calls, and words from before 23 Nov 2026 are never scored.",
+  "The snapshot inherits each program's limits: an anomaly is unusual against that program's own baseline and is not a warning."
+ ],
+ "no_data": "A program whose feed has not been refreshed within its stated hours is flagged stale, and its items are shown as a last good copy, not as current."
+}
