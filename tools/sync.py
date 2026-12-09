@@ -1,7 +1,8 @@
 """Copy the kit into a program repo as doctrine/kit/ (a vendored, read-only copy).
 
     python tools/sync.py ../noise-floor          # copy, write doctrine/kit/KIT.json
-    python tools/sync.py ../noise-floor --check  # exit 1 if the copy was edited, lost a file or is behind
+    python tools/sync.py ../noise-floor --check  # exit 1 if the copy was edited or lost a file,
+                                                 # exit 3 if it is whole and only behind the kit repo
 
 A sync needs the kit's files committed, and KIT.json records that commit.
 
@@ -86,7 +87,7 @@ def main() -> int:
         if behind:
             print("kit copy is behind the kit repo:", ", ".join(behind))
         print("kit copy", "OK" if not (edited or behind) else "NOT current")
-        return 1 if edited or behind else 0
+        return 1 if edited else 3 if behind else 0
     dirty = uncommitted()
     if dirty and "--allow-dirty" not in sys.argv:
         print("not synced: commit these first, so the copy matches a commit (--allow-dirty to override):")

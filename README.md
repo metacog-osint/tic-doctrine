@@ -16,7 +16,7 @@ drawn on one map (COP) and scored (Verdict).
 | `vocab/programs.json` | The suite registry: every program, its feed, its home layer, and the datasets it owns |
 | `docs/` | The contract, the reader's language key, the confidence rubric, the sources-and-withholding page, the history log format, the significance method for closures and official warnings (draft) |
 | `templates/doctrine/` | A program's registers: requirements, indicators and warning problems, assumptions, function map, sources, method |
-| `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/` |
+| `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit |
 
 **Use in a program**
 
@@ -183,6 +183,12 @@ Registry text only.
 the changed fields and the content hashes before and after (`docs/history-log.md`); `history.apply_edit()` applies
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
+
+**0.6.30 (9 Dec 2026): coast towns, and a check before a lint change ships.** `geo.country_at(lat, lon,
+within_km=5)` gives a point that falls just outside the thinned rings (Kyrenia, Cyprus) its nearest country; without
+`within_km` nothing changes. `tools/sync.py --check` exits 1 for a copy that was edited or lost a file and 3 for a
+whole copy that is only behind the kit repo. `tools/lint_live.py` lints every live feed in `vocab/programs.json` with
+this kit, so a new lint error can be tried on what the programs publish before they sync it.
 
 **0.6.29 (9 Dec 2026): the privacy guard checks pushes.** The reusable workflow checks a push against the commit
 the branch pointed to before it (it passed an empty base and stopped with a git error). With no usable base (empty,

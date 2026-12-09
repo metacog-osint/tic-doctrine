@@ -429,6 +429,11 @@ class Geo(unittest.TestCase):
                 ("Tiberias", 32.79, 35.53, "IL"), ("Hargeisa", 9.56, 44.06, "SO"), ("north of Nicosia", 35.30, 33.35, "CY"),
                 ("Limassol", 34.70, 33.04, "CY")):
             self.assertEqual(geo.country_at(lat, lon), want, name)
+        # A coast town the thinned ring leaves outside (Kyrenia) is its country within 5 km; open sea is not.
+        for name, lat, lon, want in (("Kyrenia", 35.34, 33.32, "CY"), ("Limassol", 34.70, 33.04, "CY"),
+                                     ("Krasnodar", 45.04, 38.98, "RU"), ("sea south of Cyprus", 34.0, 33.0, None),
+                                     ("mid Atlantic", 30.0, -40.0, None)):
+            self.assertEqual(geo.country_at(lat, lon, within_km=5), want, name)
         crimea = {"type": "Polygon", "coordinates": [[[33, 44.5], [35, 44.5], [35, 45.5], [33, 45.5], [33, 44.5]]]}
         self.assertEqual(geo.countries_overlapping(crimea), ["UA"])
         self.assertIn("ISO 3166-1 worldview", json.loads(geo.FILE.read_text(encoding="utf-8"))["source"])
@@ -1417,6 +1422,26 @@ class Review820(unittest.TestCase):
             sync = [sys.executable, str(ROOT / "tools" / "sync.py"), d]
             subprocess.run(sync + ["--allow-dirty"], check=True, capture_output=True)
             (Path(d) / "doctrine" / "kit" / "docs" / "language-key.md").unlink()
+            self.assertEqual(subprocess.run(sync + ["--check"], capture_output=True).returncode, 1)
+
+    def test_the_check_tells_behind_from_edited(self):
+        import hashlib
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            sync = [sys.executable, str(ROOT / "tools" / "sync.py"), d]
+            subprocess.run(sync + ["--allow-dirty"], check=True, capture_output=True)
+            self.assertEqual(subprocess.run(sync + ["--check"], capture_output=True).returncode, 0)
+            kit = Path(d) / "doctrine" / "kit"
+            # An older, whole copy: the file and its recorded hash agree with each other, not with the kit repo.
+            readme = kit / "README.md"
+            readme.write_text("an older README\n", encoding="utf-8")
+            record = json.loads((kit / "KIT.json").read_text(encoding="utf-8"))
+            record["files"]["README.md"] = hashlib.sha256(b"an older README\n").hexdigest()
+            (kit / "KIT.json").write_text(json.dumps(record), encoding="utf-8")
+            done = subprocess.run(sync + ["--check"], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 3, done.stdout)
+            self.assertIn("behind", done.stdout)
+            readme.write_text("edited by hand\n", encoding="utf-8")
             self.assertEqual(subprocess.run(sync + ["--check"], capture_output=True).returncode, 1)
 
 
