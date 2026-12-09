@@ -1,6 +1,11 @@
 """The guard blocks a term it holds only as a hash, in added lines and in file names."""
 
+import contextlib
+import io
+import os
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -42,8 +47,83 @@ class GuardTest(unittest.TestCase):
         word = frozenset({guard.digest("canary-host")})
         self.assertTrue(guard.blocked("see canary‑host", word))
 
+    def test_added_line_that_looks_like_a_header_is_read(self):
+        diff = ("diff --git a/notes.md b/notes.md\n--- a/notes.md\n+++ b/notes.md\n@@ -0,0 +4,2 @@\n"
+                f"+++ {CANARY}\n+clean\n"
+                "diff --git a/other.md b/other.md\n--- a/other.md\n+++ b/other.md\n@@ -0,0 +1 @@\n+clean\n")
+        got = list(guard.added_lines(diff))
+        self.assertIn(("notes.md", 4, f"++ {CANARY}"), got)
+        self.assertIn(("notes.md", 5, "clean"), got)
+        self.assertIn(("other.md", 0, "other.md"), got)
+        self.assertEqual([(p, n) for p, n, text in got if guard.blocked(text)], [("notes.md", 4)])
+
     def test_clean_text_passes(self):
         self.assertFalse(guard.blocked("https://example.com/a/b and ordinary words, 12:30 UTC"))
+
+
+class BaseTest(unittest.TestCase):
+    """guard --base in a scratch repository: two commits, the second one adds the blocked term."""
+
+    def setUp(self):
+        self.old = os.getcwd()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(os.chdir, self.old)
+        os.chdir(self.tmp.name)
+        self.sh("init", "-q")
+        Path("a.md").write_text("clean\n", encoding="utf-8")
+        self.first = self.commit("first")
+
+    def sh(self, *args):
+        done = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c",
+                               "commit.gpgsign=false", *args], capture_output=True, check=True)
+        return done.stdout.decode().strip()
+
+    def commit(self, message):
+        self.sh("add", "-A")
+        self.sh("commit", "-q", "-m", message)
+        return self.sh("rev-parse", "HEAD")
+
+    def run_guard(self, base):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = guard.main(["--base", base])
+        return code, out.getvalue()
+
+    def test_real_base_is_used(self):
+        Path("b.md").write_text(f"see {CANARY}\n", encoding="utf-8")
+        self.commit("second")
+        code, out = self.run_guard(self.first)
+        self.assertEqual(code, 1)
+        self.assertIn("b.md:1", out)
+        self.assertNotIn("no usable base", out)
+
+    def test_empty_zero_and_unknown_bases_check_the_last_commit(self):
+        Path("b.md").write_text(f"see {CANARY}\n", encoding="utf-8")
+        self.commit("second")
+        for base in ("", "0" * 40, "1234567890" * 4, "--output=x"):
+            code, out = self.run_guard(base)
+            self.assertEqual(code, 1, base)
+            self.assertIn("b.md:1", out)
+            self.assertIn("checking the last commit only", out)
+        self.assertFalse(Path("x").exists())
+
+    def test_last_commit_only_leaves_older_lines_alone(self):
+        Path("b.md").write_text(f"see {CANARY}\n", encoding="utf-8")
+        self.commit("second")
+        Path("c.md").write_text("clean\n", encoding="utf-8")
+        self.commit("third")
+        code, out = self.run_guard("")
+        self.assertEqual(code, 0, out)
+
+    def test_no_base_and_no_parent_checks_every_file_and_message(self):
+        code, out = self.run_guard("")
+        self.assertEqual(code, 0, out)
+        self.assertIn("checking every file", out)
+        self.sh("commit", "-q", "--amend", "-m", f"first, from {CANARY}")
+        code, out = self.run_guard("")
+        self.assertEqual(code, 1)
+        self.assertIn("commit message:1", out)
 
 
 if __name__ == "__main__":

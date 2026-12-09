@@ -184,6 +184,11 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.29 (9 Dec 2026): the privacy guard checks pushes.** The reusable workflow checks a push against the commit
+the branch pointed to before it (it passed an empty base and stopped with a git error). With no usable base (empty,
+all zeros, or not in the clone) `guard --base` says so and checks the last commit against its parent, or every file
+when there is no parent. An added line whose text starts `++ ` is now read as a line, not as a file header.
+
 **0.6.28 (7 Dec 2026): privacy guard.** It also reads WSL and URL-encoded paths and Unicode hyphens, and
 `guard --base` checks the commit messages.
 
