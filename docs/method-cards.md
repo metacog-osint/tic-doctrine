@@ -261,7 +261,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Launch
 
-**Measures.** The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; and which scheduled launches coincide with them in time, or in time and place.
+**Measures.** The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; which scheduled launches coincide with them in time, or in time and place; and the launches flown in the last 7 days, at the pad.
 
 **Judgments.** None. Observations only. A match is a coincidence of time, place or words, and none says an area is for a launch. Patterns are counted, not predicted.
 

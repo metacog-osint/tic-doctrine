@@ -185,6 +185,11 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.33 (9 Dec 2026): flown launches are Launch's.** Launch's `owns` adds flown launches (each launch of the last
+7 days at its pad, from GCAT's launch list joined with Launch Library 2), which its feed carries from method
+`launch-1.4` as `launch:flown:*`. Orbit's row keeps the objects cataloged from each launch. Launch's method card says
+the same. Registry text only.
+
 **0.6.32 (9 Dec 2026): a method card per program.** `cards/<program>.json` (`tic-method-card/1`) restates each live
 program's own method page in five parts: what it measures, the judgments it makes, its baseline, its known failure
 modes, and what it shows when a source fails. `tools/build_cards.py` writes `docs/method-cards.md` from the cards
