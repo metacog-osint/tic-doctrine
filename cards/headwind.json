@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "headwind",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/headwind/blob/main/doctrine/method.md",
+ "measures": "Economic stress: currencies, energy and food prices that move outside their own normal range; changes to official sanctions and US screening lists; new export-control and sanctions rules; US tariff actions; US import reliance for mineral commodities; and the dates on which economic decisions and figures are published. Kept apart from these, legal events: decisions of highest national courts as each court publishes them.",
+ "judgments": "None. Every item is an observation, tier routine or anomaly.",
+ "baseline": "Each series' latest change against the same series' earlier changes, by median and median absolute deviation: an anomaly at a z of 3.5 or more either way with a move of at least the lane's floor (1% currencies, 5% energy, 2% FAO indices, 10% local food). Food lanes are also an anomaly above the 95th percentile of the baseline, or after six monthly rises in a row.",
+ "failure_modes": [
+  "The baseline is rolling only: a long slide becomes the new normal, and a fixed baseline beside it is not built.",
+  "Official exchange rates understate stress where a parallel market exists; the ECB quotes about 30 currencies and none for the rouble (assumption HW-ASM-2).",
+  "Whether the markets and commodities WFP reports for a country are steady enough from month to month to compare is untested (HW-ASM-3).",
+  "The International Criminal Court is not carried, because its terms bar redistributing or compiling its material without written permission."
+ ],
+ "no_data": "The feed carries a health entry per source. A source not read this run is marked failing and the page shows the last good copy; a reading under half the usual size fails the lane and keeps the last good copy."
+}

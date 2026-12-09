@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "noisefloor",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/noise-floor/blob/main/doctrine/method.md",
+ "measures": "The share of aircraft in each H3 cell whose ADS-B reports show position error worse than 93 m (severe GPS error), from the adsb.lol daily archive. Beside it: aircraft heard by multilateration but sending no position, ADS-B spoofing episodes, the CYGNSS reflectometry noise floor, Sentinel-1 interference flags and declared notices. Also military aircraft seen on ADS-B, by role, against their own usual level.",
+ "judgments": "None. Every item is an observation, tier routine or anomaly. A region that newly reaches jamming scale is an anomaly.",
+ "baseline": "Each region and named area against its own previous 30 days (rolling), with the validated reference days as the fixed reference. Long-running regions are counted and shown separately, so a steady signal is not absorbed into the baseline.",
+ "failure_modes": [
+  "Jammed aircraft can stop reporting position, so a fall in the severe share is read with position loss beside it and does not alone mean interference eased (assumption NF-AS-3, strained).",
+  "Feeder coverage over an area may change from week to week; that it does not is untested (NF-AS-2).",
+  "The adsb.lol archive has known gaps: none for 31 Dec 2025 or 6 May 2026, and about 6 hours for 7 May 2026.",
+  "Aircraft counts are a lower bound: an aircraft that does not broadcast, or flies outside feeder coverage, is not seen."
+ ],
+ "no_data": "A missing day or source turns its layer grey and reads no data, never quiet."
+}

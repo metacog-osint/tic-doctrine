@@ -1,0 +1,15 @@
+{
+ "card": "tic-method-card/1",
+ "program": "context",
+ "read_on": "2026-12-09",
+ "method_page": null,
+ "measures": "Twice a day, 48 hours of GDELT's Global Knowledge Graph assigned to 15 conflict zones and 5 watch topics. For each: story volume and tone over 12, 24 and 48 hours, articles that mention deaths, and how coverage splits by outlet group, original language and the site's country.",
+ "judgments": "None. Every item is an observation. Framing describes coverage and changes no status and no tier.",
+ "baseline": "Each 12-hour shift against the same shift on the zone's past 14 days, by median and median absolute deviation; a trigger fires at 3.09 robust standard deviations. Tone is also compared over 7 days against 30. Both are rolling. A shift with fewer than 20 articles is not judged, and the test waits for 10 earlier runs of the same shift.",
+ "failure_modes": [
+  "Only about 42% of the stories its rules assign to a zone are about that zone (Watchfloor's relevance set, 26 Oct 2026; assumption CX-AS-2, strained).",
+  "Tone measures the language of coverage, not events (CX-AS-1, strained).",
+  "Whether articles that mention deaths track lethal violence in a zone is untested (CX-AS-3)."
+ ],
+ "no_data": "Ukraine is the health check: if it reads dormant, the run failed. A zone the run did not see reads no data, never quiet."
+}

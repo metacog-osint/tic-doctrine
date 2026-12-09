@@ -15,6 +15,7 @@ drawn on one map (COP) and scored (Verdict).
 | `js/tic-doctrine.js` | The same likelihood, confidence, lifeline, ladder and tip-matching logic for web pages (ES module, no dependencies) |
 | `vocab/programs.json` | The suite registry: every program, its feed, its home layer, and the datasets it owns |
 | `docs/` | The contract, the reader's language key, the confidence rubric, the sources-and-withholding page, the history log format, the significance method for closures and official warnings (draft) |
+| `cards/` | A method card per live program (`tic-method-card/1`): what it measures, the judgments it makes, its baseline, its known failure modes and what it shows when a source fails. `tools/build_cards.py` writes them, with each program's licence from the registry, to [`docs/method-cards.md`](docs/method-cards.md) |
 | `templates/doctrine/` | A program's registers: requirements, indicators and warning problems, assumptions, function map, sources, method |
 | `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit |
 
@@ -184,6 +185,13 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.32 (9 Dec 2026): a method card per program.** `cards/<program>.json` (`tic-method-card/1`) restates each live
+program's own method page in five parts: what it measures, the judgments it makes, its baseline, its known failure
+modes, and what it shows when a source fails. `tools/build_cards.py` writes `docs/method-cards.md` from the cards
+and the registry (name, family, refresh hours, licence and terms); `--check` and `tests/test_cards.py` keep the page
+in step and hold every live program to a card. The page is about the whole suite, so `sync.py` does not copy it into
+programs.
+
 **0.6.31 (9 Dec 2026): a tradecraft page.** `docs/tradecraft.md` maps each of ICD 203's nine tradecraft standards
 to the contract fields that carry it, what the linter does, counts from the live snapshot and where to look.
 
@@ -287,7 +295,7 @@ browser module.
 
 **0.6.12 (24 Nov 2026): zone list rebuilt from Watchfloor's catalog at 3ab3a28.** The retired zone `17_Horn_of_Africa` keeps its reason without a name. Text only; keys, countries and map points unchanged.
 
-**Tests:** `python tests/test_kit.py`, `python tests/test_history.py` and `node tests/test_js.mjs`.
+**Tests:** `python tests/test_kit.py`, `python tests/test_history.py`, `python tests/test_cards.py` and `node tests/test_js.mjs`.
 
 **Claims.** The methods are aligned with the principles of ICD 203, 206 and 208. Those directives bind US Intelligence
 Community elements only; this is an independent, non-commercial research effort, so it never claims compliance. Only

@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "wake",
+ "read_on": "2026-12-09",
+ "method_page": null,
+ "measures": "Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; and UKMTO's maritime incident reports.",
+ "judgments": "None. Every item is an observation, tier routine or anomaly, with no probability, no likelihood term and no forecast.",
+ "baseline": "The mean daily count over the newest 7 days against the 7-day means ending on each of the 91 days before: a robust z from their median and median absolute deviation, tripping at 3.5 or more either way with a change of at least 25%. A standing shift is judged against the same weeks of the year from before it began.",
+ "failure_modes": [
+  "PortWatch counts transits seen in AIS. A ship crossing with its transponder off is not counted, so a fall can be a fall in AIS-visible traffic and not in traffic (assumption WK-ASM-1, untested).",
+  "PortWatch updates weekly; its newest day is 2 to 9 days old in ordinary weeks.",
+  "A thin baseline has no usable scale: under one vessel a week there is no z, and the page says too thin to score.",
+  "An AIS gap or slow spell near a subsea line says nothing alone about what the vessel did (WK-ASM-2, untested)."
+ ],
+ "no_data": "A chokepoint with any of its newest 7 days missing is listed on the page and left out of the feed."
+}

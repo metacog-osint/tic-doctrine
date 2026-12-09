@@ -1,0 +1,17 @@
+{
+ "card": "tic-method-card/1",
+ "program": "watchfloor",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/more-context/blob/main/doctrine/method.md",
+ "measures": "News attention to each conflict zone and topic. GDELT articles are grouped into stories so reprints count once, and kept only when the headline names the zone. Beside attention: articles carrying a violent event (CAMEO 18 to 20) placed in the zone's countries, every country's article and violent-event counts, and coverage split by source group.",
+ "judgments": "None. Every item is an observation, tier routine or anomaly. Warnings wait for the zone charters; until then an anomaly sets no watch condition.",
+ "baseline": "Each measure against the entity's own previous 28 complete days (a z on a log scale, adjusted for weekday) and against its 90-day median. Both are rolling. The 90-day ratio is published beside every z, because a long war can sit inside the 28-day window.",
+ "failure_modes": [
+  "Attention can rise because the news cycle turned to a zone, not because something changed there (assumption WF-AS-1, strained).",
+  "The headline filter scored 82% precision and 78% retention on the labelled set, which likely flatters it (WF-AS-2).",
+  "GDELT's geocoder can misplace single events, so Watchfloor reads country counts, not single events (WF-AS-3, strained).",
+  "A steady signal can come to look normal inside a rolling window (WF-AS-4, strained).",
+  "Some outlets' feeds refuse cloud addresses, and GDELT does not recover all of them (WF-AS-5, broken)."
+ ],
+ "no_data": "A partial day gets no attention z and no alarm. A missing day turns its layer grey and reads no data, never quiet."
+}

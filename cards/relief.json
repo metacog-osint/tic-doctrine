@@ -1,0 +1,17 @@
+{
+ "card": "tic-method-card/1",
+ "program": "relief",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/relief/blob/main/doctrine/method.md",
+ "measures": "Four publishers' own records: IFRC emergency appeals and DREF allocations, with amounts requested and funded and people targeted; WHO Disease Outbreak News notices; OCHA's funding and needs figures for response plans; and counts of ReliefWeb reports.",
+ "judgments": "None. Every item is an observation, tier routine or anomaly.",
+ "baseline": "For each country, the emergencies that drew their first IFRC appeal in the last 90 days against that country's own average per 90 days over the ten years before, with the Poisson tail probability published beside it. Regional and global appeals count toward no country's baseline.",
+ "failure_modes": [
+  "An IFRC appeal shows where the Red Cross and Red Crescent asked for money. Crises the ICRC, the UN or a government leads may have none: no appeal does not mean no need (assumption RL-ASM-1).",
+  "IFRC keeps many appeals marked Active long after their end date: 205 of 366 on 16 Nov 2026 (RL-ASM-2, strained).",
+  "A WHO notice dates WHO's publication, often weeks after the member state's notification, not the outbreak (RL-ASM-3).",
+  "Funding given outside a plan, or not reported, is not counted, so a low funded share can understate what reached a response (RL-ASM-5).",
+  "A count of ReliefWeb reports measures reporting attention, not need or severity (RL-ASM-6)."
+ ],
+ "no_data": "A lane that fails keeps its last good items, marked as such, and the feed's health block says the source is failing. It never reads as nothing new."
+}

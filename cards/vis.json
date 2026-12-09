@@ -1,0 +1,16 @@
+{
+ "card": "tic-method-card/1",
+ "program": "vis",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/vis/blob/main/doctrine/method.md",
+ "measures": "For each of Watchfloor's 16 conflict zones over the next 7 days: how likely weather is to degrade air, ISR, maritime or ground operations, and which hazard drives it. The probability is the share of members of two global ensembles (NOAA GEFS, 31 members; ECMWF IFS, 51) that reach an Amber or Red threshold, each model weighted equally. Also when it is dark, and how much of the night has the moon down or under a quarter lit.",
+ "judgments": "Forecasts. Each carries the probability as a number, its ICD 203 likelihood term, a separate confidence, alternatives and a resolution rule. The stoplight follows the UK Met Office likelihood-by-impact matrix. Thresholds are indicative: these are not official forecasts and not fit for flight planning.",
+ "baseline": "None: a forecast is not an anomaly against a baseline. Every archived forecast is checked against the station's METAR reports once its UTC day has ended plus 6 hours.",
+ "failure_modes": [
+  "Raw ensemble member shares are used as probabilities before any calibration; whether they fit the ICD 203 bands is untested (assumption VS-ASM-2).",
+  "11 of the 31 stations returned no METAR reports on 24 Nov 2026; their forecasts count as unresolved and are never filled.",
+  "One named airfield or port stands for each zone's weather: a point, not the whole zone (VS-ASM-1).",
+  "Both ensembles are 3-hourly, and a transient hazard must hold on two consecutive steps, so a shorter hazard is not counted."
+ ],
+ "no_data": "A model whose newest run is more than 24 hours old is left out and named in the feed and on the page, so a forecast can rest on one model and says so."
+}

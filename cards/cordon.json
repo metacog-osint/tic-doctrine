@@ -1,0 +1,15 @@
+{
+ "card": "tic-method-card/1",
+ "program": "cordon",
+ "read_on": "2026-12-09",
+ "method_page": "https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md",
+ "measures": "Official warnings that tell people to stay away: travel advisories and embassy departure status from the US and other governments, CDC travel health notices, EASA conflict-zone bulletins, FAA flight prohibitions for foreign airspace, NGA navigational warnings for ships, and the FAA's ground stops, delay programs, airport closures and temporary flight restrictions.",
+ "judgments": "None. Every item is an observation of what an authority said. Cordon reports the reason an authority lists and never infers a cause.",
+ "baseline": "The previous value: a level change or a departure order in the last 30 days is an anomaly against it. A navigational warning of a security incident, mines, piracy, GNSS interference, a launch or an exercise is an anomaly for 72 hours against the warnings in force before it. FAA ground stops are judged against Cordon's own 30 days of counts: one more than the 99th percentile, never under 3.",
+ "failure_modes": [
+  "Cordon's phrase set may miss a departure order or suspension written in an advisory's text (assumption CD-AS-2, strained).",
+  "US embassy alert feeds were down on 31 Oct 2026 and the assumption that they are reachable is recorded as broken (CD-AS-4), so that layer may be empty.",
+  "A single ground stop on a normal day, every ground delay program and every closure is routine, so short local disruption does not show as unusual."
+ ],
+ "no_data": "A source that fails keeps its last good data, marked with its age. Each list goes stale on its own clock (FAA programs after 3 hours, flight restrictions after 6, most advisory lists after 48) and a stale list is withheld."
+}
