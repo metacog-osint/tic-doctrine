@@ -1,13 +1,15 @@
 """Which countries does a point or shape fall in? (geo/countries.json, Natural Earth, public domain)
 
 Coarse by design (rings thinned to about 5 km): use it to tag items, not to draw borders. Points at sea return no
-country; the named sea areas are in geo/seas.json (sea_at, sea_areas_for_geometry; kit 0.6.0). Codes are ISO 3166-1 alpha-2 (Taiwan is TW, Kosovo XK), as the feed
+country, and so does a coast town that the thinning left just outside its ring (Kyrenia, Cyprus, is one):
+country_at(lat, lon, within_km=5) gives such a point the nearest country. The named sea areas are in geo/seas.json (sea_at, sea_areas_for_geometry; kit 0.6.0). Codes are ISO 3166-1 alpha-2 (Taiwan is TW, Kosovo XK), as the feed
 contract requires, and names are full names ("South Sudan", not "S. Sudan"). The worldview is ISO 3166-1's, not
 Natural Earth's de facto lines: Crimea is UA, the Golan Heights SY, Western Sahara EH, Somaliland SO and Northern
 Cyprus CY (kit 0.6.25).
 """
 
 import json
+import math
 from functools import cache
 from pathlib import Path
 
@@ -45,14 +47,39 @@ def _in_ring(x, y, ring):
     return inside
 
 
-def country_at(lat: float, lon: float) -> str | None:
-    """ISO 3166-1 alpha-2 code at a point, or None at sea."""
+def country_at(lat: float, lon: float, within_km: float = 0.0) -> str | None:
+    """ISO 3166-1 alpha-2 code at a point, or None at sea.
+
+    With within_km, a point inside no country gets the country whose coast or border is nearest, when that is
+    no further than within_km. The rings are thinned to about 5 km, so within_km=5 reads a harbour or a coast
+    town as its country; the default, 0, keeps every point outside the rings at sea.
+    """
     for c in _countries():
         b = c["bbox"]
         if b[0] <= lon <= b[2] and b[1] <= lat <= b[3]:
             if any(_in_ring(lon, lat, r) for r in c["rings"]):
                 return c["cc"]
-    return None
+    return _nearest_country(lat, lon, within_km) if within_km > 0 else None
+
+
+def _nearest_country(lat: float, lon: float, km: float) -> str | None:
+    """The country with a ring edge within km of the point, nearest first (flat-earth distances, fine at this scale)."""
+    ky, kx = 111.32, 111.32 * max(math.cos(math.radians(lat)), 0.01)
+    dy, dx = km / ky, km / kx
+    best, best_cc = km, None
+    for c in _countries():
+        b = c["bbox"]
+        if not (b[0] - dx <= lon <= b[2] + dx and b[1] - dy <= lat <= b[3] + dy):
+            continue
+        for ring in c["rings"]:
+            for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+                ax, ay, bx, by = (x1 - lon) * kx, (y1 - lat) * ky, (x2 - lon) * kx, (y2 - lat) * ky
+                ex, ey = bx - ax, by - ay
+                t = max(0.0, min(1.0, -(ax * ex + ay * ey) / (ex * ex + ey * ey))) if ex or ey else 0.0
+                d = math.hypot(ax + t * ex, ay + t * ey)
+                if d <= best:
+                    best, best_cc = d, c["cc"]
+    return best_cc
 
 
 def countries_in(points) -> list[str]:
