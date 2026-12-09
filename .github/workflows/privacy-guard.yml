@@ -1,5 +1,7 @@
 name: privacy-guard
-# Reusable check: fails a pull request that adds a local path, machine name or private file name.
+# Reusable check: fails a pull request, or a push, that adds a local path, machine name or private file name.
+# A pull request is checked against its base, a push against the commit the branch pointed to before it.
+# The guard needs that commit in the clone, hence fetch-depth: 0 below.
 on:
   workflow_call:
 permissions:
@@ -20,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python .tic-guard/tic.py guard --base "$BASE_SHA"
