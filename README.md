@@ -15,6 +15,7 @@ drawn on one map (COP) and scored (Verdict).
 | `js/tic-doctrine.js` | The same likelihood, confidence, lifeline, ladder and tip-matching logic for web pages (ES module, no dependencies) |
 | `vocab/programs.json` | The suite registry: every program, its feed, its home layer, and the datasets it owns |
 | `docs/` | The contract, the reader's language key, the confidence rubric, the sources-and-withholding page, the history log format, the significance method for closures and official warnings (draft) |
+| `corrections/` | The suite's corrections log (`tic-correction/1`, append-only); `tools/build_corrections.py` writes it to [`docs/corrections.md`](docs/corrections.md). [`docs/standards.md`](docs/standards.md) is the versioned front page of the analytic standards |
 | `cards/` | A method card per live program (`tic-method-card/1`): what it measures, the judgments it makes, its baseline, its known failure modes and what it shows when a source fails. `tools/build_cards.py` writes them, with each program's licence from the registry, to [`docs/method-cards.md`](docs/method-cards.md) |
 | `templates/doctrine/` | A program's registers: requirements, indicators and warning problems, assumptions, function map, sources, method |
 | `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit |
@@ -185,6 +186,15 @@ the changed fields and the content hashes before and after (`docs/history-log.md
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
 
+**0.6.34 (9 Dec 2026): the analytic standards, versioned, and a corrections log.** `docs/standards.md`
+(`tic-standards-1.0`) gathers the standards every program works to (tradecraft, language key, confidence rubric,
+event ladder, sources and withholding, feed contract, history log, method cards, corrections) under one version
+number and one change log, with the rule for when the version moves. `corrections/corrections.jsonl`
+(`tic-correction/1`) is an append-only log of what a program published that was wrong and the fix;
+`tools/build_corrections.py` writes `docs/corrections.md` from it, and `--check` and `tests/test_corrections.py` hold
+each line to the format and keep the page in step. Forecast corrections stay in Verdict's ledger. Neither page is
+copied into programs.
+
 **0.6.33 (9 Dec 2026): flown launches are Launch's.** Launch's `owns` adds flown launches (each launch of the last
 7 days at its pad, from GCAT's launch list joined with Launch Library 2), which its feed carries from method
 `launch-1.4` as `launch:flown:*`. Orbit's row keeps the objects cataloged from each launch. Launch's method card says
@@ -300,7 +310,7 @@ browser module.
 
 **0.6.12 (24 Nov 2026): zone list rebuilt from Watchfloor's catalog at 3ab3a28.** The retired zone `17_Horn_of_Africa` keeps its reason without a name. Text only; keys, countries and map points unchanged.
 
-**Tests:** `python tests/test_kit.py`, `python tests/test_history.py`, `python tests/test_cards.py` and `node tests/test_js.mjs`.
+**Tests:** `python tests/test_kit.py`, `python tests/test_history.py`, `python tests/test_cards.py`, `python tests/test_corrections.py` and `node tests/test_js.mjs`.
 
 **Claims.** The methods are aligned with the principles of ICD 203, 206 and 208. Those directives bind US Intelligence
 Community elements only; this is an independent, non-commercial research effort, so it never claims compliance. Only
