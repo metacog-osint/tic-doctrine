@@ -1,6 +1,6 @@
 // Browser-module tests (Node, no dependencies): node tests/test_js.mjs
 import assert from "node:assert/strict";
-import { eventState, coverageClass, termFor, likelihoodLabel, judgmentChips, lifelineStatus, ladderRung, changeText, indicatorStyle, countryPoint, actorStyle, actorLabel, tips, tipMatches, asOfDateLabel, eventInterval, seaName, zoneName, VOCAB } from "../js/tic-doctrine.js";
+import { eventState, coverageClass, termFor, likelihoodLabel, judgmentChips, lifelineStatus, ladderRung, changeText, indicatorStyle, countryPoint, actorStyle, actorLabel, tips, tipMatches, asOfDateLabel, eventInterval, seaName, zoneName, chartCsv, chartSvg, embedSnippet, VOCAB } from "../js/tic-doctrine.js";
 
 const cases = { 0: "almost_no_chance", 0.05: "very_unlikely", 0.2: "unlikely", 0.45: "roughly_even_chance",
   0.55: "roughly_even_chance", 0.551: "likely", 0.8: "likely", 0.801: "very_likely", 0.95: "very_likely", 0.951: "almost_certain", 1: "almost_certain" };
@@ -111,3 +111,13 @@ assert.equal(coverageClass({ independent: 0, set_aside: [], not_counted: [{ id: 
 assert.equal(coverageClass({ independent: 0, set_aside: [] }).id, "none");
 assert.equal(coverageClass({ independent: 3, set_aside: [{ id: "x" }] }).id, "several");
 console.log("test_js.mjs: all passed");
+
+// chart downloads and embeds
+assert.equal(chartCsv([["day", "n"], ["2026-12-01", 3]]), "day,n\r\n2026-12-01,3\r\n");
+assert.equal(chartCsv([{ a: 'x,"y"', b: -2 }, { a: "=1+1", b: null }], ["a", "b"]), 'a,b\r\n"x,""y""",-2\r\n\'=1+1,\r\n');
+const svgOut = chartSvg('<svg viewBox="0 0 1 1" onload="x()"><script>alert(1)</script><path d="M0 0"/></svg>', "A & B");
+assert.ok(svgOut.includes('xmlns="http://www.w3.org/2000/svg"') && svgOut.includes("<title>A &amp; B</title>"));
+assert.ok(!/script|onload/i.test(svgOut));
+assert.throws(() => chartSvg("<div></div>"));
+assert.ok(embedSnippet("https://cop.theintelligence.company/place/ua", { title: 'a"b' }).includes('title="a&quot;b"'));
+assert.throws(() => embedSnippet("http://example.com"));
