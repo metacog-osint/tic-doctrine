@@ -11,7 +11,7 @@ drawn on one map (COP) and scored (Verdict).
 | `vocab/` | Reference vocabularies: ICD 203 likelihood with UK and Kent crosswalks; the confidence rubric; contract enums; JP 3-04 information aspects, PMESII-PT, ASCOPE, the competition continuum; CISA's 55 National Critical Functions with a published sector and lifeline crosswalk; FEMA's eight lifelines and status colours; response ladders (PAGER, USGS volcano alert levels, GDACS, Copernicus EMS, IFRC, EASA, State Department); Admiralty grades; ICD 203's nine tradecraft standards; actor roles and types, and source owners, for characterising entities and sides without friend-or-foe labels; the suite's shared zone keys (`zones.json`, Watchfloor's) |
 | `schema/` | Feed contract v2 as JSON Schema |
 | `geo/` | Country outlines and label points, US state outlines, and the sea gazetteer (`seas.json`, Natural Earth's named marine areas, public domain) |
-| `python/tic_doctrine/` | Likelihood, confidence, contract checks, the tradecraft linter, register checks, source health, withholding counts, tips between programs, the history log (standard library only) |
+| `python/tic_doctrine/` | Likelihood, confidence, contract checks, the tradecraft linter, register checks, source health, withholding counts, tips between programs, the history log, Atom and JSON feeds (standard library only) |
 | `js/tic-doctrine.js` | The same likelihood, confidence, lifeline, ladder and tip-matching logic for web pages (ES module, no dependencies) |
 | `vocab/programs.json` | The suite registry: every program, its feed, its home layer, and the datasets it owns |
 | `docs/` | The contract, the reader's language key, the confidence rubric, the sources-and-withholding page, the history log format, the significance method for closures and official warnings (draft) |
@@ -185,6 +185,15 @@ Registry text only.
 the changed fields and the content hashes before and after (`docs/history-log.md`); `history.apply_edit()` applies
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
+
+**0.6.36 (10 Dec 2026): feeds a reader can subscribe to.** `feeds.py` and `tic.py feeds` write Atom 1.0 and
+JSON Feed 1.1 files from a program's tic-feed/2 feed: one pair for every item, one per `--view` (the items whose
+property or id part has one of the listed values) and one per value of each `--by` group (per region, zone or kind),
+with an `index.json` (`tic-feeds/1`) listing every file. One entry per item and status (tier and response_stage,
+plus any `--status-key`), so an item's appearance and each move of its level are entries and an edit is not; nothing
+is kept between runs. Judgments are quoted as the item states them. `feeds.alternate_links()` gives a page's
+`<link rel="alternate">` tags, `feeds.subscribe_html()` a list for a Subscribe section, and `tic.py feeds --check`
+validates a folder of feeds.
 
 **0.6.35 (10 Dec 2026): a mapping to the OWASP OSINT Verification Standard.** `docs/oovs-mapping.md` reads each of
 the ten requirements of OOVS v0.1.0 against the kit: what meets it, and what does not yet (no per-collection purpose
