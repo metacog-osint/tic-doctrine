@@ -50,7 +50,7 @@ class Log(unittest.TestCase):
 
     def test_the_page_is_not_copied_into_programs(self):
         import sync
-        for page in ("docs/corrections.md", "docs/standards.md"):
+        for page in ("docs/corrections.md", "docs/standards.md", "docs/oovs-mapping.md"):
             self.assertIn(page, sync.NOT_VENDORED)
         self.assertNotIn("corrections", sync.PARTS)
 
@@ -62,6 +62,12 @@ class Standards(unittest.TestCase):
         self.assertGreaterEqual(len(links), 9)
         for link in links:
             self.assertTrue((ROOT / "docs" / link).exists(), link)
+
+    def test_the_oovs_mapping_covers_all_ten_requirements(self):
+        page = (ROOT / "docs" / "oovs-mapping.md").read_text(encoding="utf-8")
+        rows = re.findall(r"^\| \*\*(\d\d) [^|]+\| (Met by|Met by, mostly|Partly) \|", page, re.M)
+        self.assertEqual([n for n, _ in rows], [f"{i:02d}" for i in range(1, 11)])
+        self.assertIn("not an\nOOVS assessment", page)
 
     def test_the_version_and_the_change_log_agree(self):
         page = (ROOT / "docs" / "standards.md").read_text(encoding="utf-8")

@@ -15,7 +15,7 @@ drawn on one map (COP) and scored (Verdict).
 | `js/tic-doctrine.js` | The same likelihood, confidence, lifeline, ladder and tip-matching logic for web pages (ES module, no dependencies) |
 | `vocab/programs.json` | The suite registry: every program, its feed, its home layer, and the datasets it owns |
 | `docs/` | The contract, the reader's language key, the confidence rubric, the sources-and-withholding page, the history log format, the significance method for closures and official warnings (draft) |
-| `corrections/` | The suite's corrections log (`tic-correction/1`, append-only); `tools/build_corrections.py` writes it to [`docs/corrections.md`](docs/corrections.md). [`docs/standards.md`](docs/standards.md) is the versioned front page of the analytic standards |
+| `corrections/` | The suite's corrections log (`tic-correction/1`, append-only); `tools/build_corrections.py` writes it to [`docs/corrections.md`](docs/corrections.md). [`docs/standards.md`](docs/standards.md) is the versioned front page of the analytic standards, and [`docs/oovs-mapping.md`](docs/oovs-mapping.md) maps them to the OWASP OSINT Verification Standard |
 | `cards/` | A method card per live program (`tic-method-card/1`): what it measures, the judgments it makes, its baseline, its known failure modes and what it shows when a source fails. `tools/build_cards.py` writes them, with each program's licence from the registry, to [`docs/method-cards.md`](docs/method-cards.md) |
 | `templates/doctrine/` | A program's registers: requirements, indicators and warning problems, assumptions, function map, sources, method |
 | `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit |
@@ -185,6 +185,12 @@ Registry text only.
 the changed fields and the content hashes before and after (`docs/history-log.md`); `history.apply_edit()` applies
 one. `valid_until` and `data_as_of` join `published_at` as fields that change on every run, so `updates` counts
 content edits, not runs. Without the option a program's log is unchanged.
+
+**0.6.35 (10 Dec 2026): a mapping to the OWASP OSINT Verification Standard.** `docs/oovs-mapping.md` reads each of
+the ten requirements of OOVS v0.1.0 against the kit: what meets it, and what does not yet (no per-collection purpose
+record, no model record in the feed contract, no second approver before release, among others). It keeps source
+reliability, information credibility, likelihood and confidence apart in one table, as OOVS asks. It is a mapping,
+not an OOVS assessment. The standards move to `tic-standards-1.1`. The page is not copied into programs.
 
 **0.6.34 (9 Dec 2026): the analytic standards, versioned, and a corrections log.** `docs/standards.md`
 (`tic-standards-1.0`) gathers the standards every program works to (tradecraft, language key, confidence rubric,
