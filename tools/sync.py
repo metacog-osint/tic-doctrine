@@ -22,10 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTS = ["tic.py", "vocab", "geo", "python/tic_doctrine", "js", "schema", "docs", "LICENSE", "README.md"]
 SKIP = {"__pycache__"}
 # Draft notes that no program reads stay in the kit repo and are not copied into programs.
-# The method cards, standards, corrections and OOVS mapping pages and the crisis lead-up replay note are about the
-# whole suite, so they stay here too.
+# The method cards, standards, corrections and OOVS mapping pages, the crisis lead-up replay note and the
+# significance case file are about the whole suite, so they stay here too.
 NOT_VENDORED = {"docs/significance.md", "docs/method-cards.md", "docs/standards.md", "docs/corrections.md",
-                "docs/oovs-mapping.md", "docs/crisis-leadup-replay.md"}
+                "docs/oovs-mapping.md", "docs/crisis-leadup-replay.md", "docs/cases.jsonl"}
 
 
 def files(base: Path):

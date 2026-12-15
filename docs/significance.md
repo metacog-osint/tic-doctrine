@@ -180,6 +180,16 @@ memory.
 The replay also counts the other way: how many routine footprints the rules would lift, so the tier does not drift into
 calling everything significant.
 
+**The file** is `docs/cases.jsonl` (format `tic-case/1`), checked by `tools/recall.py`. Each case lists its footprints
+by item id, the official lines no program read, its dated sources, and one `replays` entry per method version: the
+date, the method, the program that ran the replay, the tier the case reached, and how many routine footprints the same
+rules lifted in the replay's window. The replay runs where the rules live (Cordon for FAA TFRs); the file records the
+result, and `python tools/recall.py` reports recall by method version.
+
+**Recall at tic-significance-0.1** (Cordon, 14 Dec 2026): 0 of 1 cases at their expected tier, 1 of 1 notable or
+above. Iowa (SIG-2026-001) reaches notable on its cause; significant needs rarity, which is not measured yet. The same
+rules lifted 8 of 261 FAA TFRs held from 14 Nov to 14 Dec 2026.
+
 ## Output
 
 On each item, inside `measures` first, so no feed contract change is needed to start:
