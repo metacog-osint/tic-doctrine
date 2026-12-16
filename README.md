@@ -187,6 +187,10 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.38 (16 Dec 2026): the privacy guard reads word pieces.** `guard` also splits words at "-", "_", "~" and other
+punctuation and checks each piece and each pair of neighbouring pieces, so a blocked term joined to another word is
+still found. Two more blocked terms, held as hashes like the rest.
+
 **0.6.37 (10 Dec 2026): chart downloads and embeds for web pages.** `js/tic-doctrine.js` adds `chartCsv` (the chart's numbers as CSV, with spreadsheet-formula guarding), `chartSvg` (a standalone SVG file with scripts and handlers stripped), `addChartDownloads` (two buttons after a chart) and `embedSnippet` (an https-only iframe for a page or card). The kit's own code, written to the common pattern of a download button per chart; nothing is copied from another site's chart library.
 
 **0.6.36 (10 Dec 2026): feeds a reader can subscribe to.** `feeds.py` and `tic.py feeds` write Atom 1.0 and

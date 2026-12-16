@@ -47,6 +47,16 @@ class GuardTest(unittest.TestCase):
         word = frozenset({guard.digest("canary-host")})
         self.assertTrue(guard.blocked("see canary‑host", word))
 
+    def test_pieces_of_joined_words_are_read(self):
+        one = frozenset({guard.digest("canaryword")})
+        for line in ("see canaryword-cafe", "x_canaryword_y", "/srv/CANARYWORD.mil/", "Ｃａｎａｒｙｗｏｒｄ-x"):
+            self.assertTrue(guard.blocked(line, one), line)
+        two = frozenset({guard.digest("canary word")})
+        for line in ("Canary Word", "canary-word-team", "a_canary_word", "canary~word"):
+            self.assertTrue(guard.blocked(line, two), line)
+        for line in ("canarywords", "notcanaryword-x", "canary, then word"):
+            self.assertFalse(guard.blocked(line, one), line)
+
     def test_added_line_that_looks_like_a_header_is_read(self):
         diff = ("diff --git a/notes.md b/notes.md\n--- a/notes.md\n+++ b/notes.md\n@@ -0,0 +4,2 @@\n"
                 f"+++ {CANARY}\n+clean\n"
