@@ -3,7 +3,7 @@
  "program": "wake",
  "read_on": "2026-12-09",
  "method_page": null,
- "measures": "Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; and UKMTO's maritime incident reports.",
+ "measures": "Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; UKMTO's maritime incident reports; and, from Global Fishing Watch, AIS-off events worldwide, the activity of ships broadcasting a sanctions-listed IMO number, and vessels present and radar detections at the chokepoints.",
  "judgments": "None. Every item is an observation, tier routine or anomaly, with no probability, no likelihood term and no forecast.",
  "baseline": "The mean daily count over the newest 7 days against the 7-day means ending on each of the 91 days before: a robust z from their median and median absolute deviation, tripping at 3.5 or more either way with a change of at least 25%. A standing shift is judged against the same weeks of the year from before it began.",
  "failure_modes": [

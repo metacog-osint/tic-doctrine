@@ -187,6 +187,11 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.39 (22 Dec 2026): Wake's Global Fishing Watch lanes are live.** Wake's `owns` replaces the planned Global
+Fishing Watch line with what it now carries: AIS-off events worldwide and the activity of ships broadcasting a
+sanctions-listed IMO number (wake-2.11), and vessels present and radar detections at the 28 chokepoints (wake-2.12).
+Its terms add Global Fishing Watch's CC BY-NC 4.0 and credit. Wake's method card says the same. Registry text only.
+
 **0.6.38 (16 Dec 2026): the privacy guard reads word pieces.** `guard` also splits words at "-", "_", "~" and other
 punctuation and checks each piece and each pair of neighbouring pieces, so a blocked term joined to another word is
 still found. Two more blocked terms, held as hashes like the rest.
