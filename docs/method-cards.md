@@ -309,7 +309,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Wake
 
-**Measures.** Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; and UKMTO's maritime incident reports.
+**Measures.** Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; UKMTO's maritime incident reports; and, from Global Fishing Watch, AIS-off events worldwide, the activity of ships broadcasting a sanctions-listed IMO number, and vessels present and radar detections at the chokepoints.
 
 **Judgments.** None. Every item is an observation, tier routine or anomaly, with no probability, no likelihood term and no forecast.
 
@@ -326,7 +326,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Refreshed.** Expected within 240 hours; COP marks the feed stale after 408.
 
-**Licence and terms.** Wake code GNU AGPL-3.0; IMF PortWatch data under the IMF's terms of use (reuse with attribution, a transformation stated; automated bulk download needs the IMF's permission); Digitraffic AIS (Fintraffic) CC BY 4.0; OpenStreetMap subsea lines ODbL 1.0; sanctions list entries as joined by Headwind (OFAC SDN, a US government work; UK Sanctions List, OGL v3.0; France's Registre national des gels, Licence Ouverte 2.0; Canada's consolidated list, Canada.ca terms, non-commercial reproduction)
+**Licence and terms.** Wake code GNU AGPL-3.0; IMF PortWatch data under the IMF's terms of use (reuse with attribution, a transformation stated; automated bulk download needs the IMF's permission); Digitraffic AIS (Fintraffic) CC BY 4.0; OpenStreetMap subsea lines ODbL 1.0; sanctions list entries as joined by Headwind (OFAC SDN, a US government work; UK Sanctions List, OGL v3.0; France's Registre national des gels, Licence Ouverte 2.0; Canada's consolidated list, Canada.ca terms, non-commercial reproduction); Global Fishing Watch API v3 data CC BY-NC 4.0, non-commercial use only, credited Powered by Global Fishing Watch
 
 **Where.** Site <https://wake.theintelligence.company>; its method page is not public. Card read on 2026-12-09.
 
