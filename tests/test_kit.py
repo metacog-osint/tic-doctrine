@@ -618,6 +618,25 @@ class Tips(unittest.TestCase):
         tip["upstream"] = [{"lineage_id": "a", "independence_group": "g1"}, {"lineage_id": "b", "independence_group": "g2"}]
         src = tips.cite(tip, accessed_at=NOW)
         self.assertEqual((src["lineage_id"], src["independence_group"]), ("cordon:c1", "g1+g2"))
+        self.assertEqual(src["independence_groups"], ["g1", "g2"])
+
+    def test_cite_keeps_a_group_name_with_a_plus_whole(self):
+        tip = next(t for t in tips.tips(self.items(), INTERESTS, now=NOW) if t["item_id"] == "c1")
+        tip["upstream"] = [{"lineage_id": "a", "independence_group": "nws+spc"}, {"lineage_id": "b", "independence_group": "g2"}]
+        src = tips.cite(tip, accessed_at=NOW)
+        self.assertEqual(src["independence_groups"], ["g2", "nws+spc"])
+        self.assertEqual(contract.source_groups(src), ["g2", "nws+spc"])
+        self.assertEqual(contract.source_groups({"independence_group": "nws+spc"}), ["nws+spc"])  # the string form
+        tip["upstream"] = []
+        self.assertEqual(tips.cite(tip, accessed_at=NOW)["independence_groups"], ["cordon"])  # no upstream: the program
+        item = copy.deepcopy(GOOD["features"][0])
+        item["properties"]["sources"] = [src]
+        self.assertEqual([e for e in contract.check(item) if e[0] == "sources" and e[1] == "error"], [])
+        item["properties"]["sources"] = [dict(src, independence_groups="g2+nws")]  # a string is not the list
+        self.assertTrue([e for e in contract.check(item) if e[0] == "sources" and e[1] == "error"])
+        two = dict(src, grade="B1")  # two groups in one tip: credibility 1 is not warned
+        item["properties"]["sources"] = [two]
+        self.assertFalse([e for e in contract.check(item) if "credibility 1" in e[2]])
 
     def test_check_interests(self):
         self.assertEqual(tips.check_interests(INTERESTS), [])
