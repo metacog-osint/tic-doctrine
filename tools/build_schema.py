@@ -71,6 +71,12 @@ def schema() -> dict:
                            "outlet": {"type": "string"}, "source_type": {"type": "string"},
                            "descriptor": {"type": "string"}, "lineage_id": {"type": "string"},
                            "independence_group": {"type": "string"},
+                           "independence_groups": {"type": "array", "minItems": 1, "uniqueItems": True,
+                                                   "items": {"type": "string", "minLength": 1},
+                                                   "description": "Every independence group the source rests on, "
+                                                                  "for a source that traces to several (a tip from "
+                                                                  "another program). Read in place of "
+                                                                  "independence_group when present."},
                            "owner": {"enum": sorted(actors["source_owner"]["values"]),
                                      "description": actors["source_owner"]["basis"]},
                            "perspective": {"type": "string", "minLength": 1,

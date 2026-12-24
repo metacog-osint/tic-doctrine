@@ -187,6 +187,12 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.40 (24 Dec 2026): a tip's independence groups are a list.** `tips.cite()` adds `independence_groups`, the
+sorted list of the upstream groups a tip rests on (or the producer program), so a group name with "+" in it stays
+whole. The contract and schema accept the list on any source, and `contract.source_groups()` reads either form; the
+check of credibility 1 counts the list's groups. `independence_group` still carries the groups joined with "+" for
+readers of 0.6.39 and earlier, for one release.
+
 **0.6.39 (22 Dec 2026): Wake's Global Fishing Watch lanes are live.** Wake's `owns` replaces the planned Global
 Fishing Watch line with what it now carries: AIS-off events worldwide and the activity of ships broadcasting a
 sanctions-listed IMO number (wake-2.11), and vessels present and radar detections at the 28 chokepoints (wake-2.12).
