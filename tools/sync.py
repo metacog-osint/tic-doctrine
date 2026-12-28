@@ -26,7 +26,7 @@ SKIP = {"__pycache__"}
 # significance case file and the Bahrain worked example are about the whole suite, so they stay here too.
 NOT_VENDORED = {"docs/significance.md", "docs/method-cards.md", "docs/standards.md", "docs/corrections.md",
                 "docs/oovs-mapping.md", "docs/crisis-leadup-replay.md", "docs/cases.jsonl",
-                "docs/worked-example-bahrain-2026-11-15.md"}
+                "docs/worked-example-bahrain-2026-11-15.md", "docs/link-previews.md"}
 
 
 def files(base: Path):
