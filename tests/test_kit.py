@@ -361,6 +361,15 @@ class Geo(unittest.TestCase):
             self.assertEqual(geo.country_at(lat, lon), cc)
         self.assertIsNone(geo.point("ZZ"))
 
+    def test_enclaves(self):
+        """A country inside another's outline is found, not the country around it (the outlines have no holes)."""
+        from tic_doctrine import geo
+        for name, (lat, lon), want in (("Maseru", (-29.31, 27.48), "LS"), ("Lesotho", geo.point("LS"), "LS"),
+                                       ("San Marino", geo.point("SM"), "SM"), ("Vatican", geo.point("VA"), "VA"),
+                                       ("Bloemfontein", (-29.12, 26.21), "ZA"), ("Florence", (43.77, 11.25), "IT"),
+                                       ("St Peter's", (41.9022, 12.4539), "VA"), ("Castel Sant'Angelo", (41.9031, 12.4663), "IT")):
+            self.assertEqual(geo.country_at(lat, lon), want, name)
+
     def test_us_states_at_points(self):
         from tic_doctrine import geo
         for name, lat, lon, want in (("Kilauea", 19.421, -155.287, "US-HI"), ("Great Sitkin", 52.076, -176.13, "US-AK"),
