@@ -109,7 +109,7 @@
  "vis": {
   "name": "Vis",
   "url": "https://vis.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Vis: weather and moonlight forecasts for conflict zones",
   "description": "Vis forecasts how likely the next seven days' weather is to degrade operations at an airfield or port in each conflict zone, with tonight's moonlight and twilight.",
   "line": "Seven-day weather and moonlight forecasts for airfields and ports in conflict zones.",
@@ -130,7 +130,7 @@
  "blackout": {
   "name": "Blackout",
   "url": "https://blackout.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Blackout: internet and power outages worldwide",
   "description": "Blackout tracks internet outages, online censorship, route hijacks and power loss around the world, from IODA, Cloudflare Radar, OONI and providers' own reports.",
   "line": "Internet outages, censorship and power loss around the world, from open measurements.",
@@ -150,7 +150,7 @@
  "headwind": {
   "name": "Headwind",
   "url": "https://headwind.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Headwind: currencies, prices and sanctions against normal",
   "description": "Headwind compares currencies, energy prices and food prices with their own normal range, and lists changes to sanctions and export controls. Not investment advice.",
   "line": "Which currencies and prices have moved outside their own normal range.",
@@ -170,7 +170,7 @@
  "relief": {
   "name": "Relief",
   "url": "https://relief.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Relief: humanitarian appeals, funding and disease outbreaks",
   "description": "Relief shows where humanitarian appeals and UN plans are open, how well each is funded, and where the World Health Organization is reporting disease outbreaks.",
   "line": "Where humanitarian plans are short of funds, and where WHO reports outbreaks.",
@@ -212,7 +212,7 @@
  "launch": {
   "name": "Launch",
   "url": "https://launch.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Launch: rocket launches and reentry closure areas",
   "description": "Launch maps the airspace and sea areas closed for rocket launches and reentries, the scheduled launches that coincide with them, and every launch since 2012.",
   "line": "The air and sea areas closed for rocket launches and reentries, on one map.",
@@ -235,6 +235,10 @@
   "name": "Orbit",
   "url": "https://orbit.theintelligence.company",
   "clean_urls": true,
+  "own_sitemap": true,
+  "no_address": [
+   "object"
+  ],
   "title": "Orbit: satellites, reentries and orbit changes",
   "description": "Orbit shows what changed in Earth orbit: new satellites, reentries, satellites that moved and the objects near geostationary orbit, from public catalogs.",
   "line": "What changed in Earth orbit, from public satellite catalogs.",
@@ -256,7 +260,7 @@
  "wake": {
   "name": "Wake",
   "url": "https://wake.theintelligence.company",
-  "clean_urls": false,
+  "clean_urls": true,
   "title": "Wake: ship traffic through maritime chokepoints",
   "description": "Wake measures the ships crossing 28 straits and canals each week against the 90 days before and the same weeks a year earlier, from IMF PortWatch.",
   "line": "How many ships cross 28 straits and canals, against their own record.",

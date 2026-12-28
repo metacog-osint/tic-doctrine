@@ -34,9 +34,10 @@ def esc(text: str) -> str:
 
 def head(site: dict, title: str, description: str, path: str = "", version: str = "") -> str:
     """The block that goes under a page's title and description. `path` is the page's address after the site's, and
-    `version` changes with the card, so a site that keeps previews fetches the new one."""
+    `version` changes with the card, so a site that keeps previews fetches the new one. A page in the site's
+    `no_address` list shows a different thing for each query string, so it names no address."""
     url, image = site["url"] + "/" + path, f"{site['url']}/{CARD}" + (f"?v={version}" if version else "")
-    return "\n".join([
+    rows = [
         START,
         f'<link rel="canonical" href="{esc(url)}">',
         '<meta property="og:type" content="website">',
@@ -49,7 +50,10 @@ def head(site: dict, title: str, description: str, path: str = "", version: str 
         f'<meta property="og:image:height" content="{SIZE[1]}">',
         f'<meta property="og:image:alt" content="{esc(site["alt"])}">',
         '<meta name="twitter:card" content="summary_large_image">',
-        END])
+        END]
+    if path in site.get("no_address", []):
+        rows = [r for r in rows if 'rel="canonical"' not in r and 'property="og:url"' not in r]
+    return "\n".join(rows)
 
 
 def with_head(site: dict, page: str, path: str = "", version: str = "") -> str:
@@ -80,14 +84,16 @@ def pages(site: dict, folder: Path) -> dict[str, Path]:
     out = {}
     for f in sorted(folder.rglob("*.html")):
         rel = f.relative_to(folder).as_posix()
-        if rel.startswith(("vendor/", "data/")) or 'name="robots" content="noindex' in f.read_text(encoding="utf-8"):
+        if (rel == "404.html" or rel.startswith(("vendor/", "data/"))
+                or 'name="robots" content="noindex' in f.read_text(encoding="utf-8")):
             continue
         out[address(rel, site.get("clean_urls", False))] = f
     return dict(sorted(out.items()))
 
 
 def sitemap(site: dict, paths) -> str:
-    urls = "".join(f"  <url><loc>{esc(site['url'] + '/' + p)}</loc></url>\n" for p in sorted(paths))
+    urls = "".join(f"  <url><loc>{esc(site['url'] + '/' + p)}</loc></url>\n" for p in sorted(paths)
+                   if p not in site.get("no_address", []))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + "</urlset>\n")
 
@@ -102,7 +108,8 @@ def apply(site: dict, folder: Path) -> list[str]:
     for path, f in found.items():
         f.write_text(with_head(site, f.read_text(encoding="utf-8"), path, version), encoding="utf-8", newline="\n")
     (folder / "robots.txt").write_text(robots(site), encoding="utf-8", newline="\n")
-    (folder / "sitemap.xml").write_text(sitemap(site, found), encoding="utf-8", newline="\n")
+    if not site.get("own_sitemap"):   # a site whose build writes its own
+        (folder / "sitemap.xml").write_text(sitemap(site, found), encoding="utf-8", newline="\n")
     return list(found)
 
 
@@ -112,6 +119,8 @@ def problems(site: dict, page: str, path: str = "") -> list[str]:
             "og:image": f'content="{site["url"]}/{CARD}', "twitter:card": "summary_large_image", "lang": '<html lang="en"',
             "og:title": 'property="og:title"', "og:description": 'property="og:description"',
             "og:type": 'property="og:type"', "description": 'name="description"'}
+    if path in site.get("no_address", []):
+        del want["canonical link"], want["og:url"]
     flat = re.sub(r"\s+", " ", page)
     bad = [f"no {k}" for k, v in want.items() if v not in flat]
     if re.search(r'name="robots" content="noindex', flat):
@@ -136,6 +145,8 @@ def check(site: dict, folder: Path) -> list[str]:
     if not card.exists() or png_size(card.read_bytes()) != SIZE:
         bad.append(f"{CARD}: missing or not {SIZE[0]} by {SIZE[1]}")
     for name, text in (("robots.txt", robots(site)), ("sitemap.xml", sitemap(site, found))):
+        if name == "sitemap.xml" and site.get("own_sitemap"):
+            continue
         if not (folder / name).exists() or (folder / name).read_text(encoding="utf-8") != text:
             bad.append(f"{name}: missing or out of date")
     return bad
