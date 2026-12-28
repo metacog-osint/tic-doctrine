@@ -373,13 +373,13 @@ class Geo(unittest.TestCase):
     def test_us_states_at_points(self):
         from tic_doctrine import geo
         for name, lat, lon, want in (("Kilauea", 19.421, -155.287, "US-HI"), ("Great Sitkin", 52.076, -176.13, "US-AK"),
-                                     ("Fargo", 46.8772, -96.7898, "US-ND"), ("Moorhead", 46.8738, -96.7676, "US-MN"),
+                                     ("Omaha", 41.2565, -95.9345, "US-NE"), ("Council Bluffs", 41.2619, -95.8608, "US-IA"),
                                      ("Kansas City KS", 39.11, -94.63, "US-KS"), ("San Juan", 18.46, -66.1, None),
                                      ("Windsor ON", 42.30, -83.03, None), ("Gulf of Mexico", 27.0, -90.0, None)):
             self.assertEqual(geo.subdivision_at(lat, lon), want, name)
-        ring = {"type": "Polygon", "coordinates": [[[-96.9, 46.8], [-96.6, 46.8], [-96.6, 46.95], [-96.9, 46.95],
-                                                    [-96.9, 46.8]]]}
-        self.assertEqual(geo.subdivisions_for_geometry(ring), ["US-MN", "US-ND"])
+        ring = {"type": "Polygon", "coordinates": [[[-96.0, 41.2], [-95.8, 41.2], [-95.8, 41.3], [-96.0, 41.3],
+                                                    [-96.0, 41.2]]]}
+        self.assertEqual(geo.subdivisions_for_geometry(ring), ["US-IA", "US-NE"])
         dc = {"type": "Polygon", "coordinates": [[[-77.34, 38.59], [-76.74, 38.59], [-76.74, 39.19], [-77.34, 39.19],
                                                   [-77.34, 38.59]]]}
         self.assertEqual(geo.subdivisions_for_geometry(dc), ["US-DC", "US-MD", "US-VA"])  # DC holds no vertex
