@@ -187,6 +187,11 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.41 (28 Dec 2026): `country_at` reads enclaves.** The country outlines have no holes, so a point in Lesotho,
+San Marino or Vatican City came back as the country around it. `country_at` now returns the smallest outline that
+holds the point. `countries_overlapping` still names both countries for a shape inside an enclave.
+Vatican City's outline is now a hand-set approximate box, because Natural Earth's rounded ring missed the city.
+
 **0.6.40 (24 Dec 2026): a tip's independence groups are a list.** `tips.cite()` adds `independence_groups`, the
 sorted list of the upstream groups a tip rests on (or the producer program), so a group name with "+" in it stays
 whole. The contract and schema accept the list on any source, and `contract.source_groups()` reads either form; the

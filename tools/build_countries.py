@@ -59,6 +59,11 @@ MOVES = [
 ]
 
 
+# Outlines set by hand, unrounded, in place of Natural Earth's. Vatican City is about 1 km across: its 1:50m ring, rounded
+# to 0.01 degree, lies west of the city and misses its own label point. This is an approximate box around the city.
+OUTLINES = {"VA": [[[12.445, 41.9], [12.459, 41.9], [12.459, 41.908], [12.445, 41.908], [12.445, 41.9]]]}
+
+
 def code(pr) -> str | None:
     """ISO 3166-1 alpha-2 code for a Natural Earth feature, or None (Somaliland, Northern Cyprus and the like)."""
     for key in ("ISO_A2", "ISO_A2_EH"):
@@ -177,7 +182,8 @@ def _bbox(rings):
 def source(src_name: str) -> str:
     return (f"Natural Earth admin 0 countries ({src_name}), public domain; rings thinned to {TOL} deg and rounded to "
             "0.01 deg, codes made ISO 3166-1 alpha-2 (Taiwan TW), areas moved to the ISO 3166-1 worldview (Crimea UA, Golan Heights SY, "
-            "Western Sahara EH, Somaliland SO, Northern Cyprus CY) and short names made full by tools/build_countries.py")
+            "Western Sahara EH, Somaliland SO, Northern Cyprus CY) and short names made full by tools/build_countries.py; "
+            "Vatican City is a hand-set approximate box")
 
 
 def main() -> int:
@@ -200,6 +206,7 @@ def main() -> int:
             outer = thin(poly[0])           # holes are rare at this scale and ignored
             if outer:
                 rings.append(outer)
+        rings = OUTLINES.get(cc, rings)
         rings, moved = move(cc, rings)
         moved_all += moved
         if rings:
