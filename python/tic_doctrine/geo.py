@@ -359,8 +359,7 @@ def subdivision_at(lat: float, lon: float) -> str | None:
     """ISO 3166-2 code of the state at a point ("US-HI"), or None at sea, outside the covered countries (the United
     States for now; territories such as Puerto Rico have their own ISO country code). Outlines are Natural Earth
     1:10m (geo/subdivisions.json): within about 1 km of a state line or coast a point can get the neighbour or None
-    (checked 15 Nov 2026: Fargo ND, West Fargo ND and Moorhead MN right; at Grand Forks the line sits about 1 km east
-    of the Red River)."""
+    (checked 15 Nov 2026 on cities that share a state line; along a river border the line can sit about 1 km off)."""
     for sd in _subdivisions():
         b = sd["bbox"]
         if b[0] <= lon <= b[2] and b[1] <= lat <= b[3] and any(_in_ring(lon, lat, r) for r in sd["rings"]):

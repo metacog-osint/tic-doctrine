@@ -187,6 +187,10 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.42 (28 Dec 2026): the privacy guard reads three words in a row and keeps a second list.** `guard` also checks
+each run of three neighbouring word pieces. Six more blocked terms, held as hashes like the rest, apply to code,
+pages, documents, file names and commit messages, and not to data files, where the same words are ordinary.
+
 **0.6.41 (28 Dec 2026): `country_at` reads enclaves.** The country outlines have no holes, so a point in Lesotho,
 San Marino or Vatican City came back as the country around it. `country_at` now returns the smallest outline that
 holds the point. `countries_overlapping` still names both countries for a shape inside an enclave.

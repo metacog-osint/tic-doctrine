@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
@@ -56,6 +57,20 @@ class GuardTest(unittest.TestCase):
             self.assertTrue(guard.blocked(line, two), line)
         for line in ("canarywords", "notcanaryword-x", "canary, then word"):
             self.assertFalse(guard.blocked(line, one), line)
+
+    def test_three_pieces_in_a_row_are_read(self):
+        three = frozenset({guard.digest("canary word here")})
+        for line in ("the Canary Word Here", "canary-word-here.md"):
+            self.assertTrue(guard.blocked(line, three), line)
+        self.assertFalse(guard.blocked("canary word, not here", three))
+
+    def test_the_text_list_leaves_data_files_alone(self):
+        with mock.patch.object(guard, "BLOCKED_IN_TEXT", frozenset({guard.digest("canaryplace")})):
+            for path in ("README.md", "site/index.html", "commit message", "config/data.json"):
+                self.assertTrue(guard.flagged(path, "in Canaryplace"), path)
+            for path in ("data/a.json", "site/data/today.json", "x/y.geojson", "site/veterans/veterans-day/app.js"):
+                self.assertFalse(guard.flagged(path, "in Canaryplace"), path)
+                self.assertTrue(guard.flagged(path, CANARY), path)
 
     def test_added_line_that_looks_like_a_header_is_read(self):
         diff = ("diff --git a/notes.md b/notes.md\n--- a/notes.md\n+++ b/notes.md\n@@ -0,0 +4,2 @@\n"

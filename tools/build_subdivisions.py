@@ -4,8 +4,8 @@
 
 Keeps the ISO 3166-2 code (`iso_3166_2`), the name and each polygon ring thinned to points at least TOL degrees
 apart and rounded to 0.001 degree (about 100 m), for the countries in COUNTRIES only (the United States for now).
-Finer than geo/countries.json on purpose: state lines run through cities (the Red River between Fargo, ND and
-Moorhead, MN is about 1 km from either downtown), so a 5 km thinning would put a city in the wrong state. Still for
+Finer than geo/countries.json on purpose: state lines run through cities (a river border can be about 1 km
+from either downtown), so a 5 km thinning would put a city in the wrong state. Still for
 tagging items, not for drawing borders.
 """
 
