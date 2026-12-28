@@ -13,12 +13,15 @@ shows link previews reads the served HTML and runs no scripts, so all of it is s
 - `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` with its size and alternative text, and
   a `twitter:card` of `summary_large_image`.
 
-The home page takes its title and description from `link_previews.json`. Every other page keeps its own. A page marked
-`noindex`, such as the 404 page, gets no block and stays out of the sitemap.
+The home page takes its title and description from `link_previews.json`. Every other page keeps its own. The 404 page
+and any page marked `noindex` get no block and stay out of the sitemap.
 
 ## Adding a site
 
-1. Add the site to `tools/link_previews.json`. `clean_urls` is true when the host serves `/method` for `method.html`.
+1. Add the site to `tools/link_previews.json`. `clean_urls` is true when the host serves `/method` for `method.html`,
+   as Cloudflare Pages does. List a page under `no_address` when it shows something different for each query string,
+   such as Orbit's object page: it gets the preview tags but no canonical link, and it stays out of the sitemap. Set
+   `own_sitemap` when the site's build writes `sitemap.xml` itself.
 2. Take a 1440-pixel-wide screenshot of the page and choose the region that shows the site's best view. Put the file
    name and the region (`[left, top, right, bottom]`) under `card`. Use the `side` layout for a map or a globe and the
    `wide` layout for a table or a chart. Name the data's owners in `credit` where their licence asks for it, and give
@@ -44,5 +47,6 @@ The home page takes its title and description from `link_previews.json`. Every o
 ## Sites that build their pages another way
 
 Noisefloor's `tools/build_site.py` writes the same block, `robots.txt` and `sitemap.xml` from its page template. Vigil
-is a single-page app, so its build writes a page for each open section with that section's own title, description and
-address (`scripts/lib/sectionPages.mjs`). Without that step every section would name the home page as its address.
+and Context are single-page apps, so their builds write a page for each open section with that section's own title,
+description and address (Vigil's `scripts/lib/sectionPages.mjs`, Context's `scripts/sectionPages.mjs`). Without that
+step every section would name the home page as its address.

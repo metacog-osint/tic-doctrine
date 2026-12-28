@@ -25,7 +25,7 @@ class TestLinkPreview(unittest.TestCase):
         (self.dir / "method.html").write_text(PAGE.replace("Old name", "Method"), encoding="utf-8")
         (self.dir / "404.html").write_text(PAGE.replace("</head>", '<meta name="robots" content="noindex">\n</head>'), encoding="utf-8")
         (self.dir / lp.CARD).write_bytes(PNG)
-        self.site = lp.SITES["relief"]
+        self.site = {**lp.SITES["relief"], "clean_urls": False}
 
     def test_a_bare_site_fails_the_check_and_passes_after_apply(self):
         self.assertTrue(lp.check(self.site, self.dir))
@@ -51,6 +51,27 @@ class TestLinkPreview(unittest.TestCase):
         lp.apply(self.site, self.dir)
         self.assertEqual(before, (self.dir / "404.html").read_bytes())
         self.assertNotIn("404", (self.dir / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_a_404_page_is_left_alone_without_a_robots_tag(self):
+        (self.dir / "404.html").write_text(PAGE, encoding="utf-8")
+        self.assertNotIn("404.html", lp.apply(self.site, self.dir))
+        self.assertNotIn("og:title", (self.dir / "404.html").read_text(encoding="utf-8"))
+
+    def test_a_page_with_no_address_of_its_own_names_none(self):
+        site = {**self.site, "no_address": ["method.html"]}
+        lp.apply(site, self.dir)
+        page = (self.dir / "method.html").read_text(encoding="utf-8")
+        self.assertIn('property="og:image"', page)
+        self.assertNotIn("canonical", page)
+        self.assertNotIn("og:url", page)
+        self.assertNotIn("method.html", (self.dir / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertEqual(lp.check(site, self.dir), [])
+
+    def test_a_site_that_builds_its_own_sitemap_gets_none(self):
+        site = {**self.site, "own_sitemap": True}
+        lp.apply(site, self.dir)
+        self.assertFalse((self.dir / "sitemap.xml").exists())
+        self.assertEqual(lp.check(site, self.dir), [])
 
     def test_clean_addresses_drop_the_file_ending(self):
         self.assertEqual(lp.address("method.html", True), "method")
