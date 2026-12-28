@@ -1,0 +1,298 @@
+{
+ "noisefloor": {
+  "name": "Noisefloor",
+  "url": "https://noisefloor.theintelligence.company",
+  "clean_urls": true,
+  "title": "Noisefloor: daily map of GPS jamming and spoofing",
+  "description": "Noisefloor maps where aircraft lost GPS each day and where spoofing showed them in false places, and tracks interference with ships, from open data.",
+  "line": "A daily map of where aircraft lose GPS, measured from open flight data.",
+  "alt": "A map of Europe and the Middle East with orange cells where aircraft reported severe GPS error, beside the name Noisefloor.",
+  "card": {
+   "shot": "noisefloor-desktop-full.png",
+   "box": [
+    165,
+    1240,
+    865,
+    1750
+   ],
+   "layout": "side",
+   "legend": "Darker cells: a larger share of aircraft with GPS error worse than 93 m.",
+   "credit": "Aircraft data: adsb.lol contributors (ODbL).",
+   "dated": "Map of 27 December 2026."
+  }
+ },
+ "vigil": {
+  "name": "Vigil",
+  "url": "https://vigil.theintelligence.company",
+  "clean_urls": true,
+  "title": "Vigil: ransomware claims and exploited vulnerabilities",
+  "description": "Vigil tracks ransomware leak-site claims, the groups that post them and the vulnerabilities being exploited, from public sources. A claim is not a confirmed attack.",
+  "line": "Which ransomware groups are posting more claims than usual, and which vulnerabilities are being exploited.",
+  "alt": "A table of ransomware groups posting more leak-site claims than their usual week, under the name Vigil.",
+  "card": {
+   "shot": "vigil-desktop-fold.png",
+   "box": [
+    110,
+    262,
+    1330,
+    600
+   ],
+   "layout": "wide",
+   "dated": "Page as it read on 28 December 2026. Claims are unverified"
+  }
+ },
+ "context": {
+  "name": "Context",
+  "url": "https://context.theintelligence.company",
+  "clean_urls": true,
+  "title": "Context: how the world's press covers conflict zones",
+  "description": "Context measures how the tone and volume of news coverage of 16 conflict zones is shifting, read from GDELT twice a day. It counts coverage, not events.",
+  "line": "How the tone and volume of the world's press coverage of 16 conflict zones is changing.",
+  "alt": "A table of conflict zones with the change in press tone, beside a map of the zones, under the name Context.",
+  "card": {
+   "shot": "context-desktop-full.png",
+   "box": [
+    122,
+    535,
+    1310,
+    843
+   ],
+   "layout": "wide",
+   "credit": "Map: Esri, HERE, Garmin and OpenStreetMap contributors",
+   "dated": "Page as it read on 28 December 2026"
+  }
+ },
+ "elements": {
+  "name": "Elements",
+  "url": "https://elements.theintelligence.company",
+  "clean_urls": false,
+  "title": "Elements: earthquakes, storms, floods and fires on one map",
+  "description": "Elements maps earthquakes, cyclones, floods, wildfires, volcanoes and weather warnings worldwide, each as USGS, NOAA, GDACS and other authorities report it.",
+  "line": "Natural hazards on one map, as the authorities report them.",
+  "alt": "A world map of fires, earthquakes and weather warnings, beside the name Elements.",
+  "card": {
+   "shot": "elements-desktop-full.png",
+   "box": [
+    335,
+    1088,
+    942,
+    1615
+   ],
+   "layout": "side",
+   "legend": "Pink to purple: satellite fire detections. Badges: floods, earthquakes and other alerts.",
+   "credit": "Data: USGS, EMSC, GDACS, NOAA, NIFC, MeteoAlarm, Copernicus EMS, NASA FIRMS, NRC, FEMA.",
+   "dated": "Map of 28 December 2026."
+  }
+ },
+ "cordon": {
+  "name": "Cordon",
+  "url": "https://cordon.theintelligence.company",
+  "clean_urls": false,
+  "title": "Cordon: travel advice, airspace and sea warnings on one map",
+  "description": "Cordon maps where governments and aviation and maritime authorities warn people away: travel advice, embassy status, airspace bulletins and warnings to mariners.",
+  "line": "Where governments and aviation and maritime authorities are warning people away.",
+  "alt": "A world map coloured by US travel advisory level, beside the name Cordon.",
+  "card": {
+   "shot": "cordon-desktop-full.png",
+   "box": [
+    526,
+    892,
+    1100,
+    1418
+   ],
+   "layout": "side",
+   "legend": "Colours: US travel advisory level, from 1 (green) to 4, do not travel (red).",
+   "credit": "Data: State Department, EASA, NGA, FAA. Outlines: Natural Earth.",
+   "dated": "Map of 28 December 2026."
+  }
+ },
+ "vis": {
+  "name": "Vis",
+  "url": "https://vis.theintelligence.company",
+  "clean_urls": false,
+  "title": "Vis: weather and moonlight forecasts for conflict zones",
+  "description": "Vis forecasts how likely the next seven days' weather is to degrade operations at an airfield or port in each conflict zone, with tonight's moonlight and twilight.",
+  "line": "Seven-day weather and moonlight forecasts for airfields and ports in conflict zones.",
+  "alt": "A table of daily weather likelihoods for a forecast point in Ukraine, under the name Vis.",
+  "card": {
+   "shot": "vis-desktop-full.png",
+   "box": [
+    55,
+    690,
+    1386,
+    960
+   ],
+   "layout": "wide",
+   "legend": "Forecasts with indicative thresholds, not for flight planning",
+   "dated": "Forecast of 28 December 2026"
+  }
+ },
+ "blackout": {
+  "name": "Blackout",
+  "url": "https://blackout.theintelligence.company",
+  "clean_urls": false,
+  "title": "Blackout: internet and power outages worldwide",
+  "description": "Blackout tracks internet outages, online censorship, route hijacks and power loss around the world, from IODA, Cloudflare Radar, OONI and providers' own reports.",
+  "line": "Internet outages, censorship and power loss around the world, from open measurements.",
+  "alt": "A list of current outages, provider incidents and censorship readings, under the name Blackout.",
+  "card": {
+   "shot": "blackout-desktop-full.png",
+   "box": [
+    122,
+    1537,
+    1312,
+    1790
+   ],
+   "layout": "wide",
+   "dated": "Page as it read on 28 December 2026"
+  }
+ },
+ "headwind": {
+  "name": "Headwind",
+  "url": "https://headwind.theintelligence.company",
+  "clean_urls": false,
+  "title": "Headwind: currencies, prices and sanctions against normal",
+  "description": "Headwind compares currencies, energy prices and food prices with their own normal range, and lists changes to sanctions and export controls. Not investment advice.",
+  "line": "Which currencies and prices have moved outside their own normal range.",
+  "alt": "A list of three readings outside their normal range, under the name Headwind.",
+  "card": {
+   "shot": "headwind-desktop-full.png",
+   "box": [
+    196,
+    670,
+    1240,
+    978
+   ],
+   "layout": "wide",
+   "dated": "Page as it read on 28 December 2026. These are measurements, not investment advice"
+  }
+ },
+ "relief": {
+  "name": "Relief",
+  "url": "https://relief.theintelligence.company",
+  "clean_urls": false,
+  "title": "Relief: humanitarian appeals, funding and disease outbreaks",
+  "description": "Relief shows where humanitarian appeals and UN plans are open, how well each is funded, and where the World Health Organization is reporting disease outbreaks.",
+  "line": "Where humanitarian plans are short of funds, and where WHO reports outbreaks.",
+  "alt": "A world map shaded by how well UN humanitarian plans are funded, beside the name Relief.",
+  "card": {
+   "shot": "relief-desktop-full.png",
+   "box": [
+    476,
+    928,
+    1030,
+    1395
+   ],
+   "layout": "side",
+   "legend": "Darker blue: less of the plan is funded. Orange dots: WHO outbreak notices in the last 12 months.",
+   "credit": "Data: OCHA Financial Tracking Service, WHO. Outlines: Natural Earth.",
+   "dated": "Map of 28 December 2026."
+  }
+ },
+ "watchfloor": {
+  "name": "Watchfloor",
+  "url": "https://watchfloor.theintelligence.company",
+  "clean_urls": false,
+  "title": "Watchfloor: news warning for conflict zones",
+  "description": "Watchfloor counts each day's news stories about conflict zones and shows which zones are drawing far more coverage, or more reported violence, than usual.",
+  "line": "Which conflict zones are drawing more news coverage than usual.",
+  "alt": "A table of conflict zones with each day's coverage against its usual level, under the name Watchfloor.",
+  "card": {
+   "shot": "watchfloor-desktop-fold.png",
+   "box": [
+    204,
+    396,
+    1236,
+    682
+   ],
+   "layout": "wide",
+   "dated": "Counts for 27 December 2026"
+  }
+ },
+ "launch": {
+  "name": "Launch",
+  "url": "https://launch.theintelligence.company",
+  "clean_urls": false,
+  "title": "Launch: rocket launches and reentry closure areas",
+  "description": "Launch maps the airspace and sea areas closed for rocket launches and reentries, the scheduled launches that coincide with them, and every launch since 2012.",
+  "line": "The air and sea areas closed for rocket launches and reentries, on one map.",
+  "alt": "A map of the Pacific with a launch path from California and closure areas, beside the name Launch.",
+  "card": {
+   "shot": "launch-desktop-full.png",
+   "box": [
+    718,
+    760,
+    1140,
+    1145
+   ],
+   "layout": "side",
+   "legend": "Blue: the path of a scheduled launch. Dark outlines: closure areas.",
+   "credit": "Areas: FAA, NGA. Outlines: Natural Earth. Not for navigation.",
+   "dated": "Map of 28 December 2026."
+  }
+ },
+ "orbit": {
+  "name": "Orbit",
+  "url": "https://orbit.theintelligence.company",
+  "clean_urls": true,
+  "title": "Orbit: satellites, reentries and orbit changes",
+  "description": "Orbit shows what changed in Earth orbit: new satellites, reentries, satellites that moved and the objects near geostationary orbit, from public catalogs.",
+  "line": "What changed in Earth orbit, from public satellite catalogs.",
+  "alt": "A globe surrounded by dots for the working satellites, beside the name Orbit.",
+  "card": {
+   "shot": "orbit-desktop-full.png",
+   "box": [
+    316,
+    700,
+    756,
+    1102
+   ],
+   "layout": "side",
+   "legend": "Dots: working satellites, coloured by owner.",
+   "credit": "Orbits: Space-Track.org. Globe: CesiumJS.",
+   "dated": "Globe of 28 December 2026."
+  }
+ },
+ "wake": {
+  "name": "Wake",
+  "url": "https://wake.theintelligence.company",
+  "clean_urls": false,
+  "title": "Wake: ship traffic through maritime chokepoints",
+  "description": "Wake measures the ships crossing 28 straits and canals each week against the 90 days before and the same weeks a year earlier, from IMF PortWatch.",
+  "line": "How many ships cross 28 straits and canals, against their own record.",
+  "alt": "A table of straits with ships a day against a year earlier, under the name Wake.",
+  "card": {
+   "shot": "wake-desktop-full.png",
+   "box": [
+    211,
+    800,
+    1214,
+    1094
+   ],
+   "layout": "wide",
+   "credit": "Data: IMF PortWatch",
+   "dated": "Week to 22 November 2026"
+  }
+ },
+ "verdict": {
+  "name": "Verdict",
+  "url": "https://verdict.theintelligence.company",
+  "clean_urls": false,
+  "title": "Verdict: public forecasts, logged in advance and scored",
+  "description": "Verdict is The Intelligence Company's forecast record. Each forecast is logged before its outcome can be known, then scored when it resolves, and misses stay in.",
+  "line": "Every forecast is logged before its outcome can be known, then scored.",
+  "alt": "Forecasts with the probability given for each and whether the event happened, under the name Verdict.",
+  "card": {
+   "shot": "verdict-desktop-full.png",
+   "box": [
+    178,
+    728,
+    1264,
+    957
+   ],
+   "layout": "wide",
+   "legend": "Each dot is the probability given that the event would happen",
+   "dated": "Page as it read on 28 December 2026"
+  }
+ }
+}

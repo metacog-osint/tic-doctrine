@@ -16,6 +16,7 @@ jobs:
       - run: python tests/test_history.py
       - run: python tests/test_feeds.py
       - run: python tests/test_guard.py
+      - run: python tests/test_link_preview.py
       - run: python tests/test_catalog.py
       - run: python tests/test_catalog_archive.py
       - run: python tools/build_cards.py --check

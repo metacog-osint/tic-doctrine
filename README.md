@@ -18,7 +18,7 @@ drawn on one map (COP) and scored (Verdict).
 | `corrections/` | The suite's corrections log (`tic-correction/1`, append-only); `tools/build_corrections.py` writes it to [`docs/corrections.md`](docs/corrections.md). [`docs/standards.md`](docs/standards.md) is the versioned front page of the analytic standards, and [`docs/oovs-mapping.md`](docs/oovs-mapping.md) maps them to the OWASP OSINT Verification Standard |
 | `cards/` | A method card per live program (`tic-method-card/1`): what it measures, the judgments it makes, its baseline, its known failure modes and what it shows when a source fails. `tools/build_cards.py` writes them, with each program's licence from the registry, to [`docs/method-cards.md`](docs/method-cards.md) |
 | `templates/doctrine/` | A program's registers: requirements, indicators and warning problems, assumptions, function map, sources, method |
-| `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit |
+| `tools/` | `sync.py` copies the kit into a program as `doctrine/kit/`; `build_js.py` and `build_schema.py` regenerate from `vocab/`; `lint_live.py` lints every program's live feed with this kit; `link_preview.py` gives a site its link preview, canonical links, `robots.txt` and sitemap ([`docs/link-previews.md`](docs/link-previews.md)) |
 
 **Use in a program**
 
