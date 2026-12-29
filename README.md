@@ -30,6 +30,23 @@ python doctrine/kit/tic.py health doctrine/sources.json --out doctrine/health.js
 python doctrine/kit/tic.py history site/data/feed.geojson --dir history --ended site/data/ended.geojson
 ```
 
+**Privacy guard in a program.** The guard is a reusable workflow. It fails a pull request, or a push to `main`, that
+adds a local path, a machine name or a private file name. Save this as `.github/workflows/privacy-guard.yml` in the
+program, with its own default branch in `branches`. Its check appears on a pull request as `guard / guard`.
+
+```yaml
+name: privacy-guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    uses: metacog-osint/tic-doctrine/.github/workflows/privacy-guard.yml@main
+```
+
 **Tips between programs (0.4.0, 1 Nov 2026).** Each dataset is collected once, by the program that owns it
 (`vocab/programs.json`); the others read the owner's findings instead of collecting them again. A program lists what it
 wants in `doctrine/interests.json` (areas as country sets, then interests: which programs, tiers, response stages,
