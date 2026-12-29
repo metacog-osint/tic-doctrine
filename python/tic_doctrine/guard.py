@@ -2,6 +2,7 @@
 
     python tic.py guard --base <sha>   check the lines added since <sha>, the file names and commit messages
     python tic.py guard --all          check every tracked file
+    python tic.py guard --output <path>...   check built pages, feeds and data files (files or folders)
     python tic.py guard --hash         read terms from stdin, one per line, and print their hashes
 
 The blocked terms are stored only as salted hashes, so this public file does not list them. Each line is
@@ -21,6 +22,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -59,6 +61,20 @@ ALLOWED_IN_REPO = {
     "metacog-osint/fieldcast": frozenset({"bca3aad08d5f1363ceba4181"}),
 }
 DATA_PATHS = re.compile(r"(?:^|/)data/|\.(?:geojson|csv)$|^(?:site/veterans/|veterans-day/|tests/veterans)")
+
+# Terms that published output does not carry (--output). A word in CREDITED counts only where the text credits a
+# person: "(<word>, 20 Nov 2026)", or "approved by <word>" and the like. Alone it can be somebody else's name.
+# The words just after a copyright notice are not checked.
+IN_OUTPUT = frozenset({
+    "058416c290206cf263a14176",
+    "127bcc99370d27478707b6e8",
+})
+CREDITED = frozenset({"0c0d875bc7714864479deea9"})
+CREDIT = re.compile(r"\((\w+), \d{1,2} [A-Z][a-z]{2,8} \d{4}"
+                    r"|\b(?:[Aa]pproved|[Cc]hosen|[Ss]et|[Ss]igned|[Dd]ecided|[Aa]ccepted|[Cc]onfirmed|[Rr]esolved"
+                    r"|[Aa]dopted|[Aa]sked)[ _](?:for )?by[\"':\s]+(\w+)")
+COPYRIGHT = re.compile(r"copyright|\u00a9|&copy;|\(c\) \d{4}", re.I)
+EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,4}")
 
 DRIVE = re.compile(r"(?<![A-Za-z])([A-Za-z]):[\\/]+([^\\/\s\"'`<>|:*?]+)")
 POSIX_DRIVE = re.compile(r"(?<![\w.-])/([a-z])/([\w.~-]+)")
@@ -108,6 +124,61 @@ def flagged(path: str, line: str, repo: str = "") -> bool:
     """True when a line of this file, or the file's own name, has a term that is blocked there."""
     terms = BLOCKED if DATA_PATHS.search(path) else BLOCKED | BLOCKED_IN_TEXT
     return blocked(line, terms - ALLOWED_IN_REPO.get(repo, frozenset()))
+
+
+@lru_cache(maxsize=200_000)
+def word_digest(word: str) -> str:
+    """digest, remembered: a built site repeats the same few thousand words."""
+    return digest(word)
+
+
+def in_output(line: str) -> bool:
+    """True when a line of published output has a term IN_OUTPUT, or credits a person in CREDITED."""
+    for form in plain(line):
+        if any(word_digest(w.lower()) in IN_OUTPUT for w in PIECE.findall(form) + (EMAIL.findall(form) if "@" in form else [])):
+            return True
+        if any(digest((m[1] or m[2]).lower()) in CREDITED for m in CREDIT.finditer(form)):
+            return True
+    return False
+
+
+def scan_output(paths):
+    """Yield (path, line number, text) for each line of the text files under these paths, and each file name.
+    Raises FileNotFoundError for a path that is not there, so a wrong path never reads as clean."""
+    for given in map(Path, paths):
+        if not given.exists():
+            raise FileNotFoundError(given)
+        for p in sorted(given.rglob("*")) if given.is_dir() else [given]:
+            if not p.is_file():
+                continue
+            yield p.as_posix(), 0, p.name
+            raw = p.read_bytes()
+            if b"\0" in raw[:8000]:
+                continue
+            for i, text in enumerate(raw.decode("utf-8", "replace").splitlines(), 1):
+                yield p.as_posix(), i, text
+
+
+def check_output(paths) -> int:
+    found, files = [], 0
+    try:
+        for path, num, text in scan_output(paths):
+            files += not num
+            # A minified file is one line, so only the text near a copyright notice is left out, not the line.
+            if num and COPYRIGHT.search(text):
+                text = re.sub(r"(?i)(?:copyright|\u00a9|&copy;|\(c\) \d{4}).{0,60}", " ", text)
+            if in_output(text):
+                found.append((path, num))
+    except FileNotFoundError as e:
+        print(f"guard: {e} is not there, so the output was not checked")
+        return 2
+    if not files:
+        print("guard: no files under the given paths, so nothing was checked")
+        return 2
+    for path, num in found:
+        print(f"guard: {path}{f':{num}' if num else ' (file name)'} has a term published output does not carry.")
+    print(f"guard: {files} file(s) read, {len(found)} finding(s)")
+    return 1 if found else 0
 
 
 def added_lines(diff: str):
@@ -198,6 +269,8 @@ def main(argv) -> int:
             if term.strip():
                 print(digest(term.strip()))
         return 0
+    if "--output" in argv:
+        return check_output(argv[argv.index("--output") + 1:])
     if "--all" in argv:
         lines = scan_all()
     elif "--base" in argv and argv.index("--base") + 1 < len(argv):
