@@ -172,5 +172,44 @@ class BaseTest(unittest.TestCase):
         self.assertIn("commit message:1", out)
 
 
+class Output(unittest.TestCase):
+    """--output, with made-up words in place of the held ones."""
+
+    def run_on(self, files, word="Zzyzx", first="Qwerty"):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in files.items():
+                p = Path(tmp) / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            out = io.StringIO()
+            with mock.patch.object(guard, "IN_OUTPUT", {guard.digest(word.lower()), guard.digest("a@b.example")}), \
+                    mock.patch.object(guard, "CREDITED", {guard.digest(first.lower())}), \
+                    contextlib.redirect_stdout(out):
+                code = guard.main(["--output", tmp])
+        return code, out.getvalue()
+
+    def test_a_held_word_is_found_and_never_printed(self):
+        for text in ('{"approved_by": "A Zzyzx"}', "<p>Signed by zzyzx</p>", "a@b.example", "/img/a-zzyzx.webp"):
+            code, out = self.run_on({"data/f.json": "{}\n" + text})
+            self.assertEqual(code, 1, text)
+            self.assertIn("f.json:2", out)
+            self.assertNotIn("zzyzx", out.lower())
+
+    def test_a_first_name_counts_only_where_the_text_credits_it(self):
+        for text in ("count as No (Qwerty, 20 Nov 2026).", "(chosen by Qwerty, 20 Nov 2026)", '"approved_by": "Qwerty"'):
+            self.assertEqual(self.run_on({"a.json": text})[0], 1, text)
+        for text in ("Second Qwerty Shoal", "Qwerty Smith spoke", "written by Qwerty", "(Reuters, 20 Nov 2026)"):
+            self.assertEqual(self.run_on({"a.json": text})[0], 0, text)
+
+    def test_a_copyright_notice_passes_and_the_rest_of_its_line_is_read(self):
+        self.assertEqual(self.run_on({"a.html": "&copy; 2026 A Zzyzx"})[0], 0)
+        self.assertEqual(self.run_on({"a.html": "&copy; 2026 A Zzyzx" + " x" * 60 + " Zzyzx"})[0], 1)
+
+    def test_nothing_read_is_not_a_pass(self):
+        self.assertEqual(self.run_on({})[0], 2)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(guard.main(["--output", "no/such/folder"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

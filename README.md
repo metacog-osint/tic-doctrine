@@ -187,6 +187,10 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.45 (29 Dec 2026): the guard reads published output.** `python tic.py guard --output site` checks built pages,
+feeds and data files, by file or folder, and fails with the file and line when one carries a term kept out of output.
+It holds the terms as hashes and never prints one. A path that is not there, or an empty folder, fails as not checked.
+
 **0.6.44 (29 Dec 2026): the privacy guard can allow a term in one repository.** `ALLOWED_IN_REPO` in `guard.py` lists
 a term that names the area a product covers, for that product's repository only. Every other repository still blocks it.
 
