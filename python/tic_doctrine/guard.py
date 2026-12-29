@@ -16,6 +16,7 @@ its parent, or every file when the parent is not there either.
 """
 
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -52,6 +53,11 @@ BLOCKED_IN_TEXT = frozenset({
     "bca3aad08d5f1363ceba4181",
     "c12d789d10dc4da50db0584e",
 })
+# Terms that one repository may use, because they name the area its product covers. Every other repository still
+# blocks them, and the list is here so that a repository cannot excuse itself.
+ALLOWED_IN_REPO = {
+    "metacog-osint/fieldcast": frozenset({"bca3aad08d5f1363ceba4181"}),
+}
 DATA_PATHS = re.compile(r"(?:^|/)data/|\.(?:geojson|csv)$|^(?:site/veterans/|veterans-day/|tests/veterans)")
 
 DRIVE = re.compile(r"(?<![A-Za-z])([A-Za-z]):[\\/]+([^\\/\s\"'`<>|:*?]+)")
@@ -98,9 +104,10 @@ def blocked(line: str, terms=BLOCKED) -> bool:
     return any(digest(t) in terms for form in plain(line) for t in tokens(form))
 
 
-def flagged(path: str, line: str) -> bool:
+def flagged(path: str, line: str, repo: str = "") -> bool:
     """True when a line of this file, or the file's own name, has a term that is blocked there."""
-    return blocked(line, BLOCKED if DATA_PATHS.search(path) else BLOCKED | BLOCKED_IN_TEXT)
+    terms = BLOCKED if DATA_PATHS.search(path) else BLOCKED | BLOCKED_IN_TEXT
+    return blocked(line, terms - ALLOWED_IN_REPO.get(repo, frozenset()))
 
 
 def added_lines(diff: str):
@@ -130,6 +137,16 @@ def added_lines(diff: str):
 def git(*args) -> str:
     done = subprocess.run(["git", *args], stdin=subprocess.DEVNULL, capture_output=True, check=True)
     return done.stdout.decode("utf-8", "replace")
+
+
+def repository() -> str:
+    """The repository being checked, as "owner/name": from GitHub Actions, or else from the clone's origin."""
+    name = os.environ.get("GITHUB_REPOSITORY", "")
+    if not name:
+        done = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True)
+        m = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", done.stdout.strip())
+        name = m.group(1) if m else ""
+    return name.lower()
 
 
 def known(rev: str) -> bool:
@@ -190,7 +207,8 @@ def main(argv) -> int:
     else:
         print(__doc__)
         return 2
-    found = [(path, num) for path, num, text in lines if flagged(path, text)]
+    repo = repository()
+    found = [(path, num) for path, num, text in lines if flagged(path, text, repo)]
     for path, num in found:
         where = f"{path}:{num}" if num else f"{path} (file name)"
         print(f"guard: {where} has a local path, machine name, private file name or private term. Remove it.")
