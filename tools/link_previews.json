@@ -298,5 +298,27 @@
    "legend": "Each dot is the probability given that the event would happen",
    "dated": "Page as it read on 28 December 2026"
   }
+ },
+ "fieldcast": {
+  "name": "FieldCast",
+  "url": "https://metacog-osint.github.io/fieldcast",
+  "clean_urls": false,
+  "title": "FieldCast: GPS satellite outages and HF radio absorption",
+  "description": "FieldCast lists the GPS satellites that are out of service and shows how much HF radio signal the upper atmosphere is absorbing, for farmers who steer by GPS.",
+  "line": "GPS satellite outages and HF radio absorption, with a scored test of NOAA's storm forecast.",
+  "alt": "A chart of NOAA's average storm forecast beside the smaller share of days when GPS signals were disturbed, next to the name FieldCast.",
+  "card": {
+   "shot": "fieldcast-chart.png",
+   "box": [
+    0,
+    0,
+    1200,
+    1096
+   ],
+   "layout": "side",
+   "legend": "Blue: NOAA's average chance of a storm on the next day. Orange: the share of those days when GPS signals were disturbed.",
+   "credit": "Data: NOAA.",
+   "dated": "Scored on 2024 and 2025."
+  }
  }
 }

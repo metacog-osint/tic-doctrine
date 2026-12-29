@@ -14,6 +14,10 @@ PAGE = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<tit
 PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + (1200).to_bytes(4, "big") + (630).to_bytes(4, "big")
 
 
+# Sites without an address on the company's domain.
+OTHER_HOSTS = {"fieldcast": "https://metacog-osint.github.io/fieldcast"}
+
+
 class TestLinkPreview(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -80,7 +84,7 @@ class TestLinkPreview(unittest.TestCase):
 
     def test_every_site_has_words_that_fit_a_search_result(self):
         for key, site in lp.SITES.items():
-            self.assertEqual(site["url"], f"https://{key}.theintelligence.company")
+            self.assertEqual(site["url"], OTHER_HOSTS.get(key, f"https://{key}.theintelligence.company"))
             self.assertLessEqual(len(site["title"]), 60, key)
             self.assertLessEqual(len(site["description"]), 165, key)
             self.assertTrue(site["title"].startswith(site["name"] + ":"), key)
