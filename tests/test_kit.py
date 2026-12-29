@@ -616,7 +616,8 @@ class Tips(unittest.TestCase):
     def test_cite_passes_the_contract(self):
         tip = next(t for t in tips.tips(self.items(), INTERESTS, now=NOW) if t["item_id"] == "c1")
         src = tips.cite(tip, accessed_at=NOW)
-        self.assertEqual((src["lineage_id"], src["independence_group"]), ("up:c1", "upstream"))  # upstream carried
+        self.assertEqual((src["lineage_id"], src["independence_groups"]), ("up:c1", ["upstream"]))  # upstream carried
+        self.assertNotIn("independence_group", src)
         self.assertEqual(src["publisher"], "Cordon, The Intelligence Company")
         self.assertEqual(src["url"], "https://cordon.theintelligence.company/data/feed.geojson")  # no item link: the feed
         item = copy.deepcopy(GOOD["features"][0])
@@ -626,8 +627,10 @@ class Tips(unittest.TestCase):
         self.assertTrue([e for e in contract.check(item) if e[0] == "sources" and e[1] == "error"])
         tip["upstream"] = [{"lineage_id": "a", "independence_group": "g1"}, {"lineage_id": "b", "independence_group": "g2"}]
         src = tips.cite(tip, accessed_at=NOW)
-        self.assertEqual((src["lineage_id"], src["independence_group"]), ("cordon:c1", "g1+g2"))
-        self.assertEqual(src["independence_groups"], ["g1", "g2"])
+        self.assertEqual((src["lineage_id"], src["independence_groups"]), ("cordon:c1", ["g1", "g2"]))
+        self.assertEqual(ladder.source_group(src)[0], "g1+g2")
+        tip["upstream"] = [{"independence_groups": ["g3", "g1"]}, {"independence_group": "g2"}]  # a tip of a tip
+        self.assertEqual(tips.cite(tip, accessed_at=NOW)["independence_groups"], ["g1", "g2", "g3"])
 
     def test_cite_keeps_a_group_name_with_a_plus_whole(self):
         tip = next(t for t in tips.tips(self.items(), INTERESTS, now=NOW) if t["item_id"] == "c1")
