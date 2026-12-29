@@ -22,6 +22,27 @@ class GuardTest(unittest.TestCase):
     def test_canary_is_in_the_shipped_list(self):
         self.assertIn(guard.digest(CANARY), guard.BLOCKED)
 
+    def test_a_term_allowed_in_one_repository_stays_blocked_elsewhere(self):
+        line, allowed = f"see {CANARY} here", {"owner/one": frozenset({guard.digest(CANARY)})}
+        with mock.patch.object(guard, "ALLOWED_IN_REPO", allowed):
+            self.assertFalse(guard.flagged("notes.md", line, "owner/one"))
+            self.assertTrue(guard.flagged("notes.md", line, "owner/two"))
+            self.assertTrue(guard.flagged("notes.md", line))
+
+    def test_each_allowed_term_is_a_term_the_guard_blocks(self):
+        for repo, terms in guard.ALLOWED_IN_REPO.items():
+            self.assertEqual(repo, repo.lower())
+            self.assertLessEqual(terms, guard.BLOCKED | guard.BLOCKED_IN_TEXT)
+
+    def test_repository_name_comes_from_actions_or_the_clone(self):
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "Owner/One"}):
+            self.assertEqual(guard.repository(), "owner/one")
+        for url in ("https://github.com/Owner/One.git", "git@github.com:owner/one.git", "https://github.com/owner/one"):
+            done = subprocess.CompletedProcess([], 0, stdout=url + "\n", stderr="")
+            with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": ""}), \
+                    mock.patch.object(guard.subprocess, "run", return_value=done):
+                self.assertEqual(guard.repository(), "owner/one", url)
+
     def test_added_line_with_blocked_term_fails(self):
         diff = f"+++ b/notes.md\n@@ -0,0 +7,2 @@\n+a clean line\n+see {CANARY} here\n"
         hits = [(p, n) for p, n, text in guard.added_lines(diff) if guard.blocked(text)]

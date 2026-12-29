@@ -187,6 +187,9 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.44 (29 Dec 2026): the privacy guard can allow a term in one repository.** `ALLOWED_IN_REPO` in `guard.py` lists
+a term that names the area a product covers, for that product's repository only. Every other repository still blocks it.
+
 **0.6.43 (28 Dec 2026): `tips.cite()` sends only the list of independence groups.** The "+"-joined
 `independence_group` string is gone from a cited tip. `ladder.source_group()` and the tip reader use
 `independence_groups`, so coverage counts are unchanged. Readers need kit 0.6.40 or later.
