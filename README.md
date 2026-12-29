@@ -187,6 +187,10 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.43 (28 Dec 2026): `tips.cite()` sends only the list of independence groups.** The "+"-joined
+`independence_group` string is gone from a cited tip. `ladder.source_group()` and the tip reader use
+`independence_groups`, so coverage counts are unchanged. Readers need kit 0.6.40 or later.
+
 **0.6.42 (28 Dec 2026): the privacy guard reads three words in a row and keeps a second list.** `guard` also checks
 each run of three neighbouring word pieces. Six more blocked terms, held as hashes like the rest, apply to code,
 pages, documents, file names and commit messages, and not to data files, where the same words are ordinary.
