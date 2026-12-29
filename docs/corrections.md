@@ -22,7 +22,7 @@ Published 2026-12-24; found 2026-12-28; fixed 2026-12-29. [Where](https://github
 
 ## C-2026-008: Noisefloor, method
 
-Published 2026-10-22; found 2026-12-24; fixed 2026-12-29. [Where](https://github.com/metacog-osint/noise-floor/pull/323).
+Published 2026-10-15; found 2026-12-24; fixed 2026-12-29. [Where](https://github.com/metacog-osint/noise-floor/pull/323).
 
 - **What we published.** The method card set out the rules that turn a day of aircraft reports into Noisefloor's GPS interference readings.
 - **What was wrong.** The card left out or misstated several of those rules, so a published day could not be rebuilt from the card alone. For example, it gave the minimum for an anomaly as 30 aircraft-hex-hours, and the code uses 50.
