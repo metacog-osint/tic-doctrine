@@ -1507,6 +1507,62 @@ class Vendoring(unittest.TestCase):
             self.assertEqual(check(), 1)
 
 
+class Readme(unittest.TestCase):
+    """The README's example, links and numbers stay true. Programs receive the page, so a link to a file that they do not
+    receive must be a full GitHub address."""
+    TEXT = (ROOT / "README.md").read_text(encoding="utf-8")
+    FAILS = ROOT / "tests" / "fixtures" / "forecast-fails.geojson"
+    PASSES = ROOT / "tests" / "fixtures" / "forecast-passes.geojson"
+
+    def blocks(self, kind):
+        return [b.splitlines() for b in re.findall(rf"^```{kind}\n(.*?)^```$", self.TEXT, re.M | re.S)]
+
+    def test_the_example_shows_everything_that_was_corrected(self):
+        import difflib
+        fails, passes = ([line.strip() for line in f.read_text(encoding="utf-8").splitlines()]
+                         for f in (self.FAILS, self.PASSES))
+        changed = [d for d in difflib.unified_diff(fails, passes, lineterm="", n=0) if not d.startswith(("---", "+++", "@@"))]
+        self.assertEqual([line[0] + line[1:].strip() for line in self.blocks("diff")[0]], changed)
+        for line in self.blocks("json")[0]:
+            self.assertIn(line.strip(), fails)
+
+    def test_the_example_prints_the_output_shown(self):
+        import contextlib
+        import io
+        for path, (command, *shown), code in zip((self.FAILS, self.PASSES), self.blocks("text"), (1, 0), strict=True):
+            self.assertEqual(command, f"$ python tic.py lint {path.relative_to(ROOT).as_posix()}")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(lint.main([str(path)]), code)
+            printed = iter(out.getvalue().splitlines())
+            for line in shown:                  # "..." stands for what was left out; the lines keep their order
+                want = re.compile(".*".join(map(re.escape, line.split("..."))) + "$")
+                self.assertTrue(any(want.match(p) for p in printed), line)
+            self.assertEqual("\n".join(shown).count("[FAIL]"), out.getvalue().count("[FAIL]"))
+
+    def test_links_lead_to_files_that_the_reader_has(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import sync
+        received = {f.relative_to(ROOT).as_posix() for f in sync.files(ROOT)}
+        self.assertNotIn("CHANGELOG.md", received)
+        relative = [link for link in re.findall(r"\]\(([^)]+)\)", self.TEXT) if "://" not in link]
+        self.assertTrue(relative)
+        self.assertEqual([link for link in relative if link not in received], [])
+        full = re.findall(r"github\.com/metacog-osint/tic-doctrine/(?:blob|tree)/main/([^)\"]+)", self.TEXT)
+        self.assertIn("CHANGELOG.md", full)
+        self.assertEqual([path for path in full if not (ROOT / path).exists()], [])
+
+    def test_the_counts_and_the_changelog_are_current(self):
+        from tic_doctrine import __version__
+        tests = sum(len(re.findall(r"^    def test_", f.read_text(encoding="utf-8"), re.M))
+                    for f in (ROOT / "tests").glob("test_*.py"))
+        self.assertLessEqual(int(re.search(r"(\d+) Python tests", self.TEXT)[1]), tests)
+        noted = [tuple(map(int, v.split("."))) for v in
+                 re.findall(r"^## (\S+) \(", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)]
+        self.assertEqual(noted[0], tuple(map(int, __version__.split("."))), "each version needs its note in CHANGELOG.md")
+        self.assertEqual(noted, sorted(noted, reverse=True))
+
+
 class Review820(unittest.TestCase):
     def messages(self, **change):
         item = copy.deepcopy(GOOD["features"][0])
