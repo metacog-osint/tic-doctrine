@@ -64,6 +64,20 @@ def against_header(props: dict, header: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+def same_alternatives(items: list[dict]) -> list[str]:
+    """One message for each set of alternatives that two or more judgments of a feed share word for word. Alternatives
+    copied across judgments pass the field check and say nothing about the judgment they sit on (kit 0.6.48)."""
+    judged = [p for p, _ in map(contract.split, items) if contract.is_judgment(p)]
+    sets = Counter()
+    for p in judged:
+        alts = [a.get("hypothesis") for a in p.get("alternatives") or [] if isinstance(a, dict)]
+        words = sorted({" ".join(h.split()).lower() for h in alts if isinstance(h, str) and h.strip()})
+        if words:
+            sets[tuple(words)] += 1
+    return [f"{n} of {len(judged)} judgments list the same alternatives ({'; '.join(w[:70] for w in words)}): each "
+            "judgment needs alternatives that fit it" for words, n in sets.most_common() if n > 1]
+
+
 def lint_files(paths, doctrine_dir=None) -> dict:
     """Problems per standard, with examples: errors first (up to MAX_ERRORS), then warnings until there are
     MAX_EXAMPLES, so a warning never hides an error. Revision 2.1 notices (contract.REVISION) are warnings only; they
@@ -110,6 +124,7 @@ def lint_files(paths, doctrine_dir=None) -> dict:
                     notices[p[2]] += 1
                 else:
                     problems.append((props.get("id", "?"), p))
+        problems += [("feed", ("alternatives", "warning", m)) for m in same_alternatives(items)]
         shared = sum(1 for n in subjects.values() if n > 1)
         if shared:
             notices[contract.REV_NOTE + "a subject_id shared by two or more items of one feed (history keeps each "
