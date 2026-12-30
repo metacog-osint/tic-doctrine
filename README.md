@@ -204,6 +204,9 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.47 (30 Dec 2026): the linter names the contract revision a feed states.** Its report printed "revision 2.1" for
+every feed. It now prints the revision that the feed header states and the latest one, 2.2.
+
 **0.6.46 (30 Dec 2026): Russia's outline no longer carries false borders.** `geo/countries.json` held Russia's mainland
 cut into four parts, so a map that draws the outlines showed straight lines at 32.4 E, 44.3 N and 46.3 N. The builder
 cut every outline whose bounding box met the Crimea box. It now keeps an outline whole when none of it lies inside the
@@ -228,8 +231,8 @@ a term that names the area a product covers, for that product's repository only.
 each run of three neighbouring word pieces. Six more blocked terms, held as hashes like the rest, apply to code,
 pages, documents, file names and commit messages, and not to data files, where the same words are ordinary.
 
-**0.6.41 (28 Dec 2026): `country_at` reads enclaves.** The country outlines have no holes, so a point in Lesotho,
-San Marino or Vatican City came back as the country around it. `country_at` now returns the smallest outline that
+**0.6.41 (28 Dec 2026): `country_at` reads enclaves.** The country outlines have no holes, so a point in Lesotho
+or Vatican City came back as the country around it. `country_at` now returns the smallest outline that
 holds the point. `countries_overlapping` still names both countries for a shape inside an enclave.
 Vatican City's outline is now a hand-set approximate box, because Natural Earth's rounded ring missed the city.
 
