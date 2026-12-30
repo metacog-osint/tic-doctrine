@@ -16,6 +16,10 @@ from . import CONTRACT, CONTRACT_REV, __version__, contract, vocab
 from .registers import ids as register_ids
 
 
+MAX_ERRORS = 20                             # errors listed under one standard
+MAX_EXAMPLES = 5                            # errors and warnings together, when there are fewer errors than this
+
+
 def _no_constant(name):
     raise ValueError(f"{name} is not valid JSON (a browser's JSON.parse refuses the whole file)")
 
@@ -61,11 +65,13 @@ def against_header(props: dict, header: dict) -> list[tuple[str, str, str]]:
 
 
 def lint_files(paths, doctrine_dir=None) -> dict:
-    """Problems per standard, with up to five examples each. Revision 2.1 notices (contract.REVISION) are warnings
-    only; they are counted per feed and message ("12 of 20 items: rev 2.1: subject_id absent") instead of listed per
-    item. `coverage` counts the items carrying each revision 2.1 field, the migration's dashboard."""
+    """Problems per standard, with examples: errors first (up to MAX_ERRORS), then warnings until there are
+    MAX_EXAMPLES, so a warning never hides an error. Revision 2.1 notices (contract.REVISION) are warnings only; they
+    are counted per feed and message ("12 of 20 items: rev 2.1: subject_id absent") instead of listed per item.
+    `coverage` counts the items carrying each revision 2.1 field, the migration's dashboard."""
     regs = register_ids(Path(doctrine_dir)) if doctrine_dir else None
     by_std = defaultdict(lambda: {"error": 0, "warning": 0, "examples": []})
+    listed = defaultdict(lambda: {"error": [], "warning": [], "notice": []})
     coverage = dict.fromkeys(contract.REVISION_FIELDS, 0)
     n_items = 0
     # What the checks could look at (kit 0.6.2, review M5): standards 4 and 7 are checked on judgments, 8 on
@@ -106,15 +112,16 @@ def lint_files(paths, doctrine_dir=None) -> dict:
             notices[contract.REV_NOTE + "a subject_id shared by two or more items of one feed (history keeps each "
                     "under its own id)"] += shared
         for item_id, (std, sev, msg) in problems:
-            slot = by_std[std]
-            slot[sev] += 1
-            if len(slot["examples"]) < 5:
-                slot["examples"].append(f"{path.name} {item_id}: {sev}: {msg}")
+            by_std[std][sev] += 1
+            if len(listed[std][sev]) < MAX_ERRORS:
+                listed[std][sev].append(f"{path.name} {item_id}: {sev}: {msg}")
         if notices:
-            slot = by_std[contract.REVISION]
-            slot["warning"] += sum(notices.values())
+            by_std[contract.REVISION]["warning"] += sum(notices.values())
             for msg, n in sorted(notices.items(), key=lambda kv: (-kv[1], kv[0])):
-                slot["examples"].append(f"{path.name}: {n} of {len(items)} items: {msg}")
+                listed[contract.REVISION]["notice"].append(f"{path.name}: {n} of {len(items)} items: {msg}")
+    for std, found in listed.items():
+        room = max(0, MAX_EXAMPLES - len(found["error"]))
+        by_std[std]["examples"] = found["error"] + found["warning"][:room] + found["notice"]
     return {"items": n_items, "standards": dict(by_std), "coverage": coverage, "examined": examined}
 
 
@@ -129,6 +136,10 @@ def not_applicable(sid: str, examined: dict | None) -> str | None:
     if sid == "accuracy" and not examined["forecasts"]:
         return "no forecasts in these files"
     return None
+
+
+def _count(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
 
 
 def print_report(rep: dict) -> bool:
@@ -150,13 +161,15 @@ def print_report(rep: dict) -> bool:
             continue
         mark = "FAIL" if r["error"] else "pass"
         ok &= not r["error"]
-        extra = f"  ({r['error']} errors, {r['warning']} warnings)" if (r["error"] or r["warning"]) else ""
+        extra = f"  ({_count(r['error'], 'error')}, {_count(r['warning'], 'warning')})" if (r["error"] or r["warning"]) else ""
         print(f"  [{mark}] {title}{extra}")
         shown = r["examples"] if sid != contract.REVISION else r["examples"][:20]
         for ex in shown:
             print(f"         {ex}")
         if len(shown) < len(r["examples"]):
             print(f"         ... {len(r['examples']) - len(shown)} more in the JSON report")
+        if r["error"] > MAX_ERRORS:
+            print(f"         ... {_count(r['error'] - MAX_ERRORS, 'more error')} not listed")
     cov = rep.get("coverage")
     if cov and rep["items"]:
         print(f"\nRevision {CONTRACT_REV} coverage: " + ", ".join(f"{k} {n}/{rep['items']}" for k, n in cov.items()))

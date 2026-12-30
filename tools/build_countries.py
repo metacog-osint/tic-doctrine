@@ -140,6 +140,10 @@ def split(ring, box):
     return inside, [o for o in outside if o]
 
 
+def _area(ring) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:]))) / 2
+
+
 def _round_ring(ring):
     out = [[round(x, 2), round(y, 2)] for x, y in ring]
     dedup = [p for i, p in enumerate(out) if i == 0 or p != out[i - 1]]
@@ -163,9 +167,11 @@ def move(cc: str, rings: list) -> tuple[list, list]:
                 keep.append(r)
             else:
                 ins, outs = split(r, box)
-                if ins:
+                if _area(ins) < 1e-6:              # only the ring's bounding box meets the box (Russia's mainland):
+                    keep.append(r)                 # keep it whole, because the cut would draw the box's lines across it
+                else:
                     out.append(ins)
-                keep += outs
+                    keep += outs
         rings = [x for x in (_round_ring(r) for r in keep) if x]
         out = [x for x in (_round_ring(r) for r in out) if x]
         if to and out:

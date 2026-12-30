@@ -604,5 +604,27 @@ class Edits(unittest.TestCase):
             lines = history.read_days(tmp / "h", "2026-11-14", "2026-11-14")
             self.assertEqual([x["change"] for x in lines], ["new", "edited"])
 
+class EndedAndOpen(unittest.TestCase):
+    def test_an_item_open_again_under_its_subject_is_not_listed_as_ended(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, other = Path(td), item("p:a:2")
+            one = item("p:a:1", subject_id="p:a:subject")
+            for hours, items in ((0, [one, other]), (2, [other]), (4, [one, other])):
+                now = T0 + timedelta(hours=hours)
+                history.run(feed(*items), root, now, health(now, "src-a"))
+            coll = history.ended_collection(root, history.load_state(root), T0 + timedelta(hours=5))
+            self.assertEqual([f["properties"]["id"] for f in coll["features"]], [])
+
+    def test_an_earlier_item_of_an_open_subject_stays_listed_as_ended(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, other = Path(td), item("p:a:2")
+            old, new = item("p:a:1", subject_id="p:a:subject"), item("p:a:3", subject_id="p:a:subject")
+            for hours, items in ((0, [old, other]), (2, [other]), (4, [new, other])):
+                now = T0 + timedelta(hours=hours)
+                history.run(feed(*items), root, now, health(now, "src-a"))
+            coll = history.ended_collection(root, history.load_state(root), T0 + timedelta(hours=5))
+            self.assertEqual([f["properties"]["id"] for f in coll["features"]], ["p:a:1"])
+
+
 if __name__ == "__main__":
     unittest.main()

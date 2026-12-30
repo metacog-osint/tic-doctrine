@@ -65,6 +65,22 @@ class Entries(unittest.TestCase):
         e = feeds.entry(item("p:a:1", tier="anomaly"), SITE)
         self.assertIn("not a warning", e["content_html"])
 
+    def test_an_entry_links_to_the_item_then_its_source_then_the_home_page(self):
+        page, notice, home = "https://example.org/chart.png", "https://example.org/notice/7", SITE + "/"
+        src = [{"publisher": "A"}, {"publisher": "B", "url": "https://example.org/b"}, {"publisher": "C", "url": page}]
+        for want, props in ((page, {"visual": {"type": "image", "url": page}, "link": notice, "sources": src}),
+                            (notice, {"visual": None, "link": notice, "sources": src}),
+                            ("https://example.org/b", {"visual": None, "sources": src}),
+                            (home, {"visual": None, "sources": src[:1]}),
+                            (home, {"visual": None, "link": "javascript:alert(1)", "sources": []})):
+            f = item("p:a:1")
+            for k in ("visual", "link", "sources"):
+                f["properties"].pop(k, None)
+            f["properties"].update(props)
+            e = feeds.entry(f, SITE)
+            self.assertEqual(e["url"], want)
+            self.assertIn(f'<a href="{want}">', e["content_html"])
+
     def test_newest_first_and_min_tier(self):
         es = feeds.entries(feed(item("p:a:1", at="2026-12-01T00:00:00Z"),
                                 item("p:a:2", tier="anomaly", at="2026-12-03T00:00:00Z")), SITE)
