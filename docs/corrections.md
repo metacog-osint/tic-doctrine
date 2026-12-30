@@ -11,7 +11,39 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-34 corrections, newest first.
+38 corrections, newest first.
+
+## C-2026-038: Vigil, data
+
+Published 2026-11-26; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/vigil/pull/134).
+
+- **What we published.** The health block of Vigil's feed gave each of eight state breach registries the same time for its newest record.
+- **What was wrong.** The time belonged to the one job that reads all eight. On 30 December 2026 it was given for Delaware, whose newest notice is dated 11 July 2025.
+- **The fix.** The state entries no longer carry that time.
+
+## C-2026-037: Vigil, wording
+
+Published 2026-12-14; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/vigil/pull/134).
+
+- **What we published.** Vigil's Trends page said that claims are counted by the UTC day they were first seen.
+- **What was wrong.** They are counted by RansomLook's calendar day, which follows Paris time and starts one or two hours before the UTC day.
+- **The fix.** The page now names RansomLook's day.
+
+## C-2026-036: Vigil, wording
+
+Published 2026-11-23; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/vigil/pull/134).
+
+- **What we published.** Vigil's feed said that eight vulnerabilities rated as exploited were not in CISA's KEV catalogue, on dates from 23 November to 23 December 2026.
+- **What was wrong.** CISA added each of the eight on the day Vigil said so. Vigil compares with its own copy of the catalogue, which can be 6 hours old, and the feed did not say that.
+- **The fix.** The feeds and the vulnerability pages now say that a vulnerability is not in Vigil's copy of the catalogue.
+
+## C-2026-035: Vigil, wording
+
+Published 2026-11-19; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/vigil/pull/134).
+
+- **What we published.** Vigil's rule for unusual claims said that it counts a group's claims over complete UTC days.
+- **What was wrong.** It counts RansomLook's calendar days, which follow Paris time. Counted by UTC day, the five flags on 2027 dataleaks for the weeks to 11, 12, 14, 15 and 17 December 2026 would have missed the rule's minimum of three posting days.
+- **The fix.** The rule, the feed and the method page now name RansomLook's calendar day. The way claims are counted did not change.
 
 ## C-2026-034: Undertow, wording
 
