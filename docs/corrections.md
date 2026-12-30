@@ -11,7 +11,151 @@ Dates are UTC.
 Forecasts are scored, and their corrections kept, in [Verdict](https://metacog-osint.github.io/verdict/), the suite's public forecast ledger. They
 are not copied here.
 
-9 corrections, newest first.
+27 corrections, newest first.
+
+## C-2026-027: Undertow, site
+
+Published 2026-11-18; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/82).
+
+- **What we published.** The details of three entries on Doppelganger (UT-META-27d0708765, UT-OPENAI-2a1527a0e8 and UT-EEAS-2289cdf9ba) listed "watch:g7-rapid-response-mechanism-global-affairs-canada" among those who also name the operation.
+- **What was wrong.** That is the key the feed uses, and the page should print the name of the reporter.
+- **The fix.** The page now prints "G7 Rapid Response Mechanism (Global Affairs Canada)", and the name of every other reporter that is known only from the watch register.
+
+## C-2026-026: Undertow, method
+
+Published 2026-11-15; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/82).
+
+- **What we published.** The method said that the table of DISARM rules was reviewed on 14 November 2026.
+- **What was wrong.** The rule table gives 15 November 2026. The review was recorded at 02:50 UTC on that day, which was still 14 November in US Central time.
+- **The fix.** The method now gives 15 November 2026 and names UTC. It also says that all 17 rules were accepted on 19 November 2026.
+
+## C-2026-025: Undertow, wording
+
+Published 2026-11-14; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/82).
+
+- **What we published.** The titles of 105 Google items, such as UT-GOOGLE-e64e36fdcb, said "no country named".
+- **What was wrong.** Google links these campaigns to no country, but it names a country in another role for at least 86 of them, and the same items listed that country.
+- **The fix.** The titles now say "no linked country named".
+
+## C-2026-024: Undertow, method
+
+Published 2026-11-19; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/82).
+
+- **What we published.** The baseline of Google's record compared the bulletins of 2026 with the earlier ones as if they were one series. Two items of 26 November 2026 did the same. One of them (UT-ENFORCEMENT-9cc45d2c3c) said that the 158 takedowns of Q2 2026 were more than in any of the previous 8 periods.
+- **What was wrong.** The periods up to Q4 2025 come from another bulletin, the TAG Bulletin. The newer bulletin names the country a campaign is linked to less often: that country is missing from 105 of its 342 entries, against 4 of the 179 entries of 2025. Counting only the entries that name it, Q2 2026 is inside Google's record (80 against 28 to 82).
+- **The fix.** The page, the method and both items now name the two bulletins and count the entries that name the linked country. The rule and its marks did not change.
+
+## C-2026-023: Undertow, data
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/81).
+
+- **What we published.** Eight Meta networks showed fewer target countries than Meta states. Five of them showed only a region, and the network from Israel (UT-META-ddef46e602) left out the United States.
+- **What was wrong.** Undertow took the targets from the table in Meta's README. The text of the eight files names 26 more target countries.
+- **The fix.** The 26 countries are added and marked on the map. Each rests on a sentence of Meta's file, which the register of targets quotes.
+
+## C-2026-022: Undertow, data
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/81).
+
+- **What we published.** Three Meta items showed no accounts, Pages or followers and did not say that the figures were left out: UT-META-280d1c57e3 on Pakistan, UT-META-27d0708765 on Doppelganger and UT-META-d499c2a47b on Sub-Saharan Africa.
+- **What was wrong.** Meta gives the figures after the first paragraph, which was the only one that Undertow read. In the last two reports it gives them for separate campaigns.
+- **The fix.** The Pakistan item shows the 23 Facebook accounts, 8 Pages and 14 Instagram accounts that Meta removed. The other two list the figures of each campaign and say that they are not added up.
+
+## C-2026-021: Undertow, data
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/81).
+
+- **What we published.** 12 of the 18 Meta networks with a number of followers showed only the first number that Meta gives. The network from Israel (UT-META-ddef46e602) showed 32,500 followers.
+- **What was wrong.** Meta gives one number for each audience: the Pages, the Groups and the Instagram accounts. The Instagram accounts of that network had about 248,000 followers.
+- **The fix.** Each item shows every number with its audience. The numbers are not added up, because the same people can be in more than one audience.
+
+## C-2026-020: Undertow, data
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/81).
+
+- **What we published.** Three items on Meta networks recorded no operator: UT-META-280d1c57e3 from Pakistan, UT-META-1da3c42858 from Russia and UT-META-8a141ee28c from Iran.
+- **What was wrong.** Meta attributes the three networks to Inter-Services Public Relations, Ruposters and the International Union of Virtual Media. Undertow recorded an organisation only where its own list had one for a named operation.
+- **The fix.** Each item names the operator and gives Meta's words. The stated level of origin of the Pakistani and Iranian networks reads high, where it had read moderate. The Doppelganger item names one more operator, and two other items show an organisation that Meta only links to the network.
+
+## C-2026-019: Undertow, wording
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** The 23 OpenAI items that are dated only to the month gave the first of that month as a full date in their source titles, and the list of named operations did the same.
+- **What was wrong.** OpenAI's feed dates its case studies at midnight on the first of a month, which gives the month and no day.
+- **The fix.** The titles and the page give the month alone, and the source entry in the feed gives no day.
+
+## C-2026-018: Undertow, data
+
+Published 2026-11-19; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** The baseline counted 36 entries in Google's bulletin for the fourth quarter of 2024, and Google's averages over the previous eight periods used that count.
+- **What was wrong.** The bulletin has 38 entries. Two say "originating from" a country (Bangladesh and Ukraine), and the reader knew only "linked to".
+- **The fix.** Both entries are counted. The averages rise by 0.2 to 0.5, and no period changes its mark.
+
+## C-2026-017: Undertow, data
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** The calendar of expected disclosures said that Google's past bulletins appeared 0 to 31 days after the quarter ended.
+- **What was wrong.** By their publication dates, the seven bulletins since the start of 2025 appeared 21 to 45 days after the quarter ended.
+- **The fix.** The range is computed from the publication dates that Undertow holds. The expected date of the next bulletin stays 31 January 2027, and the event gives the range from 21 January to 14 February.
+
+## C-2026-016: Undertow, data
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** OpenAI's report of 30 May 2024 was counted as one network (UT-OPENAI-91e61ea05c).
+- **What was wrong.** The report covers several operations, and the four case studies taken from it are listed as items of their own.
+- **The fix.** The report is kept as a round-up, like OpenAI's later reports, and the item has left the feed. OpenAI has 26 operations, where the register had counted 27.
+
+## C-2026-015: Undertow, data
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** The 249 items from Google's bulletins of the first and second quarter of 2026 gave 31 March and 30 June 2026 as the day Google disclosed them.
+- **What was wrong.** Those are the "last updated" dates that the bulletins print. The pages' own metadata says that Google published them on 8 May and 31 July 2026. The table of techniques by half-year counted 249 Google items in the first half of 2026, where the publication dates give 91.
+- **The fix.** Each item carries the publication date, and the printed date stays beside it. The table counts 91 Google items in the first half of 2026 and 251 in the second.
+
+## C-2026-014: Undertow, data
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** Undertow listed eight networks from TikTok's September 2025 report, and 33 TikTok networks in all.
+- **What was wrong.** The report's elections chapter describes eight more: three operated from Germany, two from Poland, two from Romania and one that targeted a Portuguese audience. The reader knew only one of the ways in which TikTok words such an entry.
+- **The fix.** All 16 networks of the report are listed. The register has 41 TikTok networks.
+
+## C-2026-013: Undertow, data
+
+Published 2026-11-29; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** The items on Struktura and ANO Dialog said that the EU designated them on 13 September 2024.
+- **What was wrong.** That is the date of the last act that amended their entries. The EU listed both on 28 July 2023.
+- **The fix.** Both items carry 28 July 2023 and link the act of that day. The three organisations listed on 16 December 2024 now say that 16 individuals were designated the same day, where they had said 15.
+
+## C-2026-012: Undertow, wording
+
+Published 2026-11-29; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/80).
+
+- **What we published.** Three OFAC items said that an organisation was designated under E.O. 13848 before that order existed: the Islamic Revolutionary Guard Corps and its Qods Force on 25 October 2007, and the Internet Research Agency on 15 March 2018. Another 25 items gave a programme and a day that OFAC's list does not connect.
+- **What was wrong.** OFAC's list gives the day an entry was first listed and the programmes it is under now, and Undertow read that day as the day of the election programme. E.O. 13848 is dated 12 September 2018.
+- **The fix.** An item now says "designated under" a programme only where the day can belong to that programme alone. The other 28 of the 44 OFAC items say when the organisation was first listed, which programmes the list has it under now, and that the list does not date each programme.
+
+## C-2026-011: Undertow, data
+
+Published 2026-11-14; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/79).
+
+- **What we published.** The item UT-GOOGLE-43d7dd0d0c said "linked to Czech Republic" in its title and "No origin stated" in its text.
+- **What was wrong.** Google's bulletin links the campaign to the Czech Republic, and Undertow's list of place names knew only Czechia.
+- **The fix.** The item now records Czechia as the country that Google names.
+
+## C-2026-010: Undertow, wording
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/79).
+
+- **What we published.** The text of all 342 Google items said that an origin "is where the operators were", and 236 of them gave Google's stated level as moderate.
+- **What was wrong.** Google's bulletins say only that a campaign is "linked to" a country. They do not say where the operators worked, and they state no level of confidence.
+- **The fix.** An origin is now described as the country that a publisher ties an operation to. Google's items say that Google links the campaign to that country and states no level, and the STIX file records the link as related-to, where it had said originates-from.
 
 ## C-2026-009: Noisefloor, wording
 

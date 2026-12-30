@@ -43,6 +43,8 @@ def block() -> str:
         "event_ladder": {k: vocab("event_ladder")[k]
                          for k in ("url", "rule", "states", "earlier_names", "basis_labels", "claim_labels")}
                         | {"coverage": vocab("event_ladder")["coverage"]["classes"]},
+        "empty_results": {k: vocab("empty_results")[k]
+                          for k in ("attribute", "read_states", "max_age_hours", "states", "source_notes")},
         "zones": {z["key"]: {"name": z["name"], "countries": z["countries"]} for z in vocab("zones")["zones"]},
         "zones_retired": {z["key"]: {"on": z["on"], "into": z["into"]} for z in vocab("zones")["retired"]},
         "seas": {s["slug"]: s["name"]

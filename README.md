@@ -82,7 +82,7 @@ The last command checks four example items and ends with `Result: PASS`.
 ## How the kit is checked
 
 [Continuous integration](https://github.com/metacog-osint/tic-doctrine/actions/workflows/ci.yml) runs on every push and
-pull request. On 30 December 2026 it ran 258 Python tests and a script that tests the JavaScript module. Its privacy
+pull request. On 30 December 2026 it ran 308 Python tests and a script that tests the JavaScript module. Its privacy
 guard reads every tracked file for local paths, machine names and private file names.
 
 ## Programs that run the linter
@@ -109,7 +109,7 @@ keeps its last published feed when a new one fails.
 |`geo/`|Outlines of countries, US states and sea areas|
 |`python/`, `js/`|The linter and the other modules, which have no dependencies|
 |`templates/`|The registers that a new program fills in|
-|`tools/`|The sync tool and the build scripts|
+|`tools/`|The sync tool, build scripts and crisis replay script|
 |`cards/`, `catalog/`, `corrections/`|Each program's method card and dataset list, and the log of published errors|
 
 The [changelog](https://github.com/metacog-osint/tic-doctrine/blob/main/CHANGELOG.md) describes each version from 0.4.0 on.

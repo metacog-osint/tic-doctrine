@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1050" viewBox="0 0 800 1050" role="img" aria-labelledby="title desc">
+  <title id="title">How often each source moved before crises and before control periods</title>
+  <desc id="desc">Wikipedia views of the country article, days: 31% of crises and 0% of controls. Wikipedia views of the country article, weeks: 31% of crises and 3% of controls. Wikipedia views of the country article, months: 23% of crises and 3% of controls. Protest events, share of the country's events, days: 33% of crises and 7% of controls. Protest events, share of the country's events, weeks: 0% of crises and 4% of controls. Protest events, share of the country's events, months: 11% of crises and 3% of controls. Country's share of world news articles, days: 22% of crises and 18% of controls. Country's share of world news articles, weeks: 28% of crises and 16% of controls. Country's share of world news articles, months: 22% of crises and 4% of controls. Violent events, share of the country's events, days: 39% of crises and 27% of controls. Violent events, share of the country's events, weeks: 17% of crises and 12% of controls. Violent events, share of the country's events, months: 0% of crises and 6% of controls. News tone (expected to fall), days: 39% of crises and 23% of controls. News tone (expected to fall), weeks: 0% of crises and 9% of controls. News tone (expected to fall), months: 0% of crises and 7% of controls. Satellite heat detections, days: 35% of crises and 26% of controls. Satellite heat detections, weeks: 29% of crises and 23% of controls. Satellite heat detections, months: 44% of crises and 18% of controls. UK travel advice updates, days: 0% of crises and 3% of controls. UK travel advice updates, weeks: 8% of crises and 0% of controls. UK travel advice updates, months: 0% of crises and 13% of controls. US travel advisory level, days: 0% of crises and 2% of controls. US travel advisory level, weeks: 0% of crises and 8% of controls. US travel advisory level, months: 9% of crises and 15% of controls.</desc>
+  <style>
+  svg { --page: #ffffff; --ink: #191919; --soft: #59636e; --grid: #e1e4e8; --axis: #b9bfc6; --edge: #d1d9e0;
+        --crisis: #257de0; --control: #666666 }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 22px; fill: var(--soft) }
+  .title { font-size: 31px; font-weight: 600; fill: var(--ink) }
+  .name { fill: var(--ink); font-weight: 600 }
+  .middle { text-anchor: middle }
+  .grid { stroke: var(--grid) }
+  .zero { stroke: var(--axis); stroke-width: 2 }
+  .gap { stroke: var(--axis); stroke-width: 4 }
+  .crisis { fill: var(--crisis); stroke: var(--page); stroke-width: 2 }
+  .control { fill: var(--page); stroke: var(--control); stroke-width: 3 }
+  .page { fill: var(--page); stroke: var(--edge) }
+  @media (min-width: 560px) { text { font-size: 16px } .title { font-size: 25px } }
+  @media (prefers-color-scheme: dark) {
+    svg { --page: #0d1117; --ink: #efefef; --soft: #9da7b3; --grid: #2a3038; --axis: #565f69; --edge: #3d444d;
+          --crisis: #338ced; --control: #a8a8a8 }
+  }
+  </style>
+  <rect class="page" x="0.5" y="0.5" width="799" height="1049" rx="8"/>
+  <text x="24" y="48" class="title">How often each source moved before crises</text>
+  <text x="24" y="86" class="title">and before control periods</text>
+  <text x="24" y="124">Each crisis has five control periods: the same dates in two earlier</text>
+  <text x="24" y="152">years and in three other countries. No difference passed the test.</text>
+  <circle class="crisis" cx="33" cy="183" r="7"/>
+  <text x="52" y="190">Crises</text>
+  <circle class="control" cx="159" cy="183" r="9"/>
+  <text x="178" y="190">Control periods</text>
+  <text x="26" y="236" class="name">Days</text>
+  <text x="26" y="264">10 to 4 days before</text>
+  <line class="grid" x1="36.0" y1="334" x2="236.0" y2="334"/>
+  <line class="zero" x1="36.0" y1="322" x2="36.0" y2="346"/>
+  <line class="grid" x1="136.0" y1="322" x2="136.0" y2="346"/>
+  <line class="grid" x1="236.0" y1="322" x2="236.0" y2="346"/>
+  <line class="gap" x1="36.0" y1="334" x2="159.1" y2="334"/>
+  <circle class="control" cx="36.0" cy="334" r="9"/>
+  <circle class="crisis" cx="159.1" cy="334" r="7"/>
+  <line class="grid" x1="36.0" y1="400" x2="236.0" y2="400"/>
+  <line class="zero" x1="36.0" y1="388" x2="36.0" y2="412"/>
+  <line class="grid" x1="136.0" y1="388" x2="136.0" y2="412"/>
+  <line class="grid" x1="236.0" y1="388" x2="236.0" y2="412"/>
+  <line class="gap" x1="62.7" y1="400" x2="169.3" y2="400"/>
+  <circle class="control" cx="62.7" cy="400" r="9"/>
+  <circle class="crisis" cx="169.3" cy="400" r="7"/>
+  <line class="grid" x1="36.0" y1="466" x2="236.0" y2="466"/>
+  <line class="zero" x1="36.0" y1="454" x2="36.0" y2="478"/>
+  <line class="grid" x1="136.0" y1="454" x2="136.0" y2="478"/>
+  <line class="grid" x1="236.0" y1="454" x2="236.0" y2="478"/>
+  <line class="gap" x1="107.1" y1="466" x2="124.9" y2="466"/>
+  <circle class="control" cx="107.1" cy="466" r="9"/>
+  <circle class="crisis" cx="124.9" cy="466" r="7"/>
+  <line class="grid" x1="36.0" y1="532" x2="236.0" y2="532"/>
+  <line class="zero" x1="36.0" y1="520" x2="36.0" y2="544"/>
+  <line class="grid" x1="136.0" y1="520" x2="136.0" y2="544"/>
+  <line class="grid" x1="236.0" y1="520" x2="236.0" y2="544"/>
+  <line class="gap" x1="142.7" y1="532" x2="191.6" y2="532"/>
+  <circle class="control" cx="142.7" cy="532" r="9"/>
+  <circle class="crisis" cx="191.6" cy="532" r="7"/>
+  <line class="grid" x1="36.0" y1="598" x2="236.0" y2="598"/>
+  <line class="zero" x1="36.0" y1="586" x2="36.0" y2="610"/>
+  <line class="grid" x1="136.0" y1="586" x2="136.0" y2="610"/>
+  <line class="grid" x1="236.0" y1="586" x2="236.0" y2="610"/>
+  <line class="gap" x1="129.3" y1="598" x2="191.6" y2="598"/>
+  <circle class="control" cx="129.3" cy="598" r="9"/>
+  <circle class="crisis" cx="191.6" cy="598" r="7"/>
+  <line class="grid" x1="36.0" y1="664" x2="236.0" y2="664"/>
+  <line class="zero" x1="36.0" y1="652" x2="36.0" y2="676"/>
+  <line class="grid" x1="136.0" y1="652" x2="136.0" y2="676"/>
+  <line class="grid" x1="236.0" y1="652" x2="236.0" y2="676"/>
+  <line class="gap" x1="141.9" y1="664" x2="177.2" y2="664"/>
+  <circle class="control" cx="141.9" cy="664" r="9"/>
+  <circle class="crisis" cx="177.2" cy="664" r="7"/>
+  <line class="grid" x1="36.0" y1="730" x2="236.0" y2="730"/>
+  <line class="zero" x1="36.0" y1="718" x2="36.0" y2="742"/>
+  <line class="grid" x1="136.0" y1="718" x2="136.0" y2="742"/>
+  <line class="grid" x1="236.0" y1="718" x2="236.0" y2="742"/>
+  <line class="gap" x1="36.0" y1="730" x2="48.3" y2="730"/>
+  <circle class="control" cx="48.3" cy="730" r="9"/>
+  <circle class="crisis" cx="36.0" cy="730" r="7"/>
+  <line class="grid" x1="36.0" y1="796" x2="236.0" y2="796"/>
+  <line class="zero" x1="36.0" y1="784" x2="36.0" y2="808"/>
+  <line class="grid" x1="136.0" y1="784" x2="136.0" y2="808"/>
+  <line class="grid" x1="236.0" y1="784" x2="236.0" y2="808"/>
+  <line class="gap" x1="36.0" y1="796" x2="45.1" y2="796"/>
+  <circle class="control" cx="45.1" cy="796" r="9"/>
+  <circle class="crisis" cx="36.0" cy="796" r="7"/>
+  <text x="36.0" y="842" class="middle">0%</text>
+  <text x="136.0" y="842" class="middle">25%</text>
+  <text x="236.0" y="842" class="middle">50%</text>
+  <text x="290" y="236" class="name">Weeks</text>
+  <text x="290" y="264">38 to 11 days before</text>
+  <line class="grid" x1="300.0" y1="334" x2="500.0" y2="334"/>
+  <line class="zero" x1="300.0" y1="322" x2="300.0" y2="346"/>
+  <line class="grid" x1="400.0" y1="322" x2="400.0" y2="346"/>
+  <line class="grid" x1="500.0" y1="322" x2="500.0" y2="346"/>
+  <line class="gap" x1="312.3" y1="334" x2="423.1" y2="334"/>
+  <circle class="control" cx="312.3" cy="334" r="9"/>
+  <circle class="crisis" cx="423.1" cy="334" r="7"/>
+  <line class="grid" x1="300.0" y1="400" x2="500.0" y2="400"/>
+  <line class="zero" x1="300.0" y1="388" x2="300.0" y2="412"/>
+  <line class="grid" x1="400.0" y1="388" x2="400.0" y2="412"/>
+  <line class="grid" x1="500.0" y1="388" x2="500.0" y2="412"/>
+  <line class="gap" x1="300.0" y1="400" x2="317.8" y2="400"/>
+  <circle class="control" cx="317.8" cy="400" r="9"/>
+  <circle class="crisis" cx="300.0" cy="400" r="7"/>
+  <line class="grid" x1="300.0" y1="466" x2="500.0" y2="466"/>
+  <line class="zero" x1="300.0" y1="454" x2="300.0" y2="478"/>
+  <line class="grid" x1="400.0" y1="454" x2="400.0" y2="478"/>
+  <line class="grid" x1="500.0" y1="454" x2="500.0" y2="478"/>
+  <line class="gap" x1="362.2" y1="466" x2="411.1" y2="466"/>
+  <circle class="control" cx="362.2" cy="466" r="9"/>
+  <circle class="crisis" cx="411.1" cy="466" r="7"/>
+  <line class="grid" x1="300.0" y1="532" x2="500.0" y2="532"/>
+  <line class="zero" x1="300.0" y1="520" x2="300.0" y2="544"/>
+  <line class="grid" x1="400.0" y1="520" x2="400.0" y2="544"/>
+  <line class="grid" x1="500.0" y1="520" x2="500.0" y2="544"/>
+  <line class="gap" x1="348.9" y1="532" x2="366.7" y2="532"/>
+  <circle class="control" cx="348.9" cy="532" r="9"/>
+  <circle class="crisis" cx="366.7" cy="532" r="7"/>
+  <line class="grid" x1="300.0" y1="598" x2="500.0" y2="598"/>
+  <line class="zero" x1="300.0" y1="586" x2="300.0" y2="610"/>
+  <line class="grid" x1="400.0" y1="586" x2="400.0" y2="610"/>
+  <line class="grid" x1="500.0" y1="586" x2="500.0" y2="610"/>
+  <line class="gap" x1="300.0" y1="598" x2="335.6" y2="598"/>
+  <circle class="control" cx="335.6" cy="598" r="9"/>
+  <circle class="crisis" cx="300.0" cy="598" r="7"/>
+  <line class="grid" x1="300.0" y1="664" x2="500.0" y2="664"/>
+  <line class="zero" x1="300.0" y1="652" x2="300.0" y2="676"/>
+  <line class="grid" x1="400.0" y1="652" x2="400.0" y2="676"/>
+  <line class="grid" x1="500.0" y1="652" x2="500.0" y2="676"/>
+  <line class="gap" x1="390.6" y1="664" x2="417.6" y2="664"/>
+  <circle class="control" cx="390.6" cy="664" r="9"/>
+  <circle class="crisis" cx="417.6" cy="664" r="7"/>
+  <line class="grid" x1="300.0" y1="730" x2="500.0" y2="730"/>
+  <line class="zero" x1="300.0" y1="718" x2="300.0" y2="742"/>
+  <line class="grid" x1="400.0" y1="718" x2="400.0" y2="742"/>
+  <line class="grid" x1="500.0" y1="718" x2="500.0" y2="742"/>
+  <line class="gap" x1="300.0" y1="730" x2="330.8" y2="730"/>
+  <circle class="control" cx="300.0" cy="730" r="9"/>
+  <circle class="crisis" cx="330.8" cy="730" r="7"/>
+  <line class="grid" x1="300.0" y1="796" x2="500.0" y2="796"/>
+  <line class="zero" x1="300.0" y1="784" x2="300.0" y2="808"/>
+  <line class="grid" x1="400.0" y1="784" x2="400.0" y2="808"/>
+  <line class="grid" x1="500.0" y1="784" x2="500.0" y2="808"/>
+  <line class="gap" x1="300.0" y1="796" x2="332.7" y2="796"/>
+  <circle class="control" cx="332.7" cy="796" r="9"/>
+  <circle class="crisis" cx="300.0" cy="796" r="7"/>
+  <text x="300.0" y="842" class="middle">0%</text>
+  <text x="400.0" y="842" class="middle">25%</text>
+  <text x="500.0" y="842" class="middle">50%</text>
+  <text x="554" y="236" class="name">Months</text>
+  <text x="554" y="264">128 to 39 days before</text>
+  <line class="grid" x1="564.0" y1="334" x2="764.0" y2="334"/>
+  <line class="zero" x1="564.0" y1="322" x2="564.0" y2="346"/>
+  <line class="grid" x1="664.0" y1="322" x2="664.0" y2="346"/>
+  <line class="grid" x1="764.0" y1="322" x2="764.0" y2="346"/>
+  <line class="gap" x1="576.3" y1="334" x2="656.3" y2="334"/>
+  <circle class="control" cx="576.3" cy="334" r="9"/>
+  <circle class="crisis" cx="656.3" cy="334" r="7"/>
+  <line class="grid" x1="564.0" y1="400" x2="764.0" y2="400"/>
+  <line class="zero" x1="564.0" y1="388" x2="564.0" y2="412"/>
+  <line class="grid" x1="664.0" y1="388" x2="664.0" y2="412"/>
+  <line class="grid" x1="764.0" y1="388" x2="764.0" y2="412"/>
+  <line class="gap" x1="577.3" y1="400" x2="608.4" y2="400"/>
+  <circle class="control" cx="577.3" cy="400" r="9"/>
+  <circle class="crisis" cx="608.4" cy="400" r="7"/>
+  <line class="grid" x1="564.0" y1="466" x2="764.0" y2="466"/>
+  <line class="zero" x1="564.0" y1="454" x2="564.0" y2="478"/>
+  <line class="grid" x1="664.0" y1="454" x2="664.0" y2="478"/>
+  <line class="grid" x1="764.0" y1="454" x2="764.0" y2="478"/>
+  <line class="gap" x1="581.8" y1="466" x2="652.9" y2="466"/>
+  <circle class="control" cx="581.8" cy="466" r="9"/>
+  <circle class="crisis" cx="652.9" cy="466" r="7"/>
+  <line class="grid" x1="564.0" y1="532" x2="764.0" y2="532"/>
+  <line class="zero" x1="564.0" y1="520" x2="564.0" y2="544"/>
+  <line class="grid" x1="664.0" y1="520" x2="664.0" y2="544"/>
+  <line class="grid" x1="764.0" y1="520" x2="764.0" y2="544"/>
+  <line class="gap" x1="564.0" y1="532" x2="586.2" y2="532"/>
+  <circle class="control" cx="586.2" cy="532" r="9"/>
+  <circle class="crisis" cx="564.0" cy="532" r="7"/>
+  <line class="grid" x1="564.0" y1="598" x2="764.0" y2="598"/>
+  <line class="zero" x1="564.0" y1="586" x2="564.0" y2="610"/>
+  <line class="grid" x1="664.0" y1="586" x2="664.0" y2="610"/>
+  <line class="grid" x1="764.0" y1="586" x2="764.0" y2="610"/>
+  <line class="gap" x1="564.0" y1="598" x2="590.7" y2="598"/>
+  <circle class="control" cx="590.7" cy="598" r="9"/>
+  <circle class="crisis" cx="564.0" cy="598" r="7"/>
+  <line class="grid" x1="564.0" y1="664" x2="764.0" y2="664"/>
+  <line class="zero" x1="564.0" y1="652" x2="564.0" y2="676"/>
+  <line class="grid" x1="664.0" y1="652" x2="664.0" y2="676"/>
+  <line class="grid" x1="764.0" y1="652" x2="764.0" y2="676"/>
+  <line class="gap" x1="635.1" y1="664" x2="741.8" y2="664"/>
+  <circle class="control" cx="635.1" cy="664" r="9"/>
+  <circle class="crisis" cx="741.8" cy="664" r="7"/>
+  <line class="grid" x1="564.0" y1="730" x2="764.0" y2="730"/>
+  <line class="zero" x1="564.0" y1="718" x2="564.0" y2="742"/>
+  <line class="grid" x1="664.0" y1="718" x2="664.0" y2="742"/>
+  <line class="grid" x1="764.0" y1="718" x2="764.0" y2="742"/>
+  <line class="gap" x1="564.0" y1="730" x2="616.3" y2="730"/>
+  <circle class="control" cx="616.3" cy="730" r="9"/>
+  <circle class="crisis" cx="564.0" cy="730" r="7"/>
+  <line class="grid" x1="564.0" y1="796" x2="764.0" y2="796"/>
+  <line class="zero" x1="564.0" y1="784" x2="564.0" y2="808"/>
+  <line class="grid" x1="664.0" y1="784" x2="664.0" y2="808"/>
+  <line class="grid" x1="764.0" y1="784" x2="764.0" y2="808"/>
+  <line class="gap" x1="600.4" y1="796" x2="622.2" y2="796"/>
+  <circle class="control" cx="622.2" cy="796" r="9"/>
+  <circle class="crisis" cx="600.4" cy="796" r="7"/>
+  <text x="564.0" y="842" class="middle">0%</text>
+  <text x="664.0" y="842" class="middle">25%</text>
+  <text x="764.0" y="842" class="middle">50%</text>
+  <text x="26" y="310"><tspan class="name">Wikipedia views of the country article</tspan><tspan dx="14">8 crises, 40 controls</tspan></text>
+  <text x="26" y="376"><tspan class="name">Protest events, share of the country's events</tspan><tspan dx="14">11 crises, 55 controls</tspan></text>
+  <text x="26" y="442"><tspan class="name">Country's share of world news articles</tspan><tspan dx="14">11 crises, 55 controls</tspan></text>
+  <text x="26" y="508"><tspan class="name">Violent events, share of the country's events</tspan><tspan dx="14">11 crises, 55 controls</tspan></text>
+  <text x="26" y="574"><tspan class="name">News tone (expected to fall)</tspan><tspan dx="14">11 crises, 55 controls</tspan></text>
+  <text x="26" y="640"><tspan class="name">Satellite heat detections</tspan><tspan dx="14">10 to 11 crises, 49 to 54 controls</tspan></text>
+  <text x="26" y="706"><tspan class="name">UK travel advice updates</tspan><tspan dx="14">8 crises, 37 to 40 controls</tspan></text>
+  <text x="26" y="772"><tspan class="name">US travel advisory level</tspan><tspan dx="14">7 crises, 33 controls</tspan></text>
+  <text x="400" y="872" class="middle">Share of periods in which the source moved as expected</text>
+  <text x="24" y="914">Two crises in one country count as half each. Internet interference</text>
+  <text x="24" y="942">tests and routed address blocks had too few readable crises to show.</text>
+  <text x="24" y="970">Sources: GDELT Project, Wikimedia, NASA FIRMS, UK foreign travel</text>
+  <text x="24" y="998">advice (OGL v3.0), US State Department pages at the Internet Archive.</text>
+  <text x="24" y="1026">Data pulled 21 Nov to 7 Dec 2026. Chart: The Intelligence Company.</text>
+</svg>

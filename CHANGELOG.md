@@ -14,6 +14,20 @@ renumbered 0.6.19 before it reached `main`.
 one feed item that fails the linter beside the same item corrected, and names the programs whose workflows run the
 linter. Every version note moved to `CHANGELOG.md`, which programs do not receive. No code, field or rule changes.
 
+The crisis replay note now comes with its data and code. `docs/crisis-leadup/` holds the derived readings, and
+`tools/crisis_replay.py` rebuilds the note's tables from them, checks them against the note and draws the chart. The
+note is corrected: the alarm over Ukraine in spring 2021 had been read on data for Russia, and two percentages had been
+rounded twice. The result of the test is the same, and programs do not receive the new files.
+
+## 0.6.49 (30 Dec 2026)
+
+**An empty list says whether its sources were read.** `empty.result()` in Python and
+`emptyResult()` in the browser module read a feed's `health` record and return one of four states: nothing found, some
+sources not read, no current data, or not covered. Each state has one standard sentence, which names the sources and
+when they were last read. The new command `tic.py empty` finds built feeds, JSON files and pages with an empty list
+that does not say this, and the linter does not apply it, so no build changes on a sync. The rule, the wording and the
+adoption steps are in [`docs/empty-results.md`](docs/empty-results.md).
+
 ## 0.6.48 (30 Dec 2026)
 
 **Copied alternatives are a warning, and three register rows match the live feeds.** The linter warns when two or more

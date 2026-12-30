@@ -111,8 +111,8 @@ will look better on that case. The table shows what changed; it is not evidence 
 
 1. **The press signal confirms; it does not warn.** Watchfloor's counts are a day behind and rise with the news. Both
    Bahrain rises followed attacks that had already happened. Our replay of 11 past crises with controls found the same
-   about press attention in general: it also rose before 3 of 4 alarms that led to no war
-   ([method note](crisis-leadup-replay.md)).
+   about press attention in general: it also rose before 2 of 4 alarms that led to no war
+   ([method note](crisis-leadup-replay.md), corrected on 30 December 2026 from 3 of 4).
 2. **The zone view hid Bahrain.** Watchfloor's Iran and Red Sea zone covers Iran and Yemen. Bahrain, Kuwait, Oman,
    Qatar and the UAE show only as separate countries. A reader looking at the zone alone saw an ordinary day on 15
    November.
