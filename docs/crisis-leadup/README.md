@@ -15,6 +15,7 @@ with `--check` it compares them with the note. The folder holds numbers worked o
 | `heat-detections.csv` | Heat detections by the MODIS sensors | [NASA FIRMS](https://www.earthdata.nasa.gov/engage/open-data-services-software/data-information-policy) country files, NASA open data | 21 Nov 2026 |
 | `uk-travel-advice.csv` | Updates to the UK's advice on travel to the country | GOV.UK [foreign travel advice](https://www.gov.uk/foreign-travel-advice). Contains public sector information licensed under the Open Government Licence v3.0 | 21 Nov 2026 |
 | `us-travel-advisories.csv` | Levels of the US travel advisory for the country | US State Department [travel advisories](https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html), public domain by the [Department's statement](https://www.state.gov/copyright-information), read from captures held by the [Internet Archive](https://archive.org/) | 27 Nov and 7 Dec 2026 |
+| `plan-2026-11-21.md` | A copy of the study's plan with 13 of its 378 lines removed. [The note](../crisis-leadup-replay.md#the-plan-and-its-date) gives the hash of the full file and says what a reader can check | Written for this study | |
 | `crises-and-controls.svg` | The chart in the note, drawn by `python tools/crisis_replay.py --chart` | The five sources above | |
 
 ## Columns of `windows.csv`

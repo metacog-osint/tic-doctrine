@@ -4,8 +4,9 @@
 to, gathered in one place. Each part below is its own page with its own format or method version; this page gives
 the set one version number and one change log, so a reader can cite the standards as they stood on a given date.
 
-**Claim.** Aligned with the principles of ICD 203, 206 and 208. The directives bind Intelligence Community elements
-only; this suite is not one, so it never claims compliance. Everything is built from publicly available information.
+**Claim.** The suite takes as its checklist the analytic tradecraft standards that ICD 203 publishes, but the directive
+binds Intelligence Community elements only, and nobody has certified or assessed the suite against it. Everything is
+built from publicly available information.
 
 ## The parts
 

@@ -34,8 +34,8 @@ is never edited or removed, and a mistake in a correction is corrected by a new 
 9 Dec 2026; an earlier change to a published item is in that program's history log (`docs/history-log.md`).
 Dates are UTC.
 
-Forecasts are scored, and their corrections kept, in [Verdict]({verdict}), the suite's public forecast ledger. They
-are not copied here.
+[Verdict]({verdict}), the suite's public forecast ledger, scores the forecasts registered there and keeps their
+corrections. They are not copied here.
 
 """
 

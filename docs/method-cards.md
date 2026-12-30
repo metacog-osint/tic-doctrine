@@ -16,12 +16,12 @@ A card lists failure modes the program has written down. It is not a list of eve
 | [Vigil](#vigil) | Networks | None. | 12 h |
 | [Noisefloor](#noisefloor) | Spectrum and space | None. | 36 h |
 | [Elements](#elements) | Natural hazards | None. | 12 h |
-| [Cordon](#cordon) | Notices and advisories | None. | 6 h |
+| [Cordon](#cordon) | Notices and advisories | None with a probability. | 6 h |
 | [Vis](#vis) | Weather | Forecasts. | 20 h |
 | [Blackout](#blackout) | Networks | One kind. | 12 h |
 | [Headwind](#headwind) | Economy | None. | 24 h |
-| [Orbit](#orbit) | Spectrum and space | None. | 24 h |
-| [Launch](#launch) | Spectrum and space | None. | 24 h |
+| [Orbit](#orbit) | Spectrum and space | None with a probability. | 24 h |
+| [Launch](#launch) | Spectrum and space | Observations, and Launch's own scored calls on them. | 24 h |
 | [Undertow](#undertow) | Information | None, and no probability. | 24 h |
 | [Wake](#wake) | Maritime | None. | 240 h |
 | [Verdict](#verdict) | Scoring | The forecasts are the judgments. | 48 h |
@@ -150,7 +150,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Measures.** Official warnings that tell people to stay away: travel advisories and embassy departure status from the US and other governments, CDC travel health notices, EASA conflict-zone bulletins, FAA flight prohibitions for foreign airspace, NGA navigational warnings for ships, and the FAA's ground stops, delay programs, airport closures and temporary flight restrictions. It also lists international NOTAMs, Defense Department releases that name an event with a public footprint, EPA response sites, Coast Guard temporary zones and official space weather notices.
 
-**Judgments.** None. Every item is an observation of what an authority said. Cordon reports the reason an authority lists and never infers a cause.
+**Judgments.** None with a probability. Every item is an observation of what an authority said. By published rules, Cordon rates how far a US flight restriction affects air traffic, ranks international NOTAMs by the cause it reads in their text, and marks counts that are unusual against its own record.
 
 **Baseline.** The previous value: a level change or a departure order in the last 30 days is an anomaly against it. A navigational warning of a security incident, mines, piracy, GNSS interference, a launch or an exercise is an anomaly for 72 hours against the warnings in force before it. FAA ground stops are judged against Cordon's own 30 days of counts: one more than the 99th percentile, never under 3.
 
@@ -166,7 +166,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** Cordon code GNU AGPL-3.0; content per source; Japan Ministry of Foreign Affairs overseas safety open data: Government Standard Terms 2.0, compatible with CC BY 4.0 (free to reuse including commercially, with the source line “出典：外務省 海外安全情報オープンデータ” and the page URL, and a note that the content was edited or processed; never presented as made by the State; terms page ezairyu.mofa.go.jp/html/opendata/support/terms.html, read 25 Nov 2026); Netherlands travel advice: CC0 1.0 as listed on data.overheid.nl (dataset Reisadviezen op nederlandwereldwijd.nl, read 25 Nov 2026), credited to the Ministerie van Buitenlandse Zaken
 
-**Where.** Site <https://cordon.theintelligence.company/>; method page <https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md>. Card read on 2026-12-09.
+**Where.** Site <https://cordon.theintelligence.company/>; method page <https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md>. Card read on 2026-12-30.
 
 ## Vis
 
@@ -174,7 +174,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Judgments.** Forecasts. Each carries the probability as a number, its ICD 203 likelihood term, a separate confidence, alternatives and a resolution rule. The stoplight follows the UK Met Office likelihood-by-impact matrix. Thresholds are indicative: these are not official forecasts and not fit for flight planning.
 
-**Baseline.** None: a forecast is not an anomaly against a baseline. Every archived forecast is checked against the station's METAR reports once its UTC day has ended plus 6 hours.
+**Baseline.** None: a forecast is not an anomaly against a baseline. Forecasts of wind, visibility, heat, cold, low ceilings and thunderstorms are checked against the station's METAR reports once the UTC day has ended plus 6 hours. Heavy rain and snow, low cloud cover and icing are not scored.
 
 **Known failure modes.**
 
@@ -187,7 +187,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Refreshed.** Expected within 20 hours; COP marks the feed stale after 48.
 
-**Licence and terms.** Vis code GNU AGPL-3.0; Open-Meteo ensemble data CC BY 4.0 (free for non-commercial use), carrying NOAA NCEP GEFS (US public domain) and ECMWF open data (CC BY 4.0)
+**Licence and terms.** Vis code GNU AGPL-3.0; Open-Meteo ensemble data CC BY 4.0 (free for non-commercial use), carrying NOAA NCEP GEFS (US public domain) and ECMWF open data (CC BY 4.0); NOAA Aviation Weather Center METARs (US Government work)
 
 **Where.** Site <https://vis.theintelligence.company>; method page <https://github.com/metacog-osint/vis/blob/main/doctrine/method.md>. Card read on 2026-12-09.
 
@@ -244,7 +244,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Measures.** What changed in Earth orbit: orbital launches as GCAT lists them, and the objects it catalogs from them; reentries and predicted reentries; satellite catalog changes, as the difference between two of Orbit's own readings of GCAT; orbit changes in watched objects; and objects near geostationary orbit, their moves and their close approaches. It also lists navigation satellites' health flags (IGS), manoeuvres that CODE and NOAA list, and Secure World Foundation's records of anti-satellite tests and rendezvous operations. Scheduled launches and launch hazard warnings moved to Launch on 25 Nov 2026.
 
-**Judgments.** None. Every item is an observation, measured or reported. Orbit reports which objects changed, not why, and makes no warnings.
+**Judgments.** None with a probability. Every item is an observation. Orbit gives what was measured or reported, flags behaviour by published rules, and does not say why a satellite moved. It makes no warnings.
 
 **Baseline.** Counts from GCAT's own history: the last 30 days against each of the 24 thirty-day windows before them, about two years. Above or below means outside every prior window, not a threshold of Orbit's choosing.
 
@@ -260,13 +260,13 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** GCAT data CC BY 4.0 (J. McDowell, planet4589.org/space/gcat); Space-Track element sets and TIP messages redistributed under USSPACECOM's blanket approval for basic SSA data, with citation; CelesTrak element sets from the 18th Space Defense Squadron's GP data; Secure World Foundation data CC BY-NC 4.0
 
-**Where.** Site <https://orbit.theintelligence.company>; method page <https://github.com/metacog-osint/orbit/blob/main/doctrine/method.md>. Card read on 2026-12-09.
+**Where.** Site <https://orbit.theintelligence.company>; method page <https://github.com/metacog-osint/orbit/blob/main/doctrine/method.md>. Card read on 2026-12-30.
 
 ## Launch
 
 **Measures.** The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; scheduled launches, from Launch Library 2 and RocketLaunch.Live, and which of them coincide with a closure in time, or in time and place; the launches flown in the last 7 days, at the pad; and anti-satellite tests.
 
-**Judgments.** None. Observations only. A match is a coincidence of time, place or words, and none says an area is for a launch. Patterns are counted, not predicted.
+**Judgments.** Observations, and Launch's own scored calls on them. A call is a forecast and is never an alert. A match is a coincidence of time, place or words, and none says an area is for a launch. Patterns are counted, not predicted.
 
 **Baseline.** For FAA space-operations flight restrictions, the ones the FAA listed 72 hours earlier: a restriction issued within 72 hours is an anomaly. For closures, each pad's own charted history: closure azimuths in 5-degree bands, drop zones used by three or more events, window lengths and notices per year.
 
@@ -283,7 +283,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** FAA TFRs and NGA warnings: US Government works (archived copies through the Internet Archive). GCAT CC BY 4.0. NotamForChina Apache-2.0. Joey0609/notams MIT. Launch Library 2 data from The Space Devs (free access, no licence stated). RocketLaunch.Live free tier: no licence stated, credit "Data by RocketLaunch.Live". Spaceflight News headlines as links only. Orbit's items keep their sources' terms.
 
-**Where.** Site <https://launch.theintelligence.company>; method page <https://github.com/metacog-osint/launch/blob/main/doctrine/method.md>. Card read on 2026-12-09.
+**Where.** Site <https://launch.theintelligence.company>; method page <https://github.com/metacog-osint/launch/blob/main/doctrine/method.md>. Card read on 2026-12-30.
 
 ## Undertow
 
