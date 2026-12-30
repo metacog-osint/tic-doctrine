@@ -11,7 +11,15 @@ Dates are UTC.
 Forecasts are scored, and their corrections kept, in [Verdict](https://metacog-osint.github.io/verdict/), the suite's public forecast ledger. They
 are not copied here.
 
-27 corrections, newest first.
+28 corrections, newest first.
+
+## C-2026-028: Suite, data
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/tic-doctrine/pull/76).
+
+- **What we published.** The crisis replay note said that a country's share of world news rose before 3 of 4 alarms that led to no war, that news tone fell before 3 of 4 and that Wikipedia views rose before 1 of 4.
+- **What was wrong.** The alarm over Ukraine in spring 2021 had been read on data for Russia. Two shares of controls in the results table had also been rounded twice.
+- **The fix.** The alarm is now read on data for Ukraine, which gives 2 of 4 for all three. The two shares are 26% instead of 27% and 15% instead of 14%. The test of crises against controls gives the same result.
 
 ## C-2026-027: Undertow, site
 
