@@ -204,6 +204,11 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.48 (30 Dec 2026): copied alternatives are a warning, and three register rows match the live feeds.** The linter
+warns when two or more judgments of a feed list the same alternatives, because alternatives that fit every judgment
+explain none of them. It stays a warning, so no build fails on it. In `vocab/programs.json`, the `owns` lists of Cordon,
+Elements and Vis named live sources as planned and left others out. They now match what each feed carried on 30 Dec 2026.
+
 **0.6.47 (30 Dec 2026): the linter names the contract revision a feed states.** Its report printed "revision 2.1" for
 every feed. It now prints the revision that the feed header states and the latest one, 2.2.
 

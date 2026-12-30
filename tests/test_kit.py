@@ -352,6 +352,27 @@ class Linter(unittest.TestCase):
         self.assertEqual(rep["items"], len(GOOD["features"]))
         self.assertFalse(any(v["error"] for v in rep["standards"].values()), rep)
 
+    def test_alternatives_copied_across_judgments_are_a_warning(self):
+        judged = next(f for f in GOOD["features"] if contract.is_judgment(f["properties"]))
+        def alternatives(*lists):
+            feed = {**GOOD, "features": []}
+            for i, hyps in enumerate(lists):
+                f = copy.deepcopy(judged)
+                f["properties"].update(id=f"p:a:{i}", alternatives=[{"hypothesis": h, "tell_apart": "x"} for h in hyps])
+                feed["features"].append(f)
+            with tempfile.TemporaryDirectory() as d:
+                path = Path(d) / "feed.geojson"
+                path.write_text(json.dumps(feed), encoding="utf-8")
+                got = lint.lint_files([path])["standards"].get("alternatives", {"error": 0, "warning": 0, "examples": []})
+            self.assertEqual(got["error"], 0, got)
+            return got["examples"]
+        same = alternatives(["The model is too wet", "The front stalls"], ["the front  stalls", "The model is too wet"],
+                            ["The fog clears early"])
+        self.assertEqual(len(same), 1)
+        self.assertIn("warning: 2 of 3 judgments list the same alternatives (the front stalls; the model is too wet)", same[0])
+        self.assertEqual(alternatives(["The front stalls"], ["The fog clears early"]), [])
+        self.assertEqual(alternatives(["The front stalls"]), [])
+
     def test_the_report_names_the_revision_the_feed_states_and_the_latest(self):
         import contextlib
         import io
