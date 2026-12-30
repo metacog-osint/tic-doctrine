@@ -1,17 +1,19 @@
 {
  "card": "tic-method-card/1",
  "program": "blackout",
- "read_on": "2026-12-16",
+ "read_on": "2026-12-30",
  "method_page": "https://github.com/metacog-osint/blackout/blob/main/doctrine/method.md",
  "measures": "Internet connectivity by country and by provider network (IODA, Georgia Tech): BGP visibility, /24 blocks answering active probes and darknet traffic. OONI's confirmed and anomalous censorship measurements; drops that coincide along submarine cable corridors; Cloudflare Radar's outages, BGP hijacks and route leaks; the incidents providers list on their own status pages; satellite networks' traffic; US power and ground stops; and public, news and NetBlocks reports of outages.",
  "judgments": "One kind. A cable-corridor outage, when drops coincide along a submarine cable corridor, is an assessment with a probability, its likelihood term and a separate confidence. Everything else is an observation with no probability; a country outage says whether censorship measurements rose in its own hours.",
- "baseline": "A country drop is the median during the incident against the median of the same hours of the 7 days before (rolling), and needs 25% or more in BGP, or in active probing while BGP did not hold within 5%, for at least 30 minutes. A provider-network drop needs at least 5% under the 7-day median for at least 30 minutes.",
+ "baseline": "A country drop is the median during the incident against the median of the same hours of the 7 days before (rolling), and needs 25% or more in BGP, or in active probing while BGP did not hold within 5%, for at least 30 minutes. An outage that has met that rule keeps its status and its largest reading until it ends, with the present reading beside it. A provider-network drop needs at least 5% under the 7-day median for at least 30 minutes.",
  "failure_modes": [
   "A drop alone does not say why: an ordered shutdown, a cable or power fault and a collector artefact can look the same.",
+  "One signal down while BGP holds reads as a measurement artefact on its own, but a power failure looks the same. The item takes no side when Cloudflare Radar or NetBlocks reports the country within 24 hours.",
+  "IODA sometimes lists events on one signal in 20 or more countries within one half hour, which is a fault in its collection. Blackout lists such a burst once and measures only an event that outlasts it.",
   "Throttling, a platform block or a mobile-only cut can leave all three IODA signals unchanged, and a cut confined to a city or district may not move its country's signal.",
   "OONI probe counts in a country can be too few to tell nationwide blocking from local network errors (assumption BO-ASM-3, strained).",
   "An empty provider status feed is not proof the provider is up: providers post late or not at all (BO-ASM-4, strained).",
   "Outage onsets at several providers within 2 hours do not alone show a shared cause or a cascade."
  ],
- "no_data": "A source that fails on a run publishes no items: nothing is kept from the last run or filled in. The failure is listed in the snapshot's collection problems, the page shows \"Incomplete collection\" and the feed's health marks the source failing, so an item that disappears then has not been shown to have ended. A country signal that was not read is unknown, not zero, and an outage whose OONI hours were not read says so."
+ "no_data": "A source that fails on a run publishes no items: nothing is kept from the last run or filled in. The failure is listed in the snapshot's collection problems, the page names the source beside the time stamp (or in a red \"Incomplete collection\" notice for IODA, OONI or Cloudflare Radar) and the feed's health marks the source failing, so an item that disappears then has not been shown to have ended. A country signal that was not read is unknown, not zero, and an outage whose OONI hours were not read says so."
 }
