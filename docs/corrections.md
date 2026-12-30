@@ -11,7 +11,15 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-38 corrections, newest first.
+39 corrections, newest first.
+
+## C-2026-039: Undertow, method
+
+Published 2026-11-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/85).
+
+- **What we published.** Eleven items, such as UT-META-44d22ff0e6, carried DISARM technique T0085.001, Develop AI-Generated Text.
+- **What was wrong.** The publishers' words name no text. They say, for example, "AI-generated content" or "AI to generate social media content", which leaves the medium open.
+- **The fix.** The rule behind the technique now needs a noun that names text, such as an article, a post or a comment. The 11 items lose the technique, and nine of them have no technique left. Three other items show a shorter phrase.
 
 ## C-2026-038: Vigil, data
 
