@@ -11,7 +11,15 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-39 corrections, newest first.
+40 corrections, newest first.
+
+## C-2026-040: Noisefloor, data
+
+Published 2026-10-22; found 2026-11-23; fixed 2026-12-30. [Where](https://noisefloor.theintelligence.company/data#recalculation).
+
+- **What we published.** Noisefloor published its GPS interference files for 30 April 2026 with 23,324 aircraft and for 4 May 2026 with 41,078 aircraft.
+- **What was wrong.** The source archive for each of these two days has one damaged stretch. The reader stopped there, so the published files left out the aircraft reports that came after it.
+- **The fix.** The reader now continues past the damage, and both days were calculated again, with their spoofing files. They now hold 50,699 and 50,326 aircraft. Every other day since 1 October 2025 was calculated again at the same time, because the rule for old accuracy readings changed.
 
 ## C-2026-039: Undertow, method
 
