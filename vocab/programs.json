@@ -167,7 +167,7 @@
               "planned: piracy reports beyond UKMTO (ICC IMB needs written permission)"]},
     {
       "id": "verdict", "name": "Verdict", "status": "live", "family": "Scoring", "layer": "all",
-      "feed": "https://metacog-osint.github.io/verdict/data/calendar.geojson", "site": "https://metacog-osint.github.io/verdict/",
+      "feed": "https://verdict.theintelligence.company/data/calendar.geojson", "site": "https://verdict.theintelligence.company/",
       "terms": "Verdict ledger (public)", "fresh_hours": 48, "stale_hours": 168,
       "owns": ["the forecast ledger and its scores", "the event calendar (dated, resolvable events)"]
     },

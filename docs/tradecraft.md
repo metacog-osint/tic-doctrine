@@ -22,7 +22,7 @@ observations and 31 are forecasts. They change with every run; `python tools/lin
 | 5 | Demonstrates customer relevance and addresses implications | `requirement_ids[]` or `warning_problem_id` ties the item to a written requirement in the program's register | 3,277 of 3,277 | `templates/doctrine/` shows the registers; `python tic.py registers` checks them |
 | 6 | Uses clear and logical argumentation | A title on every item, a summary on judgments, and complete indicator links (hypothesis, direction, state) | 3,277 titles; 69 items carry an indicator link (Blackout 29, Headwind 23, Vigil 9, Noisefloor 4, Watchfloor 2, Context 2) | [Blackout](https://blackout.theintelligence.company), [Headwind](https://headwind.theintelligence.company) |
 | 7 | Explains change to or consistency of analytic judgments | `last_change` on every item; `change_from_prior`, with `change_reason` when it changed; `supersedes` on updates and cancellations; the history log | 3,277 of 3,277 carry `last_change`; 35 carry `change_from_prior` (Vis 31, Blackout 4) | `docs/history-log.md` |
-| 8 | Makes accurate judgments and assessments | A forecast carries a resolution rule and `valid_until`, so it can be scored | All 31 forecasts | [Verdict](https://metacog-osint.github.io/verdict/), the suite's public forecast ledger |
+| 8 | Makes accurate judgments and assessments | A forecast carries a resolution rule and `valid_until`, so it can be scored | All 31 forecasts | [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger |
 | 9 | Incorporates effective visual information where appropriate | A geometry or a `visual` on every item | 3,277 of 3,277 | The map on [COP](https://cop.theintelligence.company) |
 
 ## Rules that sit beside the nine

@@ -629,7 +629,7 @@ class Tips(unittest.TestCase):
 
     def test_gather_reads_programs_the_bus_lacks(self):
         bus_items = self.items()
-        verdict_feed = "https://metacog-osint.github.io/verdict/data/calendar.geojson"
+        verdict_feed = "https://verdict.theintelligence.company/data/calendar.geojson"
         calls = []
 
         def fetch(src):
