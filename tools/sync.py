@@ -22,11 +22,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTS = ["tic.py", "vocab", "geo", "python/tic_doctrine", "js", "schema", "docs", "LICENSE", "README.md"]
 SKIP = {"__pycache__"}
 # Draft notes that no program reads stay in the kit repo and are not copied into programs.
-# The method cards, standards, corrections and OOVS mapping pages, the crisis lead-up replay note, the
+# The method cards, standards, corrections and OOVS mapping pages, the crisis lead-up replay note and its data, the
 # significance case file and the Bahrain worked example are about the whole suite, so they stay here too.
+# An entry that ends in "/" is a whole folder.
 NOT_VENDORED = {"docs/significance.md", "docs/method-cards.md", "docs/standards.md", "docs/corrections.md",
-                "docs/oovs-mapping.md", "docs/crisis-leadup-replay.md", "docs/cases.jsonl",
+                "docs/oovs-mapping.md", "docs/crisis-leadup-replay.md", "docs/crisis-leadup/", "docs/cases.jsonl",
                 "docs/worked-example-bahrain-2026-11-15.md", "docs/link-previews.md"}
+
+
+def vendored(path: str) -> bool:
+    return not any(path == entry or entry.endswith("/") and path.startswith(entry) for entry in NOT_VENDORED)
 
 
 def files(base: Path):
@@ -37,7 +42,7 @@ def files(base: Path):
         elif p.is_dir():
             for f in sorted(p.rglob("*")):
                 if (f.is_file() and not SKIP & set(f.parts)
-                        and f.relative_to(base).as_posix() not in NOT_VENDORED):
+                        and vendored(f.relative_to(base).as_posix())):
                     yield f
 
 

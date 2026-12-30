@@ -1,8 +1,9 @@
 # Did open sources move before major crises? A replay with controls
 
-*Method note, The Intelligence Company. Text of 14 Dec 2026. Every reading here is a **replay** of past data, not a
-forecast record. It describes what moved against its own earlier level. It makes no claim about cause or intent, and it
-sets no probability for any future event.*
+*Method note, The Intelligence Company. Text of 14 Dec 2026, corrected on 30 Dec 2026 (see
+[Data and code](#data-and-code)). Every reading here is a **replay** of past data, not a forecast record. It describes what
+moved against its own earlier level. It makes no claim about cause or intent, and it sets no probability for any future
+event.*
 
 ## Bottom line
 
@@ -13,7 +14,7 @@ sets no probability for any future event.*
 - **The closest signal was reader attention.** Wikipedia views of the country's article rose in the days before 3 of 8
   readable crises and in none of their 40 control periods. That fell short of the test, and three windows
   that need older data are still unread. It could change the result.
-- **Press attention also rose before scares.** At the days scale, a country's share of world news rose before 3 of 4 alarms
+- **Press attention also rose before scares.** At the days scale, a country's share of world news rose before 2 of 4 alarms
   that led to no war, and before 3 of 11 crises. A rise in coverage alone did not tell the two apart.
 
 ## Why controls matter
@@ -77,7 +78,7 @@ Shares are weighted as described above. p is the exact probability of a gap at l
 | News tone (expected to fall) | Days | 11 | 39% | 23% | 0.20 | no |
 | | Weeks | 11 | 0% | 9% | 1.00 | no |
 | | Months | 11 | 0% | 7% | 1.00 | no |
-| Satellite heat detections | Days | 10 | 35% | 27% | 0.31 | no |
+| Satellite heat detections | Days | 10 | 35% | 26% | 0.31 | no |
 | | Weeks | 10 | 29% | 23% | 0.35 | no |
 | | Months | 11 | 44% | 18% | 0.07 | no |
 | UK travel advice updates | Days | 8 | 0% | 3% | 1.00 | no |
@@ -85,7 +86,7 @@ Shares are weighted as described above. p is the exact probability of a gap at l
 | | Months | 8 | 0% | 13% | 1.00 | no |
 | US travel advisory level | Days | 7 | 0% | 2% | 1.00 | no |
 | | Weeks | 7 | 0% | 8% | 1.00 | no |
-| | Months | 7 | 9% | 14% | 0.67 | no |
+| | Months | 7 | 9% | 15% | 0.67 | no |
 | Internet interference tests (OONI) | All three | 4 | not tested | | | no |
 | Routed internet address blocks | All three | 0 | not read | | | no |
 
@@ -96,11 +97,11 @@ were 0.0046 and 0.0093.
 
 | Indicator | Crises | Alarms with no war |
 |---|---|---|
-| Share of world news up | 3 of 11 | 3 of 4 |
-| News tone down | 5 of 11 | 3 of 4 |
+| Share of world news up | 3 of 11 | 2 of 4 |
+| News tone down | 5 of 11 | 2 of 4 |
 | Violent events share up | 5 of 11 | 2 of 4 |
 | Protest share up | 3 of 11 | 2 of 4 |
-| Wikipedia views up | 3 of 8 | 1 of 4 |
+| Wikipedia views up | 3 of 8 | 2 of 4 |
 
 **The Wikipedia rises** came before Ukraine 2022, Iran 2026 and Afghanistan 2021, at both days and weeks. They did not come
 before Iran 2025, Israel 2023, Sudan 2023, Myanmar 2021 or Niger 2023. The five surprise cases gave one rise between them.
@@ -114,6 +115,24 @@ were steady before June 2025 and lower before February 2026, when the volunteer 
 Exchange rates and the oil price read flat at every readable days and weeks window before a crisis, but the 25% threshold is
 too coarse for either.
 
+## Data and code
+
+![Dot plot of how often each of eight sources moved before crises and before control periods, at three time scales. No difference passed the test.](crisis-leadup/crises-and-controls.svg)
+
+The folder [`crisis-leadup/`](crisis-leadup/README.md) holds the derived readings for all 108 windows, with their sources,
+terms and dates. The script [`tools/crisis_replay.py`](../tools/crisis_replay.py) works out each reading again from its
+numbers and rebuilds the two tables above. It also draws [the chart](crisis-leadup/crises-and-controls.svg).
+
+Two rows of the results table cannot be rebuilt from the folder. The OONI readings are not published here, because OONI's
+licence asks that adapted data carry the same licence, and this repository carries another one. The routed address blocks
+were not read, so they have no readings.
+
+**Correction, 30 Dec 2026.** The alarm over Ukraine in spring 2021 was first read on data for Russia. The plan named
+Ukraine, and the alarm is now read on data for Ukraine. At the days scale, news share rises before 2 of the 4 alarms
+instead of 3, news tone falls before 2 instead of 3, and Wikipedia views rise before 2 instead of 1. Two shares of controls
+had also been rounded twice. Heat detections at days are 26% instead of 27%, and US advisories at months are 15% instead of
+14%. The test gives the same result as before.
+
 ## What this cannot show
 
 - **Small numbers.** If one control in ten moves by chance, a signal has to appear before about five of nine independent
@@ -122,6 +141,9 @@ too coarse for either.
   Tunisia and Egypt. Routed address blocks are unread. OONI reached 4 crises.
 - **A ceiling on US advisories.** Iran and Afghanistan were already at the highest level, so no rise was possible. Israel had
   no single published level in 2023.
+- **News tone followed a looser rule.** The rule for levels multiplies by 1.25. Most tone baselines are below zero, where any
+  fall meets that rule, so tone only had to leave the middle half of its baseline. If tone had to change by a quarter of its
+  size, it would have moved before 22% of crises and 22% of controls at the days scale. Nothing passes either way.
 - **Older press data was filled in later.** GDELT entries before April 2013 are a backfill, not what a reader saw at the time.
   This affects Tunisia, Egypt and part of Ukraine 2014.
 - **These indicators only.** Nothing here tests imagery, shipping, closed sources or an analyst's reading of what officials said.
