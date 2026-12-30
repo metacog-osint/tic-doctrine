@@ -11,7 +11,15 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-33 corrections, newest first.
+34 corrections, newest first.
+
+## C-2026-034: Undertow, wording
+
+Published 2026-12-30; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/undertow/pull/84).
+
+- **What we published.** The sentence that opens the page said that Google listed 342 influence campaigns for the first three quarters of 2026, up from 127 for the same quarters of 2025.
+- **What was wrong.** The numbers count the entries in Google's bulletins. Google lists its entries by month and returns to some campaigns, so the number of different campaigns is smaller. In those quarters, 66 of the 342 entries of 2026 and 37 of the 127 entries of 2025 repeat the description and the linked country, if any, of an entry from an earlier month of that year.
+- **The fix.** The sentence now counts takedowns of influence campaigns, and the next one says that one campaign can have several. The numbers did not change.
 
 ## C-2026-033: Vigil, data
 
