@@ -1,6 +1,7 @@
 // Browser-module tests (Node, no dependencies): node tests/test_js.mjs
 import assert from "node:assert/strict";
-import { eventState, coverageClass, termFor, likelihoodLabel, judgmentChips, lifelineStatus, ladderRung, changeText, indicatorStyle, countryPoint, actorStyle, actorLabel, tips, tipMatches, asOfDateLabel, eventInterval, seaName, zoneName, chartCsv, chartSvg, embedSnippet, VOCAB } from "../js/tic-doctrine.js";
+import { readFileSync } from "node:fs";
+import { eventState, coverageClass, termFor, likelihoodLabel, judgmentChips, lifelineStatus, ladderRung, changeText, indicatorStyle, countryPoint, actorStyle, actorLabel, tips, tipMatches, asOfDateLabel, eventInterval, seaName, zoneName, chartCsv, chartSvg, embedSnippet, emptyResult, VOCAB } from "../js/tic-doctrine.js";
 
 const cases = { 0: "almost_no_chance", 0.05: "very_unlikely", 0.2: "unlikely", 0.45: "roughly_even_chance",
   0.55: "roughly_even_chance", 0.551: "likely", 0.8: "likely", 0.801: "very_likely", 0.95: "very_likely", 0.951: "almost_certain", 1: "almost_certain" };
@@ -121,3 +122,14 @@ assert.ok(!/script|onload/i.test(svgOut));
 assert.throws(() => chartSvg("<div></div>"));
 assert.ok(embedSnippet("https://cop.theintelligence.company/place/ua", { title: 'a"b' }).includes('title="a&quot;b"'));
 assert.throws(() => embedSnippet("http://example.com"));
+
+// Empty results: the shared cases that tests/test_empty.py runs on the Python module, so both give the same words.
+const emptyCases = JSON.parse(readFileSync(new URL("./fixtures/empty_cases.json", import.meta.url), "utf-8")).cases;
+for (const c of emptyCases) assert.deepEqual(emptyResult(c.health, c.lanes, c.what, c.now, c.max_age_hours), c.want, c.name);
+assert.ok(emptyCases.length >= VOCAB.empty_results.states.length);
+const faa = emptyCases[0];
+for (const now of [new Date(faa.now), Date.parse(faa.now)]) {
+  assert.equal(emptyResult(faa.health, faa.lanes, faa.what, now).sentence, faa.want.sentence);
+}
+assert.throws(() => emptyResult(faa.health, faa.lanes, " ", faa.now));
+assert.throws(() => emptyResult(faa.health, faa.lanes, "ground stops", "this morning"));

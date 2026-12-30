@@ -20,6 +20,7 @@ jobs:
       - run: python tests/test_catalog.py
       - run: python tests/test_catalog_archive.py
       - run: python tests/test_recall.py
+      - run: python tests/test_empty.py
       - run: python tools/build_cards.py --check
       - run: python tests/test_cards.py
       - run: python tools/build_corrections.py --check
