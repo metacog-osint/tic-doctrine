@@ -1,0 +1,66 @@
+{
+  "type": "FeatureCollection",
+  "contract": "tic-feed/2",
+  "contract_rev": "2.2",
+  "kit": "0.6.50",
+  "program": "example",
+  "generated_at": "2026-10-30T06:00:00Z",
+  "licence": "ODbL 1.0 for derived data; text CC BY 4.0",
+  "attribution": "Example program, The Intelligence Company. Aircraft data: adsb.lol (ODbL).",
+  "language_key": "https://github.com/metacog-osint/tic-doctrine/blob/main/docs/language-key.md",
+  "health": {
+    "adsblol-archive": { "state": "fresh", "checked_at": "2026-10-30T06:00:00Z", "last_ok": "2026-10-30T06:00:00Z",
+      "last_error": null, "failures": 0, "data_as_of": "2026-10-29T23:59:59Z", "detail": "example lane" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Polygon", "coordinates": [[[26.0, 58.5], [29.0, 58.5], [29.0, 60.5], [26.0, 60.5], [26.0, 58.5]]] },
+      "properties": {
+        "contract": "tic-feed/2",
+        "id": "gulf-forecast",
+        "program": "example",
+        "title": "GPS interference over the Gulf of Finland very likely continues through 6 November",
+        "summary": "Made-up example. Severe GPS error covered the eastern Gulf of Finland on 9 of the last 10 days, against a usual 2 in 10.",
+        "kind": "forecast",
+        "probability": 0.7,
+        "likelihood_term": "very_likely",
+        "confidence": "moderate",
+        "confidence_basis": { "rubric": "tic-confidence-1.0", "factors": { "independent_lines": 2 },
+          "caps": ["expertise"], "raise_by": ["a scored record for this method version"] },
+        "tier": "warning",
+        "status": "test",
+        "msg_type": "new",
+        "human_review": "none",
+        "us_person_data": "none",
+        "status_class": "assessed",
+        "data_as_of": "2026-10-29T23:59:59Z",
+        "published_at": "2026-10-30T06:00:00Z",
+        "valid_until": "2026-11-06T23:59:59Z",
+        "event_start": "2026-10-31T00:00:00Z",
+        "event_end": "2026-11-06T00:00:00Z",
+        "event_time_precision": "day",
+        "subject_id": "example:area:gulf-of-finland",
+        "last_change": "new",
+        "last_change_at": "2026-10-30T06:00:00Z",
+        "change_from_prior": "new",
+        "countries": ["EE", "FI", "RU"],
+        "sea_areas": ["gulf-of-finland"],
+        "place_basis": "location",
+        "precision_class": "area",
+        "coverage_fraction": 0.9,
+        "method_version": "example-1.0",
+        "requirement_ids": ["EX-PIR-1"],
+        "sources": [
+          { "id": "adsblol-archive", "publisher": "adsb.lol", "url": "https://github.com/adsblol/globe_history_2026",
+            "licence": "ODbL 1.0", "accessed_at": "2026-10-30T05:41:00Z", "grade": "B2",
+            "descriptor": "Crowd-fed ADS-B receiver archive.", "independence_group": "adsb-feeders" },
+          { "id": "position-loss", "publisher": "The Intelligence Company (derived from adsb.lol MLAT)",
+            "url": "https://github.com/adsblol/globe_history_2026",
+            "licence": "ODbL 1.0", "accessed_at": "2026-10-30T05:41:00Z", "grade": "B2",
+            "descriptor": "Aircraft heard by multilateration but sending no GNSS position.", "independence_group": "mlat" }
+        ]
+      }
+    }
+  ]
+}
