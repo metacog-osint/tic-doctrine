@@ -11,7 +11,15 @@ Dates are UTC.
 Forecasts are scored, and their corrections kept, in [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger. They
 are not copied here.
 
-32 corrections, newest first.
+33 corrections, newest first.
+
+## C-2026-033: Vigil, data
+
+Published 2026-12-18; found 2026-12-28; fixed 2026-12-29. [Where](https://github.com/metacog-osint/vigil/pull/118).
+
+- **What we published.** Vigil listed CVE-2026-80325 and CVE-2026-80326 as being in CISA's Known Exploited Vulnerabilities catalogue.
+- **What was wrong.** CISA had removed both from the catalogue by its update of 18 December 2026. Vigil's step for removals was timing out, and the run was still recorded as a success.
+- **The fix.** Both entries are cleared, the removal step now finishes, and a removal that fails is recorded as a failed run.
 
 ## C-2026-032: COP, wording
 
