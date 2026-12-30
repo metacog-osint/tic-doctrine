@@ -1,0 +1,348 @@
+{
+ "note": "Cases for empty.result() (Python) and emptyResult() (JavaScript). Both must return `want` in full.",
+ "cases": [
+  {
+   "name": "one source read",
+   "health": {
+    "faa": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "faa": "the FAA's status page"
+   },
+   "what": "ground stops",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "nothing_found",
+    "label": "Nothing found",
+    "sentence": "A check of the FAA's status page (last read 30 Dec 2026, 05:46 UTC) found no ground stops.",
+    "html": "<p class=\"empty\" data-empty-state=\"nothing_found\">A check of the FAA&#x27;s status page (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>) found no ground stops.</p>",
+    "looked_for": "ground stops",
+    "read": {
+     "faa": "2026-12-30T05:46:00Z"
+    },
+    "not_read": {}
+   }
+  },
+  {
+   "name": "three sources read in one run share one time",
+   "health": {
+    "ioda": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    },
+    "ooni": {
+     "state": "late",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    },
+    "radar": {
+     "state": "up",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "ioda": "IODA",
+    "ooni": "OONI",
+    "radar": "Cloudflare Radar"
+   },
+   "what": "country outages",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "nothing_found",
+    "label": "Nothing found",
+    "sentence": "A check of IODA, OONI and Cloudflare Radar (last read 30 Dec 2026, 05:46 UTC) found no country outages.",
+    "html": "<p class=\"empty\" data-empty-state=\"nothing_found\">A check of IODA, OONI and Cloudflare Radar (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>) found no country outages.</p>",
+    "looked_for": "country outages",
+    "read": {
+     "ioda": "2026-12-30T05:46:00Z",
+     "ooni": "2026-12-30T05:46:00Z",
+     "radar": "2026-12-30T05:46:00Z"
+    },
+    "not_read": {}
+   }
+  },
+  {
+   "name": "a source read once a day still speaks between two readings",
+   "health": {
+    "tip": {
+     "state": "up",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-29T17:30:32Z"
+    },
+    "gcat": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "tip": "Space-Track",
+    "gcat": "GCAT"
+   },
+   "what": "reentries",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "nothing_found",
+    "label": "Nothing found",
+    "sentence": "A check of Space-Track (last read 29 Dec 2026, 17:30 UTC) and GCAT (last read 30 Dec 2026, 05:46 UTC) found no reentries.",
+    "html": "<p class=\"empty\" data-empty-state=\"nothing_found\">A check of Space-Track (last read <time datetime=\"2026-12-29T17:30:32Z\" data-tic=\"datetime\" data-tic-year>29 Dec 2026, 17:30 UTC</time>) and GCAT (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>) found no reentries.</p>",
+    "looked_for": "reentries",
+    "read": {
+     "tip": "2026-12-29T17:30:32Z",
+     "gcat": "2026-12-30T05:46:00Z"
+    },
+    "not_read": {}
+   }
+  },
+  {
+   "name": "one source read, one failing",
+   "health": {
+    "ioda": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    },
+    "ooni": {
+     "state": "failing",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-29T14:00:00Z",
+     "last_error": "timeout",
+     "failures": 3
+    }
+   },
+   "lanes": {
+    "ioda": "IODA",
+    "ooni": "OONI"
+   },
+   "what": "signs of blocking",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "partly_read",
+    "label": "Some sources not read",
+    "sentence": "A check of IODA (last read 30 Dec 2026, 05:46 UTC) found no signs of blocking, but there are no current data from OONI (last read 29 Dec 2026, 14:00 UTC). An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"partly_read\">A check of IODA (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>) found no signs of blocking, but there are no current data from OONI (last read <time datetime=\"2026-12-29T14:00:00Z\" data-tic=\"datetime\" data-tic-year>29 Dec 2026, 14:00 UTC</time>). An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "signs of blocking",
+    "read": {
+     "ioda": "2026-12-30T05:46:00Z"
+    },
+    "not_read": {
+     "ooni": "2026-12-29T14:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "the only source failed",
+   "health": {
+    "faa": {
+     "state": "failing",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-28T14:00:00Z"
+    }
+   },
+   "lanes": {
+    "faa": "the FAA's status page"
+   },
+   "what": "ground stops",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_read",
+    "label": "No current data",
+    "sentence": "There are no current data from the FAA's status page (last read 28 Dec 2026, 14:00 UTC), so ground stops could not be checked. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_read\">There are no current data from the FAA&#x27;s status page (last read <time datetime=\"2026-12-28T14:00:00Z\" data-tic=\"datetime\" data-tic-year>28 Dec 2026, 14:00 UTC</time>), so ground stops could not be checked. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "ground stops",
+    "read": {},
+    "not_read": {
+     "faa": "2026-12-28T14:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "a source that answers with old data",
+   "health": {
+    "nga": {
+     "state": "stale",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "nga": "NGA's warnings"
+   },
+   "what": "warnings to mariners",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_read",
+    "label": "No current data",
+    "sentence": "There are no current data from NGA's warnings (last read 30 Dec 2026, 05:46 UTC, with old data), so warnings to mariners could not be checked. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_read\">There are no current data from NGA&#x27;s warnings (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>, with old data), so warnings to mariners could not be checked. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "warnings to mariners",
+    "read": {},
+    "not_read": {
+     "nga": "2026-12-30T05:46:00Z"
+    }
+   }
+  },
+  {
+   "name": "never read, not in the record, and a time that cannot be parsed",
+   "health": {
+    "a": {
+     "state": "never",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": null
+    },
+    "c": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "yesterday"
+    }
+   },
+   "lanes": {
+    "a": "Source A",
+    "b": "Source B",
+    "c": "Source C"
+   },
+   "what": "closures",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_read",
+    "label": "No current data",
+    "sentence": "There are no current data from Source A, Source B and Source C (no good read on record), so closures could not be checked. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_read\">There are no current data from Source A, Source B and Source C (no good read on record), so closures could not be checked. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "closures",
+    "read": {},
+    "not_read": {
+     "a": null,
+     "b": null,
+     "c": null
+    }
+   }
+  },
+  {
+   "name": "the program stopped checking three days ago",
+   "health": {
+    "faa": {
+     "state": "fresh",
+     "checked_at": "2026-12-27T05:46:00Z",
+     "last_ok": "2026-12-27T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "faa": "the FAA's status page"
+   },
+   "what": "ground stops",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_read",
+    "label": "No current data",
+    "sentence": "There are no current data from the FAA's status page (last read 27 Dec 2026, 05:46 UTC), so ground stops could not be checked. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_read\">There are no current data from the FAA&#x27;s status page (last read <time datetime=\"2026-12-27T05:46:00Z\" data-tic=\"datetime\" data-tic-year>27 Dec 2026, 05:46 UTC</time>), so ground stops could not be checked. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "ground stops",
+    "read": {},
+    "not_read": {
+     "faa": "2026-12-27T05:46:00Z"
+    }
+   }
+  },
+  {
+   "name": "the same record in a program that runs once a week",
+   "health": {
+    "faa": {
+     "state": "fresh",
+     "checked_at": "2026-12-27T05:46:00Z",
+     "last_ok": "2026-12-27T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "faa": "the FAA's status page"
+   },
+   "what": "ground stops",
+   "now": "2026-12-30T07:00:00Z",
+   "max_age_hours": 192,
+   "want": {
+    "state": "nothing_found",
+    "label": "Nothing found",
+    "sentence": "A check of the FAA's status page (last read 27 Dec 2026, 05:46 UTC) found no ground stops.",
+    "html": "<p class=\"empty\" data-empty-state=\"nothing_found\">A check of the FAA&#x27;s status page (last read <time datetime=\"2026-12-27T05:46:00Z\" data-tic=\"datetime\" data-tic-year>27 Dec 2026, 05:46 UTC</time>) found no ground stops.</p>",
+    "looked_for": "ground stops",
+    "read": {
+     "faa": "2026-12-27T05:46:00Z"
+    },
+    "not_read": {}
+   }
+  },
+  {
+   "name": "no source covers the place",
+   "health": {
+    "faa": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {},
+   "what": "flight restrictions in Oman",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_covered",
+    "label": "Not covered",
+    "sentence": "No source that this program reads covers flight restrictions in Oman. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_covered\">No source that this program reads covers flight restrictions in Oman. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "flight restrictions in Oman",
+    "read": {},
+    "not_read": {}
+   }
+  },
+  {
+   "name": "lane ids stand in for names, and the feed has no health record",
+   "health": null,
+   "lanes": [
+    "faa-tfr"
+   ],
+   "what": "flight restrictions",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "not_read",
+    "label": "No current data",
+    "sentence": "There are no current data from faa-tfr (no good read on record), so flight restrictions could not be checked. An empty list here does not mean that nothing happened.",
+    "html": "<p class=\"empty\" data-empty-state=\"not_read\">There are no current data from faa-tfr (no good read on record), so flight restrictions could not be checked. An empty list here does not mean that nothing happened.</p>",
+    "looked_for": "flight restrictions",
+    "read": {},
+    "not_read": {
+     "faa-tfr": null
+    }
+   }
+  },
+  {
+   "name": "characters that HTML reads as markup",
+   "health": {
+    "x": {
+     "state": "fresh",
+     "checked_at": "2026-12-30T05:46:00Z",
+     "last_ok": "2026-12-30T05:46:00Z"
+    }
+   },
+   "lanes": {
+    "x": "Smith & Sons' \"daily\" list"
+   },
+   "what": "gaps <5 km",
+   "now": "2026-12-30T07:00:00Z",
+   "want": {
+    "state": "nothing_found",
+    "label": "Nothing found",
+    "sentence": "A check of Smith & Sons' \"daily\" list (last read 30 Dec 2026, 05:46 UTC) found no gaps <5 km.",
+    "html": "<p class=\"empty\" data-empty-state=\"nothing_found\">A check of Smith &amp; Sons&#x27; &quot;daily&quot; list (last read <time datetime=\"2026-12-30T05:46:00Z\" data-tic=\"datetime\" data-tic-year>30 Dec 2026, 05:46 UTC</time>) found no gaps &lt;5 km.</p>",
+    "looked_for": "gaps <5 km",
+    "read": {
+     "x": "2026-12-30T05:46:00Z"
+    },
+    "not_read": {}
+   }
+  }
+ ]
+}
