@@ -22,7 +22,7 @@ KEYS = ["correction", "id", "program", "kind", "published_on", "found_on", "fixe
 KINDS = ("data", "method", "wording", "site")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 ID = re.compile(r"C-(\d{4})-(\d{3})")
-VERDICT_LEDGER = "https://metacog-osint.github.io/verdict/"
+VERDICT_LEDGER = "https://verdict.theintelligence.company/"
 
 HEAD = """# Corrections: what we got wrong (tic-correction/1)
 

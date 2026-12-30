@@ -54,17 +54,18 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Context
 
-**Measures.** Twice a day, 48 hours of GDELT's Global Knowledge Graph assigned to 15 conflict zones and 5 watch topics. For each: story volume and tone over 12, 24 and 48 hours, articles that mention deaths, and how coverage splits by outlet group, original language and the site's country.
+**Measures.** Twice a day, 48 hours of GDELT's Global Knowledge Graph assigned to 16 conflict zones and 5 watch topics. For each: story volume and tone over 12, 24 and 48 hours, articles that mention deaths, and how coverage splits by outlet group, original language and the site's country.
 
 **Judgments.** None. Every item is an observation. Framing describes coverage and changes no status and no tier.
 
-**Baseline.** Each 12-hour shift against the same shift on the zone's past 14 days, by median and median absolute deviation; a trigger fires at 3.09 robust standard deviations. Tone is also compared over 7 days against 30. Both are rolling. A shift with fewer than 20 articles is not judged, and the test waits for 10 earlier runs of the same shift.
+**Baseline.** Each 12-hour shift against the same shift on the zone's past 14 days, by median and median absolute deviation; a trigger fires at 3.09 robust standard deviations. Stories that mention people killed count only when both their number and their share are high, one of them at 3.09 or more and the other at 2 or more. Tone is also compared over 7 days against 30. Both comparisons are rolling. A shift with fewer than 20 stories is not judged, and the test waits for 10 earlier runs of the same shift.
 
 **Known failure modes.**
 
-- Only about 42% of the stories its rules assign to a zone are about that zone (Watchfloor's relevance set, 26 Oct 2026; assumption CX-AS-2, strained).
+- About half of the stories its rules assign to a zone are about that zone. The share was 50.3% of 209 labelled stories from 26 Oct 2026, under the rules of 29 Dec 2026 (90% range 35% to 66%; assumption CX-AS-2).
 - Tone measures the language of coverage, not events (CX-AS-1, strained).
 - Whether articles that mention deaths track lethal violence in a zone is untested (CX-AS-3).
+- The rule called a zone worsening on 14.7% of the runs it could test from 27 Nov to 28 Dec 2026. Nobody has checked each call against events, so the share of false alarms is unknown.
 
 **When a source fails.** Ukraine is the health check: if it reads dormant, the run failed. A zone the run did not see reads no data, never quiet.
 
@@ -72,7 +73,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** Context terms
 
-**Where.** Site <https://context.theintelligence.company>; its method page is not public. Card read on 2026-12-09.
+**Where.** Site <https://context.theintelligence.company>; method page <https://context.theintelligence.company/method>. Card read on 2026-12-30.
 
 ## Vigil
 
@@ -147,7 +148,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Cordon
 
-**Measures.** Official warnings that tell people to stay away: travel advisories and embassy departure status from the US and other governments, CDC travel health notices, EASA conflict-zone bulletins, FAA flight prohibitions for foreign airspace, NGA navigational warnings for ships, and the FAA's ground stops, delay programs, airport closures and temporary flight restrictions.
+**Measures.** Official warnings that tell people to stay away: travel advisories and embassy departure status from the US and other governments, CDC travel health notices, EASA conflict-zone bulletins, FAA flight prohibitions for foreign airspace, NGA navigational warnings for ships, and the FAA's ground stops, delay programs, airport closures and temporary flight restrictions. It also lists international NOTAMs, Defense Department releases that name an event with a public footprint, EPA response sites, Coast Guard temporary zones and official space weather notices.
 
 **Judgments.** None. Every item is an observation of what an authority said. Cordon reports the reason an authority lists and never infers a cause.
 
@@ -241,7 +242,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Orbit
 
-**Measures.** What changed in Earth orbit: launches, scheduled launches, reentries and predicted reentries; satellite catalog changes, as the difference between two of Orbit's own readings of GCAT; orbit changes in watched objects; objects near geostationary orbit and their close approaches; and launch hazard warnings.
+**Measures.** What changed in Earth orbit: orbital launches as GCAT lists them, and the objects it catalogs from them; reentries and predicted reentries; satellite catalog changes, as the difference between two of Orbit's own readings of GCAT; orbit changes in watched objects; and objects near geostationary orbit, their moves and their close approaches. It also lists navigation satellites' health flags (IGS), manoeuvres that CODE and NOAA list, and Secure World Foundation's records of anti-satellite tests and rendezvous operations. Scheduled launches and launch hazard warnings moved to Launch on 25 Nov 2026.
 
 **Judgments.** None. Every item is an observation, measured or reported. Orbit reports which objects changed, not why, and makes no warnings.
 
@@ -251,7 +252,6 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 - Public element sets may not update often enough on a watched object to tell a thruster burn from drift (assumption OR-ASM-1, untested).
 - The newest window fills in late for payloads and reentries, because GCAT adds them as it learns of them, so a low count there can be lag (OR-ASM-3, untested).
-- Launch schedules move, and some launches, notably Chinese and Russian military ones, are listed late or not at all (OR-ASM-4).
 - A new catalog entry from an old launch can be a release from a host, a breakup or an object only now identified; Orbit does not say which.
 
 **When a source fails.** A catalog reading with under 90% of the previous reading's objects fails the lane and is not read as a change. The feed carries health per source.
@@ -264,7 +264,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Launch
 
-**Measures.** The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; which scheduled launches coincide with them in time, or in time and place; and the launches flown in the last 7 days, at the pad.
+**Measures.** The airspace and sea areas that states close for launches, stage drops and reentries, read from NOTAMs, navigational warnings and FAA space-operations flight restrictions; their history; scheduled launches, from Launch Library 2 and RocketLaunch.Live, and which of them coincide with a closure in time, or in time and place; the launches flown in the last 7 days, at the pad; and anti-satellite tests.
 
 **Judgments.** None. Observations only. A match is a coincidence of time, place or words, and none says an area is for a launch. Patterns are counted, not predicted.
 
@@ -274,7 +274,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 - A notice announces intent, not a launch: some are cancelled or never used, and some may be issued as decoys (assumption LA-ASM-3).
 - A drop zone's bearing from the pad only approximates the launch azimuth, so the implied inclination is good to a few degrees and fails for a dog-leg (LA-ASM-1, untested).
-- Whether the charted history groups each closure with the launch it was issued for is untested (LA-ASM-2); the notice-to-launch join was right for 612 to 617 of 700 notices in its back-test.
+- Whether the charted history groups each closure with the launch it was issued for is untested (LA-ASM-2). In its back-test of 700 notices, the notice-to-launch join was right for 617 and wrong for 10, and it joined 73 to no launch.
 - Coordinates the parser cannot read are listed as unread and never guessed, so an area can be missing from the map.
 
 **When a source fails.** The method page read for this card does not say what the feed shows when a source fails; unreadable notices are listed, not dropped.
@@ -287,9 +287,9 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 ## Undertow
 
-**Measures.** Influence operations that platforms and governments have publicly disrupted or named (Meta, Google, OpenAI, TikTok, the EEAS): who published the takedown, when, where the publisher says the operators worked, whom they targeted, at what scale, and which DISARM techniques the publisher's own description shows. Operation level only: no account handles, URLs, domains or names of individuals.
+**Measures.** Influence operations that platforms and governments have publicly disrupted or named (Meta, Google, OpenAI, Anthropic, TikTok, the EEAS): who published the takedown, when, which country the publisher ties the operation to, whom it targeted, at what scale, and which DISARM techniques the publisher's own description shows. Also organisations that the US and EU sanctions lists name for election interference or information manipulation, and reports on tracked operations by DFRLab, CheckFirst and CORRECTIV. Operation level only: no account handles, URLs, domains or names of individuals.
 
-**Judgments.** None, and no probability. The publisher's judgment of where the operators worked is kept in its own words with its stated level. Origin is never read as sponsorship.
+**Judgments.** None, and no probability. The publisher's judgment of which country the operation is tied to is kept in its own words with its stated level. Origin is never read as sponsorship.
 
 **Baseline.** Each platform's takedown count per period against its own trailing 8 periods. A count outside them is unusual enforcement against the publisher's own record, never a reading of activity. There is no other anomaly rule.
 
@@ -297,7 +297,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 - It does not judge whether an operation worked, how far it reached or who sponsored it.
 - A platform's report of its own takedown is taken as accurate about the takedown, which cannot be tested from outside (assumption UT-ASM-1).
-- Origin can be faked, so a stated origin is the publisher's judgment of where operators worked, and confidence in it is capped (UT-ASM-2).
+- Origin can be faked, so a stated origin is the publisher's judgment of which country the operation is tied to, and confidence in it is capped (UT-ASM-2). Google says only that a campaign is "linked to" a country, which is not where its operators worked.
 - OpenAI's report pages and tiktok.com are not read, so OpenAI's Breakout Scale and TikTok's monthly list are missing; TikTok's Code of Conduct reports run 3 to 8 months behind.
 - The filter that withholds the names of individuals publishers quote can miss one (UT-ASM-4, strained).
 
@@ -307,11 +307,11 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** Meta threat-research repository MIT (network summaries quoted with Meta's notice); Google facts and counts only, no bulletin text republished; OpenAI news RSS feed only, post titles and one-line summaries quoted with credit, report pages never read; TikTok via the EU Code of Conduct Transparency Centre (no terms stated), counts and TikTok's own network descriptions quoted with credit, tiktok.com never read; EEAS reuse authorised with acknowledgement, short quotes with pages; DISARM framework CC BY-SA 4.0
 
-**Where.** Site <https://undertow.theintelligence.company>; method page <https://github.com/metacog-osint/undertow/blob/main/doctrine/method.md>. Card read on 2026-12-09.
+**Where.** Site <https://undertow.theintelligence.company>; method page <https://github.com/metacog-osint/undertow/blob/main/doctrine/method.md>. Card read on 2026-12-30.
 
 ## Wake
 
-**Measures.** Vessel transits through 28 maritime chokepoints and calls at ports, from IMF PortWatch, weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; UKMTO's maritime incident reports; and, from Global Fishing Watch, AIS-off events worldwide, the activity of ships broadcasting a sanctions-listed IMO number, and vessels present and radar detections at the chokepoints.
+**Measures.** Daily counts of vessels crossing 28 maritime chokepoints and calling at ports, from IMF PortWatch, which publishes them weekly; AIS gaps and slow spells near subsea cables and pipelines; vessels broadcasting an IMO number that is on a sanctions list; UKMTO's maritime incident reports; and, from Global Fishing Watch, AIS-off events worldwide, the activity of ships broadcasting a sanctions-listed IMO number, and vessels present and radar detections at the chokepoints.
 
 **Judgments.** None. Every item is an observation, tier routine or anomaly, with no probability, no likelihood term and no forecast.
 
@@ -353,7 +353,7 @@ A card lists failure modes the program has written down. It is not a list of eve
 
 **Licence and terms.** Verdict ledger (public)
 
-**Where.** Site <https://metacog-osint.github.io/verdict/>; method page <https://github.com/metacog-osint/verdict/blob/main/doctrine/method.md>. Card read on 2026-12-09.
+**Where.** Site <https://verdict.theintelligence.company/>; method page <https://github.com/metacog-osint/verdict/blob/main/doctrine/method.md>. Card read on 2026-12-09.
 
 ## COP
 
