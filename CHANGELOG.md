@@ -8,6 +8,16 @@ The first version in this repository was 0.3.0, and versions before 0.4.0 have n
 by side on 18 and 19 November 2026 both carry the number 0.6.4. No version 0.6.16 was released, because that change was
 renumbered 0.6.19 before it reached `main`.
 
+## 0.6.51 (30 Dec 2026)
+
+**Six method cards match their method pages, and Verdict has its own address.** The Context card counts 16 zones, links
+the program's public method page and gives the newest check of its story matching. The Orbit card no longer lists
+scheduled launches and launch hazard warnings, which moved to Launch in November 2026. The Launch card gives its
+back-test correctly: the notice-to-launch join was right for 617 of 700 notices, where the card had said "612 to 617".
+The Cordon, Undertow and Wake cards name what those programs read today. `vocab/programs.json` and the pages that link
+Verdict use <https://verdict.theintelligence.company/>. The old address still redirects there, so no program has to sync
+for this version.
+
 ## 0.6.50 (30 Dec 2026)
 
 **The README is a front page, and the version notes have their own file.** The README now says what the kit is, shows

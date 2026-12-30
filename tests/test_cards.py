@@ -47,10 +47,12 @@ class Cards(unittest.TestCase):
             self.assertIn(f"**Licence and terms.** {p['terms']}\n", page)
             self.assertIn(f"[{p['name']}](#{p['name'].lower()})", page)
 
-    def test_method_pages_point_at_the_suite_s_own_repositories(self):
+    def test_method_pages_point_at_the_suite_s_own_repositories_or_the_program_s_site(self):
+        sites = {p["id"]: p["site"] for p in self.registry if p.get("status") == "live"}
         for stem, card in self.cards.items():
             if card["method_page"]:
-                self.assertTrue(card["method_page"].startswith("https://github.com/metacog-osint/"), stem)
+                own = ("https://github.com/metacog-osint/", sites[stem].rstrip("/") + "/")
+                self.assertTrue(card["method_page"].startswith(own), stem)
 
     def test_the_page_is_not_copied_into_programs(self):
         import sync
