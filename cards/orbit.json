@@ -1,10 +1,10 @@
 {
  "card": "tic-method-card/1",
  "program": "orbit",
- "read_on": "2026-12-09",
+ "read_on": "2026-12-30",
  "method_page": "https://github.com/metacog-osint/orbit/blob/main/doctrine/method.md",
  "measures": "What changed in Earth orbit: orbital launches as GCAT lists them, and the objects it catalogs from them; reentries and predicted reentries; satellite catalog changes, as the difference between two of Orbit's own readings of GCAT; orbit changes in watched objects; and objects near geostationary orbit, their moves and their close approaches. It also lists navigation satellites' health flags (IGS), manoeuvres that CODE and NOAA list, and Secure World Foundation's records of anti-satellite tests and rendezvous operations. Scheduled launches and launch hazard warnings moved to Launch on 25 Nov 2026.",
- "judgments": "None. Every item is an observation, measured or reported. Orbit reports which objects changed, not why, and makes no warnings.",
+ "judgments": "None with a probability. Every item is an observation. Orbit gives what was measured or reported, flags behaviour by published rules, and does not say why a satellite moved. It makes no warnings.",
  "baseline": "Counts from GCAT's own history: the last 30 days against each of the 24 thirty-day windows before them, about two years. Above or below means outside every prior window, not a threshold of Orbit's choosing.",
  "failure_modes": [
   "Public element sets may not update often enough on a watched object to tell a thruster burn from drift (assumption OR-ASM-1, untested).",

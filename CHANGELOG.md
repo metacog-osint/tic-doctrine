@@ -8,6 +8,19 @@ The first version in this repository was 0.3.0, and versions before 0.4.0 have n
 by side on 18 and 19 November 2026 both carry the number 0.6.4. No version 0.6.16 was released, because that change was
 renumbered 0.6.19 before it reached `main`.
 
+## 0.6.52 (31 Dec 2026)
+
+**The kit says what its forecasts show, and how the suite uses ICD 203.** "Aligned with" could be read as a claim of
+compliance. The pages, `vocab/icd203.json` and the linter's report now say that the suite takes the directive's
+standards as its checklist and that nobody has certified or assessed the suite against it. The Tradecraft page says that
+all 31 forecasts in the snapshot of 30 Dec 2026 carry the same two alternatives and that 23 of them are not scored, and
+every count on it comes from that one snapshot. The language key and the corrections page no longer say that every
+forecast is scored. The method cards of Cordon, Launch, Orbit and Vis say what each program rates, calls or scores, and
+Vis's terms credit NOAA's station reports.
+
+The crisis replay note gives the hash of its plan, a copy of the plan with 13 lines removed, and a list of the places
+where the study departs from it. Programs do not receive the note or the plan.
+
 ## 0.6.51 (30 Dec 2026)
 
 **Six method cards match their method pages, and Verdict has its own address.** The Context card counts 16 zones, links
