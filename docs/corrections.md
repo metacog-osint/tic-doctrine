@@ -11,7 +11,39 @@ Dates are UTC.
 Forecasts are scored, and their corrections kept, in [Verdict](https://metacog-osint.github.io/verdict/), the suite's public forecast ledger. They
 are not copied here.
 
-28 corrections, newest first.
+32 corrections, newest first.
+
+## C-2026-032: COP, wording
+
+Published 2026-12-14; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cop/pull/208).
+
+- **What we published.** COP said that none of its direction words had been scored yet.
+- **What was wrong.** Verdict published its first scores of them on 14 December 2026, and had scored 16 by 25 December.
+- **The fix.** COP now repeats Verdict's own counts, with their date.
+
+## C-2026-031: COP, data
+
+Published 2026-12-14; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cop/pull/209).
+
+- **What we published.** The direction board said "None in the last 21 days" for US embassy alerts in Iran and the Red Sea, and later in Cuba and in Israel, Gaza and Lebanon.
+- **What was wrong.** There were alerts. Separate alerts with the same headline apart from its date had been counted as one, on the date of the first. The board's weekly log shows the error from 14 December 2026, and it may have begun earlier.
+- **The fix.** Alerts are now told apart by the date in their title.
+
+## C-2026-030: COP, data
+
+Published 2026-11-21; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cop/pull/209).
+
+- **What we published.** The direction board said "None in the last 21 days" for GPS interference in places such as Sudan and the Sahel.
+- **What was wrong.** Noisefloor had no aircraft data over those countries, so it could not have seen any interference there.
+- **The fix.** The board now says "Not covered" or "Partly covered", and it leaves a layer with no coverage out of the place's word.
+
+## C-2026-029: COP, wording
+
+Published 2026-11-26; found 2026-12-30; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cop/pull/215).
+
+- **What we published.** The weekly Hormuz table called a comparison figure of about 82 ship crossings a day the "year-ago median".
+- **What was wrong.** For the weeks shown, the figure covers 22 January to 22 April 2025, which is more than a year earlier.
+- **The fix.** The table now gives the dates of the period behind the figure, or says that they are not on file.
 
 ## C-2026-028: Suite, data
 
