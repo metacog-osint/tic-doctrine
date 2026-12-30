@@ -352,6 +352,23 @@ class Linter(unittest.TestCase):
         self.assertEqual(rep["items"], len(GOOD["features"]))
         self.assertFalse(any(v["error"] for v in rep["standards"].values()), rep)
 
+    def test_the_report_names_the_revision_the_feed_states_and_the_latest(self):
+        import contextlib
+        import io
+        for header, want in (({"contract_rev": "2.2"}, "Contract revision stated: 2.2. The latest is 2.2."),
+                             ({"contract_rev": "2.1"}, "Contract revision stated: 2.1. The latest is 2.2."),
+                             ({}, "No feed here states a contract revision. The latest is 2.2.")):
+            feed = {k: v for k, v in GOOD.items() if k != "contract_rev"} | header
+            with tempfile.TemporaryDirectory() as d:
+                path = Path(d) / "feed.geojson"
+                path.write_text(json.dumps(feed), encoding="utf-8")
+                rep = lint.lint_files([path])
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                lint.print_report(rep)
+            self.assertEqual(out.getvalue().split("\n")[1], want)
+        self.assertEqual(lint.revision_line(["2.1", "2.2"]), "Contract revisions stated: 2.1, 2.2. The latest is 2.2.")
+
     def test_errors_are_listed_first_and_never_hidden_by_warnings(self):
         import contextlib
         import io

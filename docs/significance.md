@@ -1,7 +1,10 @@
 # Significance of closures and official warnings (tic-significance-0.1, draft)
 
-**Status: draft (25 Nov 2026).** Nothing here is built yet. Cordon is under a change freeze to 12 Dec 2026,
-so its part waits until then; COP's part follows Cordon's.
+**Status: draft, partly in use (30 Dec 2026).** Cordon ranks FAA flight restrictions and international NOTAMs by
+cause and by how each chain of notices behaves, and COP joins those items with other official notices into events
+(steps 1 to 5). A place needs 90 days of history before its rarity counts, and consequence (step 6) is not in use.
+The case file, [`cases.jsonl`](cases.jsonl), holds one case, and `python tools/recall.py` reports recall for each
+method version.
 
 ## Why
 
@@ -149,7 +152,7 @@ Consequence is measured, not guessed: an item without a layer says "population n
 ### 7. Tier
 
 Rule-based, like the confidence rubric: the rules are published so they can be checked and argued with. The thresholds
-are this draft's, to be set against the case file (step 8) before anything is built.
+are this draft's first values, to be checked against the case file (step 8).
 
 | Tier | Rule |
 |---|---|
@@ -218,7 +221,6 @@ once two programs use it.
 | Step | Owner | Notes |
 |---|---|---|
 | Footprints, chains, cause, rarity, dynamics, consequence | each program for its own items: Cordon (official notices), Launch (space operations), Elements (weather) | Same cause list and rules, from this kit |
-| Non-weather public alerts (IPAWS) | **proposed: Cordon** | They are official warnings, not weather. Elements keeps NWS weather alerts (the NWS API carried none of the non-weather types in November 2026). Needs a decision, as the boundary between Noisefloor and Wake did |
 | Joining, coincidence, the final tier across programs | COP | COP already computes direction of concern; Verdict only scores |
 | Rules, thresholds, the case file and replay | tic-doctrine | This note; `cases.jsonl` beside it |
 
@@ -391,31 +393,8 @@ Port Index covers ports, and Wake's chokepoints cover sea lanes.
 - **Blocked sources stay unread.** No source is read round a block, and a restriction is quoted from the source's own
   terms before a source is dropped.
 
-### Order
-
-1. Cause, rarity and dynamics on international NOTAMs, from the archive Cordon already keeps (no new source).
-2. Japan's and the Netherlands' travel advice in Cordon.
-3. Civil-protection alerts: Germany, Victoria, New South Wales, India, then the WMO list.
-4. Media matching by place name in COP.
-
-Decisions that need the owner: an account for Taiwan's NCDR; whether to ask for an alerts.in.ua token; notes asking
-Pelmorex and BBK about terms.
-
-## Open questions
-
-1. Should non-weather public alerts from FEMA's IPAWS archive (evacuation, shelter in place, civil danger, hazardous
-   materials) live in Cordon (recommended: they are official warnings) or Elements (weather and natural hazards)?
-2. The archive is a day behind. Same-day alerts need FEMA's IPAWS All-Hazards Information Feed, which is free but needs
-   a registration and a Memorandum of Agreement with the IPAWS Office. Decided 25 Nov 2026: hold. The agreement text
-   is not published; revisit once it is seen, and after checking whether any IPAWS alert went out for the Iowa case.
-3. Should press attention count as a line? Recommended yes, as one line at most, because the press often knows about a
-   local event before any feed does. Iowa reaches significant without it (a rare hazard-to-people cause), but many
-   events abroad will have no second official line.
-4. The thresholds in the tier table (1,000 people, 365 days, 10 km and 72 hours for joining) are first guesses to be
-   set against the case file. Keep them as defaults until the replay?
-
 ## Versions
 
-- tic-significance-0.1 (25 Nov 2026): this draft.
+- tic-significance-0.1 (25 Nov 2026): this draft. The status was brought up to date on 30 Dec 2026, with no rule change.
 - tic-significance-0.1, same day: section on the rest of the world (international NOTAMs, sea, civil-protection
   alerts, national guidance, media, consequence).
