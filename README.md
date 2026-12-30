@@ -107,12 +107,12 @@ keeps its last published feed when a new one fails.
 |`docs/`|The [feed contract](docs/feed-contract-v2.md), the [key to likelihood and confidence terms](docs/language-key.md), the [confidence rubric](docs/confidence-rubric.md), the [event ladder](docs/event-ladder.md) and the [history log format](docs/history-log.md)|
 |`vocab/`, `schema/`|Word lists from published doctrine, the register of programs, and the contract as JSON Schema|
 |`geo/`|Outlines of countries, US states and sea areas|
-|`python/`, `js/`|The linter and the other modules, which have no dependencies|
+|`python/`, `js/`|The linter and other modules, without dependencies|
 |`templates/`|The registers that a new program fills in|
-|`tools/`|The sync tool, build scripts and crisis replay script|
+|`tools/`|The sync, build and crisis replay scripts|
 |`cards/`, `catalog/`, `corrections/`|Each program's method card and dataset list, and the log of published errors|
 
-The [changelog](https://github.com/metacog-osint/tic-doctrine/blob/main/CHANGELOG.md) describes each version from 0.4.0 on.
+The [changelog](https://github.com/metacog-osint/tic-doctrine/blob/main/CHANGELOG.md) describes each version.
 
 ## Adopting the kit in a program
 
@@ -150,9 +150,9 @@ jobs:
 
 ## Claims and licence
 
-**Claims.** The methods are aligned with the principles of ICD 203, 206 and 208. Those directives bind US Intelligence
-Community elements only; this is an independent, non-commercial research effort, so it never claims compliance. Only
-released doctrine is cited.
+**Claims.** The suite takes as its checklist the analytic tradecraft standards that ICD 203 publishes, but the directive
+binds Intelligence Community elements only, and nobody has certified or assessed the suite against it. This is an
+independent, non-commercial research effort. Only released doctrine is cited.
 
 Code: MIT. Vocabulary files restate public US government and allied publications, credited in each file.
 
