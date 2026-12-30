@@ -10,8 +10,8 @@ src="https://raw.githubusercontent.com/metacog-osint/tic-doctrine/main/docs/cris
 alt="Dot chart of eight public sources at three time scales. It compares the share of crises and of control periods in
 which each source moved beforehand. The widest gap is 31% to 0%, for Wikipedia views in the days before."></a>
 
-*The chart shows how often public sources moved before crises and before matched control periods. No difference passed
-the test.*
+*The chart shows how often public sources moved before crises and before matched controls. No difference passed the
+test.*
 
 ## A forecast before and after correction
 
@@ -112,7 +112,7 @@ keeps its last published feed when a new one fails.
 |`tools/`|The sync tool and the build scripts|
 |`cards/`, `catalog/`, `corrections/`|Each program's method card and dataset list, and the log of published errors|
 
-The [changelog](https://github.com/metacog-osint/tic-doctrine/blob/main/CHANGELOG.md) describes every version.
+The [changelog](https://github.com/metacog-osint/tic-doctrine/blob/main/CHANGELOG.md) describes each version from 0.4.0 on.
 
 ## Adopting the kit in a program
 
