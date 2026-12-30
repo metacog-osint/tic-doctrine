@@ -11,7 +11,23 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-40 corrections, newest first.
+42 corrections, newest first.
+
+## C-2026-042: Cordon, data
+
+Published 2026-12-28; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cordon/pull/91).
+
+- **What we published.** On 28 December 2026 Cordon's list of notable NOTAMs described A0442/26, an ammunition burn by the Bangladesh Army, as a notice in China.
+- **What was wrong.** The burn is at Gazipur in Bangladesh. The notice's Q line gives a radius of 999 NM, and Cordon had named the country under the first point of that circle.
+- **The fix.** The country is now the one at the centre that the Q line gives, and the list says Bangladesh.
+
+## C-2026-041: Cordon, data
+
+Published 2026-12-15; found 2026-12-15; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cordon/pull/91).
+
+- **What we published.** Cordon's list of notable NOTAMs marked three notices as enlarged on 15 December 2026, one of them B5387/26 in Mexico, and ten notices on 28 December.
+- **What was wrong.** Seven of the ten areas had not grown: B5387/26, A2229/26, A5941/26, B0141/26, B0142/26, B0143/26 and R3783/26. Each of these gave the same area and height limits as the notice it replaced. Cordon had compared the radius in the Q line, which changed in six of them, and the NOTAM service's ceiling field, which went from 010 to 999 in R3783/26.
+- **The fix.** The mark now needs a radius at least 2 NM larger and at least 1.5 times the area, or a ceiling at least 20 flight levels higher. Growth alone no longer puts a notice on the list when its cause is unknown, and all ten have left the list.
 
 ## C-2026-040: Noisefloor, data
 
