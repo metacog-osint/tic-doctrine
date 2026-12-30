@@ -305,6 +305,8 @@ def main(argv=None) -> int:
                                                                "were read (docs/empty-results.md).")
     ap.add_argument("paths", nargs="+", help="built feeds, JSON files and pages, or folders of them")
     a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console cannot print every page's text; never crash on it
+        sys.stdout.reconfigure(errors="replace")
     rep = check_paths(a.paths)
     for kind in ("errors", "warnings"):
         for line in rep[kind]:

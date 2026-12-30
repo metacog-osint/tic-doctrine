@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -219,6 +220,13 @@ class CommandLine(unittest.TestCase):
         done = subprocess.run([sys.executable, str(ROOT / "tic.py"), "empty", str(ROOT / "tests" / "fixtures" / "good-2.1.geojson")],
                               capture_output=True, text=True)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
+
+    def test_a_console_that_cannot_print_the_text_does_not_stop_the_check(self):
+        page = self.write("page.html", '<html data-empty-check><p class="empty">\u6e21\u822a\u60c5\u5831</p></html>')
+        done = subprocess.run([sys.executable, str(ROOT / "tic.py"), "empty", str(page)], capture_output=True, text=True,
+                              env={**os.environ, "PYTHONIOENCODING": "ascii"})
+        self.assertEqual((done.returncode, done.stderr), (1, ""))
+        self.assertIn("1 errors", done.stdout)
 
     def test_the_linter_does_not_apply_the_rule(self):
         rep = lint.lint_files([self.write("feed.geojson", feed(

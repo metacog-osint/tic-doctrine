@@ -204,6 +204,13 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.49 (30 Dec 2026): an empty list says whether its sources were read.** `empty.result()` in Python and
+`emptyResult()` in the browser module read a feed's `health` record and return one of four states: nothing found, some
+sources not read, no current data, or not covered. Each state has one standard sentence, which names the sources and
+when they were last read. The new command `tic.py empty` finds built feeds, JSON files and pages with an empty list
+that does not say this, and the linter does not apply it, so no build changes on a sync. The rule, the wording and the
+adoption steps are in [`docs/empty-results.md`](docs/empty-results.md).
+
 **0.6.48 (30 Dec 2026): copied alternatives are a warning, and three register rows match the live feeds.** The linter
 warns when two or more judgments of a feed list the same alternatives, because alternatives that fit every judgment
 explain none of them. It stays a warning, so no build fails on it. In `vocab/programs.json`, the `owns` lists of Cordon,
