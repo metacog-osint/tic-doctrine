@@ -2,8 +2,8 @@
 
 These files hold the derived readings behind the method note
 [Did open sources move before major crises?](../crisis-leadup-replay.md). The note compares the run-up to 11 crises
-with matched control periods. `python tools/crisis_replay.py` rebuilds the note's results tables from these files. The
-folder holds numbers worked out from the sources and no source data.
+with matched control periods. `python tools/crisis_replay.py` rebuilds the note's results tables from these files, and
+with `--check` it compares them with the note. The folder holds numbers worked out from the sources and no source data.
 
 ## Files
 
@@ -47,13 +47,14 @@ folder holds numbers worked out from the sources and no source data.
 | `news-share` | Articles GDELT counts for events in the country, as a share of the articles it counts for all events | Up |
 | `violent-share` | Share of the country's events coded as assault, fighting or mass violence (CAMEO 18, 19 and 20) | Up |
 | `protest-share` | Share of the country's events coded as protest (CAMEO 14) | Up |
-| `news-tone` | Median of GDELT's average tone for the country's events, where a number below zero is negative coverage | Down |
-| `wikipedia-views` | Views of the article by readers, as a share of all reader views of the English Wikipedia | Up |
+| `news-tone` | Median of GDELT's average tone for the country's events. Zero is neutral, and coverage below zero is negative | Down |
+| `wikipedia-views` | Views of the article, as a share of all views of the English Wikipedia, both without known bots | Up |
 | `heat-detections` | Number of detections in the country | Up |
 | `uk-advice-updates` | Number of updates | Up |
 | `us-advisory-level` | Level from 1 to 4 | Up |
 
-From 1 April 2013 a GDELT day is the day on which GDELT added the event. Before then it is the day of the event.
+Shares are fractions from 0 to 1. From 1 April 2013 a GDELT day is the day on which GDELT added the event. Before then it
+is the day of the event.
 
 ## Rules for a reading
 
@@ -62,8 +63,9 @@ From 1 April 2013 a GDELT day is the day on which GDELT added the event. Before 
 - **Levels** (news and Wikipedia). A reading is `up` when the median read is at least 1.25 times the comparison median
   and above the third quartile. It is `down` when 1.25 times the median read does not exceed the comparison median, and
   the median read is below the first quartile.
-- **Counts** (heat detections and UK updates). One period's daily rate must be at least 1.5 times the other's. The two
-  periods need at least four events together, and an exact binomial probability of 0.10 or less.
+- **Counts** (heat detections and UK updates). One period's daily rate must be at least 1.5 times the other's, and the two
+  periods need at least four events together. If the rate had been the same in both, the chance of a split at least that
+  uneven must be 0.10 or less (exact binomial).
 - **US advisory.** A reading is `up` when a day in the period read shows a higher level than the last level seen in the
   comparison period. It is `down` when no day is higher and one is lower.
 

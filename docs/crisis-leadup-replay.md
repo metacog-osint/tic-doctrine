@@ -121,11 +121,11 @@ too coarse for either.
 
 The folder [`crisis-leadup/`](crisis-leadup/README.md) holds the derived readings for all 108 windows, with their sources,
 terms and dates. The script [`tools/crisis_replay.py`](../tools/crisis_replay.py) works out each reading again from its
-numbers and rebuilds the two tables above. It also draws [the chart](crisis-leadup/crises-and-controls.svg).
+numbers and rebuilds the two results tables above. It also draws [the chart](crisis-leadup/crises-and-controls.svg).
 
 Two rows of the results table cannot be rebuilt from the folder. The OONI readings are not published here, because OONI's
 licence asks that adapted data carry the same licence, and this repository carries another one. The routed address blocks
-were not read, so they have no readings.
+were not read for this note, so they have no readings.
 
 **Correction, 30 Dec 2026.** The alarm over Ukraine in spring 2021 was first read on data for Russia. The plan named
 Ukraine, and the alarm is now read on data for Ukraine. At the days scale, news share rises before 2 of the 4 alarms
