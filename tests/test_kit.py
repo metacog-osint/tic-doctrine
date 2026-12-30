@@ -352,6 +352,29 @@ class Linter(unittest.TestCase):
         self.assertEqual(rep["items"], len(GOOD["features"]))
         self.assertFalse(any(v["error"] for v in rep["standards"].values()), rep)
 
+    def test_errors_are_listed_first_and_never_hidden_by_warnings(self):
+        import contextlib
+        import io
+        feed = {**GOOD, "features": []}
+        for i in range(30):                     # 30 items that warn, and the last one is also wrong
+            f = copy.deepcopy(GOOD["features"][0])
+            f["properties"]["id"] = f"p:a:{i}"
+            f["properties"].pop("coverage_fraction", None)
+            feed["features"].append(f)
+        feed["features"][-1]["properties"]["sources"][0]["url"] = "javascript:alert(1)"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "feed.geojson"
+            path.write_text(json.dumps(feed), encoding="utf-8")
+            rep = lint.lint_files([path])
+        got = rep["standards"]["sources"]
+        self.assertEqual((got["error"], got["warning"]), (1, 30))
+        self.assertIn("feed.geojson p:a:29: error: sources[0].url=", got["examples"][0])
+        self.assertEqual(len(got["examples"]), lint.MAX_EXAMPLES)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertFalse(lint.print_report(rep))
+        self.assertIn("(1 error, 30 warnings)\n         feed.geojson p:a:29: error: ", out.getvalue())
+
 
 class Geo(unittest.TestCase):
     def test_points_sit_inside_their_country(self):
@@ -427,6 +450,33 @@ class Geo(unittest.TestCase):
         ins, outs = bc.split([[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]], [2, 2, 4, 4])
         self.assertEqual(sorted(map(tuple, ins[:-1])), [(2, 2), (2, 4), (4, 2), (4, 4)])
         self.assertEqual(len(outs), 4)
+        # A country that bends around the box, with none of it inside, is not cut (Russia's mainland and Crimea).
+        around = [[30, 40], [40, 40], [40, 50], [30, 50], [30, 47], [38, 47], [38, 43], [30, 43], [30, 40]]
+        self.assertEqual(bc.move("RU", [around]), ([around], []))
+
+    def test_no_false_borders_where_an_area_was_moved(self):
+        """An area is cut out of a country along a box, and no edge may follow the box's lines beyond the box."""
+        from tic_doctrine import geo
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_countries as bc
+        outlines = json.loads(geo.FILE.read_text(encoding="utf-8"))["countries"]
+        false = []
+        for cc, _, (west, south, east, north), _ in bc.MOVES:
+            for ring in (r for c in outlines if c["cc"] == cc for r in c["rings"]):
+                for a, b in zip(ring, ring[1:]):
+                    for axis, lines, low, high in ((0, (west, east), south, north), (1, (south, north), west, east)):
+                        ends = sorted((a[1 - axis], b[1 - axis]))
+                        on_line = a[axis] == b[axis] and any(abs(a[axis] - line) < 0.01 for line in lines)
+                        if on_line and (ends[0] < low - 0.01 or ends[1] > high + 0.01):
+                            false.append((cc, a, b))
+        self.assertEqual(false, [])
+        longest = max(max(abs(a[0] - b[0]), abs(a[1] - b[1])) for c in outlines if c["cc"] == "RU"
+                      for r in c["rings"] for a, b in zip(r, r[1:]))
+        self.assertLess(longest, 5, "degrees, the longest edge in Russia's outline")
+        for name, lat, lon, want in (("Simferopol", 44.95, 34.10, "UA"), ("Rostov-on-Don", 47.23, 39.70, "RU"),
+                                     ("Krasnodar", 45.04, 38.98, "RU"), ("Smolensk", 54.78, 32.04, "RU"),
+                                     ("Vladivostok", 43.13, 131.92, "RU"), ("Astana", 51.17, 71.43, "KZ")):
+            self.assertEqual(geo.country_at(lat, lon), want, name)
 
     def test_iso_worldview(self):
         """Codes follow ISO 3166-1, not Natural Earth's de facto lines."""

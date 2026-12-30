@@ -204,6 +204,15 @@ one. `valid_until` and `data_as_of` join `published_at` as fields that change on
 content edits, not runs. Without the option a program's log is unchanged.
 
 
+**0.6.46 (30 Dec 2026): Russia's outline no longer carries false borders.** `geo/countries.json` held Russia's mainland
+cut into four parts, so a map that draws the outlines showed straight lines at 32.4 E, 44.3 N and 46.3 N. The builder
+cut every outline whose bounding box met the Crimea box. It now keeps an outline whole when none of it lies inside the
+box, and a test looks for edges along those lines. Country lookups change only within about a kilometre of the outline.
+Three other repairs come with it. A feed entry whose item has no visual now opens the item's `link`, or its first
+source with an address, instead of the program's home page. The linter lists errors first, up to 20 under each
+standard, so warnings no longer hide them. An item that ended and then came back under its `subject_id` no longer
+stays in the 7-day ended list while it is open.
+
 **0.6.45 (29 Dec 2026): the guard reads published output.** `python tic.py guard --output site` checks built pages,
 feeds and data files, by file or folder, and fails with the file and line when one carries a term kept out of output.
 It holds the terms as hashes and never prints one. A path that is not there, or an empty folder, fails as not checked.
