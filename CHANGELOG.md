@@ -8,7 +8,7 @@ The first version in this repository was 0.3.0, and versions before 0.4.0 have n
 by side on 18 and 19 November 2026 both carry the number 0.6.4. No version 0.6.16 was released, because that change was
 renumbered 0.6.19 before it reached `main`.
 
-## 0.6.52 (31 Dec 2026)
+## 0.6.52 (30 Dec 2026)
 
 **The kit says what its forecasts show, and how the suite uses ICD 203.** "Aligned with" could be read as a claim of
 compliance. The pages, `vocab/icd203.json` and the linter's report now say that the suite takes the directive's
