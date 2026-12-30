@@ -11,9 +11,9 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-42 corrections, newest first.
+47 corrections, newest first.
 
-## C-2026-042: Cordon, data
+## C-2026-047: Cordon, data
 
 Published 2026-12-28; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cordon/pull/91).
 
@@ -21,13 +21,53 @@ Published 2026-12-28; found 2026-12-28; fixed 2026-12-30. [Where](https://github
 - **What was wrong.** The burn is at Gazipur in Bangladesh. The notice's Q line gives a radius of 999 NM, and Cordon had named the country under the first point of that circle.
 - **The fix.** The country is now the one at the centre that the Q line gives, and the list says Bangladesh.
 
-## C-2026-041: Cordon, data
+## C-2026-046: Cordon, data
 
 Published 2026-12-15; found 2026-12-15; fixed 2026-12-30. [Where](https://github.com/metacog-osint/cordon/pull/91).
 
 - **What we published.** Cordon's list of notable NOTAMs marked three notices as enlarged on 15 December 2026, one of them B5387/26 in Mexico, and ten notices on 28 December.
 - **What was wrong.** Seven of the ten areas had not grown: B5387/26, A2229/26, A5941/26, B0141/26, B0142/26, B0143/26 and R3783/26. Each of these gave the same area and height limits as the notice it replaced. Cordon had compared the radius in the Q line, which changed in six of them, and the NOTAM service's ceiling field, which went from 010 to 999 in R3783/26.
 - **The fix.** The mark now needs a radius at least 2 NM larger and at least 1.5 times the area, or a ceiling at least 20 flight levels higher. Growth alone no longer puts a notice on the list when its cause is unknown, and all ten have left the list.
+
+## C-2026-045: Relief, method
+
+Published 2026-11-18; found 2026-12-07; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/77).
+
+- **What we published.** Relief marked countries and disasters as having unusually many ReliefWeb reports, 32 of them by 24 December 2026, with chances such as under 0.1% for Turkey.
+- **What was wrong.** The chances came from a Poisson model, which assumes that reports arrive independently. Weekly counts vary about 2.9 times as much as that model allows, so high counts looked rarer than they were.
+- **The fix.** Relief now uses a model that allows for bursts of reports, with the same 1% threshold. On the counts in its history log, 26 of the 32 would not have been marked.
+
+## C-2026-044: Relief, data
+
+Published 2026-12-23; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/74).
+
+- **What we published.** Relief gave the monthly change in retail food prices for Turkey and Egypt as a median across their markets.
+- **What was wrong.** WFP's recent prices for both countries are national averages, which Relief's method says it leaves out.
+- **The fix.** Relief now recognises these rows and leaves them out, so neither country has a food price item.
+
+## C-2026-043: Relief, data
+
+Published 2026-12-09; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/74).
+
+- **What we published.** Relief's map said that Djibouti, Egypt, Ethiopia, Jordan, Kenya, Libya, Tanzania and Turkey had no current UN-coordinated plan.
+- **What was wrong.** OCHA lists each of the eight in a regional plan for 2026. Those plans state what they require for the whole region only, and Relief had dropped them for that reason.
+- **The fix.** The map now hatches the eight countries, and the Plans section names their regional plans.
+
+## C-2026-042: Relief, data
+
+Published 2026-12-23; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/76).
+
+- **What we published.** Relief's page said that its list of ECDC outbreaks held every one updated in the last 12 months, and its history log recorded many of them as ended.
+- **What was wrong.** ECDC's site sometimes returned a short list with active events only. The page then showed as few as 10 events where the full list had about 54, and the log recorded events as ended and later as new when nothing about the outbreaks had changed.
+- **The fix.** Relief now keeps the last full list when it receives a short one, and the page says what the list covers. The log entries from 23 to 30 December 2026 stay as they were written.
+
+## C-2026-041: Relief, data
+
+Published 2026-12-15; found 2026-12-28; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/76).
+
+- **What we published.** Relief listed "WHO's Global Public Health Intelligence Activities – 2025" among WHO's outbreak notices, with "2025" as its place.
+- **What was wrong.** It is WHO's yearly report on its own surveillance work and does not report an outbreak.
+- **The fix.** Relief now leaves these yearly reports out of the outbreak list. Its archive keeps the record.
 
 ## C-2026-040: Noisefloor, data
 
