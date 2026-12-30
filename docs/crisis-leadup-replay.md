@@ -44,9 +44,10 @@ countries within reach, drawn by a fixed rule and not by hand. A control that he
 | Weeks | 38 to 11 days before | 122 to 39 days before |
 | Months | 128 to 39 days before | 493 to 129 days before |
 
-**What counts as a move.** A level has to change by at least a quarter and leave the middle half of its baseline. A count
-has to change by at least half, and by more than chance would explain (exact binomial p of 0.10 or less, at least four
-events). A travel advisory has to change level. Each indicator's expected direction was written down first.
+**What counts as a move.** A level has to rise by at least a quarter or fall by at least a fifth, and leave the middle half
+of its baseline. A count has to rise by at least half or fall by at least a third, and by more than chance would explain
+(exact binomial p of 0.10 or less, at least four events). A travel advisory has to change level. Each indicator's expected
+direction was written down first.
 
 **The test.** For each indicator and scale we took the share of crises that moved as expected, minus the share of their
 controls that did. We then asked how often that gap would appear if the crisis label were dealt at random among each case
@@ -55,7 +56,8 @@ corrected together (Benjamini-Hochberg, false discovery rate 0.10). A comparison
 without them counts as not passing.
 
 The cases, controls, indicators, scales and test were fixed in writing on 21 Nov 2026, before any series was opened. The
-plan was not publicly registered, and its author knew how every case ended.
+plan was not publicly registered, and its author knew how every case ended. [The plan and its
+date](#the-plan-and-its-date) says how far a reader can check this.
 
 ## Results
 
@@ -138,7 +140,7 @@ had also been rounded twice. Heat detections at days are 26% instead of 27%, and
 - **Small numbers.** If one control in ten moves by chance, a signal has to appear before about five of nine independent
   places to pass. A real but occasional signal would be missed.
 - **Missing pieces, counted as not passing.** Wikipedia readings before July 2015 are unread, which leaves out Ukraine 2014,
-  Tunisia and Egypt. Routed address blocks are unread. OONI reached 4 crises.
+  Tunisia and Egypt. Routed address blocks were not read for this version. OONI reached 4 crises.
 - **A ceiling on US advisories.** Iran and Afghanistan were already at the highest level, so no rise was possible. Israel had
   no single published level in 2023.
 - **News tone followed a looser rule.** The rule for levels multiplies by 1.25. Most tone baselines are below zero, where any
@@ -153,6 +155,68 @@ estimates sat close to the limit (0.0036 and 0.0075), so we calculated all 24 ex
 passes either way. Nor does anything pass if the exact values are corrected over only the 24 comparisons that could be read.
 The random-draw estimates would have passed two Wikipedia comparisons under that looser count, which is why the exact
 values are shown.
+
+## The plan and its date
+
+This section and the next were added on 30 Dec 2026.
+
+The plan is a file of 378 lines. [The copy published here](crisis-leadup/plan-2026-11-21.md) leaves out 13 of them. Those
+lines named a person, recorded an approval or a decision, or pointed to a private repository, tracker or file, and a
+note marks each gap. This is the SHA-256 of the full file, with LF line ends:
+
+`90dd38c157d7439a1490d8f4288d065639f734cb6755fdc90dadb893db5e4a97`
+
+The hash was recorded in a private tracker at 20:19 UTC on 21 Nov 2026. The study's working files show their first
+download at 21:00 UTC that day, and the full file still gave the same hash on 30 Dec 2026. The plan also says what its
+author had already seen from inside a case window. It was a code comment on how many ships a day passed through the Strait
+of Hormuz in late 2025, which falls in the months window for Iran 2026. That indicator was never tested.
+
+**What a reader can check.** This note can be compared with the copy. The hash also holds us to one text from the day it
+appears here. If the full file is published later, it must give this hash and match the copy outside the marked gaps.
+
+**What a reader cannot check.** Nothing here proves when the plan was written. A hash in a private tracker proves little
+to an outside reader until the full file or an independent timestamp is public. The full file would show which text the
+hash names. Only a timestamp made by someone else on 21 Nov 2026 would show the date, and we know of no public one. Until
+then the date, the order of events and the content of the removed lines rest on our word.
+
+## Departures from the plan
+
+We compared this note with the plan on 30 Dec 2026. Besides the exact p-values described above, we found these
+differences.
+
+**Fewer crises were read than the plan expected.** The unread data could still change the result. Of the 30 planned
+comparisons, 24 have a p-value. The four indicators of the test that are not in this table were read for all 11 crises,
+as planned.
+
+| Indicator | Crises the plan expected to read (days, weeks, months) | Crises read (days, weeks, months) |
+|---|---|---|
+| Wikipedia views of the country article | 11, 11, 11 | 8, 8, 8 |
+| Routed internet address blocks | 11, 11, 11 | not read for this version |
+| Internet interference tests (OONI) | 9, 9, 8 | 4, 4, 4 |
+| UK travel advice updates | 9, 8, 8 | 8, 8, 8 |
+| US travel advisory level | 8, 8, 8 | 7, 7, 7 |
+| Satellite heat detections | 11, 11, 11 | 10, 10, 11 |
+
+**Two planned indicators were dropped.** IODA's internet signals could not be reached when the study began. By 23 Nov 2026
+the daily counts of ships at chokepoints (IMF PortWatch) asked for an access token. Neither was among the 30 comparisons.
+
+**One indicator was read for the last 72 hours.** The plan listed five.
+
+**One alarm was read on the wrong country.** The plan places the spring 2021 alarm in Ukraine, and the text of 14 Dec 2026
+read it on data for Russia. The main test does not use the alarms.
+
+**Some results that the plan asked for are not in this note.** All of them were computed. The note leaves out the main test
+without Tunisia and Egypt, in which no comparison passes either. It also leaves out readings from other dates for four
+alarms and one election, moves against the expected direction, readings for the three elections, and most of the alarm
+counts.
+
+**The plan contradicts itself on the surprise cases.** Section 6 says that they are never pooled into the main test. The
+same section sets the test over 11 crises, and five of those are the surprise cases. The study used all 11. With the six
+named crises alone, no comparison passes either.
+
+**Two rules were settled after the plan was written.** The plan does not say when a US advisory level counts as raised, or
+how to count a comparison that could not be read. The study calls a level raised when any day in the window shows a higher
+level than the last day before it. A comparison that could not be read is treated as not passing.
 
 ## What it means for reading our sites
 
