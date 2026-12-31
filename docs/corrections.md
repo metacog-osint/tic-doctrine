@@ -11,7 +11,15 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-47 corrections, newest first.
+48 corrections, newest first.
+
+## C-2026-048: Relief, data
+
+Published 2026-12-29; found 2026-12-29; fixed 2026-12-30. [Where](https://github.com/metacog-osint/relief/pull/81).
+
+- **What we published.** Relief marked Mauritania's retail food prices as severe, with a median rise of 900% in November 2026.
+- **What was wrong.** In WFP's file 13 of 14 foods cost 9 to 12 times the month before, which is more likely a new unit or currency than a change in prices.
+- **The fix.** Relief now holds such a jump back in any country and gives no change.
 
 ## C-2026-047: Cordon, data
 
