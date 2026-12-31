@@ -11,7 +11,23 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-49 corrections, newest first.
+51 corrections, newest first.
+
+## C-2026-051: Vis, data
+
+Published 2026-11-24; found 2026-12-28; fixed 2026-12-31. [Where](https://github.com/metacog-osint/vis/pull/95).
+
+- **What we published.** Vis's public file of station observations gave a largest wind of 148.2 km/h at Addis Ababa on 19 November 2026.
+- **What was wrong.** The weather service that Vis reads had decoded 80 knots from a report with a malformed time group. The report itself says 5 knots. The decoded wind disagreed with the report's text in 15 of 13,952 stored reports, at Addis Ababa and Maracaibo.
+- **The fix.** Vis now reads the wind from the text of the report and counts a garbled wind as missing. The stored lines stay as they were written, and the method page names them. No published score changed.
+
+## C-2026-050: Vis, method
+
+Published 2026-11-08; found 2026-12-28; fixed 2026-12-31. [Where](https://github.com/metacog-osint/vis/pull/95).
+
+- **What we published.** Every forecast in Vis's feed said that nothing contradicted it, and carried the same two alternative explanations, both counted as rejected.
+- **What was wrong.** These were fixed values. One alternative named a gap of more than 35 percentage points between the two weather models as its sign, and nothing measured that gap. In the forecast of 30 December 2026 the models were 41 points apart for the item on Puerto Princesa and 51 points apart for the one on Pyongyang, and both items gave moderate confidence.
+- **The fix.** Vis now measures the gap. Above 35 points an item says that the models contradict each other, and its confidence is low. Each item's alternatives quote its own figures. No probability or colour changed.
 
 ## C-2026-049: Suite, method
 
