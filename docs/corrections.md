@@ -11,7 +11,135 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-51 corrections, newest first.
+67 corrections, newest first.
+
+## C-2026-067: Watchfloor, wording
+
+Published 2026-11-18; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** Watchfloor's Rising page gave a number of "independent origins", later "separate texts", behind each country's articles. For Cuba on 28 December 2026 it gave 7,206 for 7,514 articles.
+- **What was wrong.** The number counts links with different words in them, which overstates the number of texts. Copies whose links differ by one word count separately, and so does each link with no readable words, of which Cuba had 710. The number of separate reports is therefore lower.
+- **The fix.** The page now says that it counts differently worded links, and the feed says "at least" before the size of the largest group. No count changed.
+
+## C-2026-066: Watchfloor, wording
+
+Published 2026-10-31; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** Watchfloor's About and Sources pages said that some websites are left out of GDELT's articles, because they are not news or only copy it.
+- **What was wrong.** The list is applied to stories and to the story counts of zones and topics. The country and violence counts include those websites. On 28 December 2026 they supplied 1,414 of the 59,276 articles in the country counts, or 2.4%, and 14% of those for Greece.
+- **The fix.** The pages now say which counts the list applies to. No count changed.
+
+## C-2026-065: Watchfloor, wording
+
+Published 2026-11-15; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** Watchfloor's zone pages said that GDELT, its main source, "carries no wire services".
+- **What was wrong.** GDELT carries none of Reuters, AP and AFP, but it does carry some national news agencies. Its event files for 28 December 2026 hold links to Anadolu, EFE and Xinhua, among others.
+- **The fix.** The pages now name the three agencies that GDELT does not carry and say that it carries some national ones.
+
+## C-2026-064: Watchfloor, wording
+
+Published 2026-10-29; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** Watchfloor's Rising page headed its second list "elevated for weeks", and said that the list held countries with at least twice their usual level of the last 90 days.
+- **What was wrong.** The rule reads one day, so a country can be listed after a single high day. The page also did not say that a country needs at least 40 articles, or 15 that report violence, or that events dated more than two days before their file are skipped.
+- **The fix.** The heading is now "at twice the 90-day median or more", and the page states the one-day test, the minimum counts and the skipped events. The lists did not change.
+
+## C-2026-063: Watchfloor, data
+
+Published 2026-11-01; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** On four days from 31 October to 26 December 2026, Watchfloor showed a dash for a watch topic, and its feed said "no score yet". The topic was GPS jamming and counterspace on three of the days and undersea infrastructure on the other.
+- **What was wrong.** The days were complete and the topics had no stories, so the reading was 0. The missing zeros were also left out of the 28-day comparison for later days.
+- **The fix.** Those days now read 0 on the site and in the feed. New days record the zero and count it in later comparisons. Scores already stored were not recalculated.
+
+## C-2026-062: Watchfloor, wording
+
+Published 2026-10-29; found 2026-12-30; fixed 2026-12-31. [Where](https://github.com/metacog-osint/more-context/pull/74).
+
+- **What we published.** Watchfloor's map gave the number of violent events shown for a zone or for all zones, for example 400 for all zones on 28 December 2026.
+- **What was wrong.** The list behind the map stops at 400 events, and the page did not say so. For all zones on 28 December there were 1,973.
+- **The fix.** The map now gives both numbers and says that it shows the events with the most sources.
+
+## C-2026-061: Context, site
+
+Published 2026-12-30; found 2026-12-30; fixed 2026-12-31. [Where](https://context.theintelligence.company/shift-alerts).
+
+- **What we published.** Context's What changed page was blank from about 22:49 UTC on 30 December 2026 to about 04:27 UTC on 31 December.
+- **What was wrong.** The release that corrected the page's list of status changes left one list undefined while the earlier run was loading, and the page stopped with an error.
+- **The fix.** The missing list is defined, and a test runs the comparison in that state.
+
+## C-2026-060: Context, wording
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/regional).
+
+- **What we published.** Notes in Context's zone panel described the 24-hour tone difference as "Tone change vs 7-day average", and a coverage spike as more than 1.5 times a window's share of the last 48 hours.
+- **What was wrong.** The difference is the tone of the last 24 hours minus that of the last 48 hours. A spike is a story count at least 3.09 deviations above the same shift on the zone's past 14 days.
+- **The fix.** Both notes now describe the calculation that is used. No figure changed.
+
+## C-2026-059: Context, site
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/shift-alerts).
+
+- **What we published.** The What changed page listed the zones whose status had changed since the run before.
+- **What was wrong.** It listed a zone only when it began to read worsening or improving. For the run of 30 December 2026 at 00:15 UTC it did not list the changes of Ethiopia and Eritrea, from worsening to holding, or of Myanmar, from too few stories to holding.
+- **The fix.** The page now lists every change of status.
+
+## C-2026-058: Context, site
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/shift-alerts).
+
+- **What we published.** Context's What changed page offered coverage spikes for the last 24 hours and the last 7 days, and gave the number of zones with a spike in each.
+- **What was wrong.** The program tests the 12-hour shift only. Both of the other views always showed 0, because no test for them exists.
+- **The fix.** The page now shows spikes for the latest 12-hour shift only.
+
+## C-2026-057: Context, wording
+
+Published 2026-12-30; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/feeds/feed.json).
+
+- **What we published.** After the run of 30 December 2026 at 00:15 UTC, all 22 entries in Context's Atom and JSON feeds said "Last change: none".
+- **What was wrong.** Six zones had changed status since the run before it. That run was the first under a new version of the status rule, so the program did not compare the two, and it printed that as no change.
+- **The fix.** The first run under a new rule now states no last change, and the feeds no longer print "none".
+
+## C-2026-056: Context, data
+
+Published 2026-12-10; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/feeds/feed.json).
+
+- **What we published.** Context's Atom and JSON feeds gave each entry a publication time.
+- **What was wrong.** The time was the start of the 12-hour shift that the run measured, so every entry without a change of status was dated 12 hours before the run that made it. On 30 December 2026 all 22 entries read 29 December, 12:15 UTC, and the run was at 00:15 UTC on 30 December.
+- **The fix.** An entry now carries the time of the last change of status, or else the time of the run.
+
+## C-2026-055: Context, method
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-31. [Where](https://context.theintelligence.company/method).
+
+- **What we published.** Context's method page said that a zone reads worsening when its 7-day tone has fallen by 1 or more. In the run of 30 December 2026 at 00:15 UTC, India-Pakistan and DRC-Rwanda read worsening on that test alone.
+- **What was wrong.** The 7-day tone ended with the run before the one being judged, so it left out the newest shift. With that shift the falls are 0.95 and 0.92, which is under the limit, and 4 of 16 zones would have read worsening where the page said 6. In a replay of 886 stored zone-runs, 15 calls change.
+- **The fix.** The 7-day and 30-day tones now include the shift being judged, from the run of 31 December at 00:15 UTC. The rule is now same-shift-14d-4, and earlier calls keep the label of the rule that made them.
+
+## C-2026-054: Context, data
+
+Published 2026-12-15; found 2026-12-30; fixed 2026-12-31. [Where](https://context.theintelligence.company/).
+
+- **What we published.** Context gave each zone's article count for "the last 7 days" on 15 December 2026 or earlier, and until 30 December. For the run of 30 December at 00:15 UTC it gave 13,398 articles for Cuba and 51,842 for Ukraine.
+- **What was wrong.** The count left out the newest 12-hour shift and scaled the shifts before it up to a full week. The 14 shifts of that week hold 15,046 articles for Cuba and 52,984 for Ukraine.
+- **The fix.** The 7-day and 30-day counts now include the newest shift, from the run of 31 December at 00:15 UTC. Counts stored with earlier runs stay as they were published.
+
+## C-2026-053: Context, data
+
+Published 2026-12-17; found 2026-12-30; fixed 2026-12-30. [Where](https://context.theintelligence.company/weekly).
+
+- **What we published.** Context's weekly pages gave each zone's change in stories against the week before. On 30 December 2026 the page for Ukraine said "2% more than the week before".
+- **What was wrong.** The pages compared the totals of two weeks that held different numbers of runs, because the two runs of 16 December are missing. The average run on Ukraine had about 5% fewer stories than in the week before, so the direction was wrong. The page for Cuba said 676% more, where the average run had 620% more.
+- **The fix.** The change now compares stories per run, and each page gives the number of runs in both weeks. The method is now weekly-2.
+
+## C-2026-052: Context, method
+
+Published 2026-11-24; found 2026-12-28; fixed 2026-12-29. [Where](https://context.theintelligence.company/method).
+
+- **What we published.** Context's explanation of its terms said that a score of 3.09, the level at which its rule acts, "for normally spread values happens about once in 1,000 runs by chance".
+- **What was wrong.** That figure does not hold for these scores, because each one is compared with only 14 earlier values and news counts are uneven. From 27 November to 28 December 2026 the rule called a zone worsening on 130 of the 886 zone-runs it could test, or 14.7%, and 113 of those calls passed a test at 3.09.
+- **The fix.** The method page now says that 3.09 is a threshold and does not state a probability, and it gives the measured rate of worsening calls. This fix changed no status or score.
 
 ## C-2026-051: Vis, data
 
