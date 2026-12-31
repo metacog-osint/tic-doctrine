@@ -11,7 +11,15 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-48 corrections, newest first.
+49 corrections, newest first.
+
+## C-2026-049: Suite, method
+
+Published 2026-12-09; found 2026-12-30; fixed 2026-12-30. [Where](https://theintelligence.company/methods/#launch).
+
+- **What we published.** Launch's method card, in the doctrine kit from 9 December 2026 and on theintelligence.company from 16 December, said that the join of notices to launches "was right for 612 to 617 of 700 notices in its back-test".
+- **What was wrong.** The back-test has one result: 617 right, 10 wrong and 73 joined to no launch. Launch's method page gives 612 and 617 as the counts before and after a change to the rule, and the card read them as a range.
+- **The fix.** The card now says that the join was right for 617 of the 700 notices and wrong for 10, and that it joined 73 to no launch.
 
 ## C-2026-048: Relief, data
 
