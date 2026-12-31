@@ -5,3 +5,6 @@ Files in this repository with their own terms:
 
 - geo/   Country, subdivision and point files built from Natural Earth (public domain); each file's own "source" field
          says which Natural Earth dataset it comes from.
+- docs/crisis-leadup/
+         Readings derived from data of the GDELT Project, Wikimedia, NASA FIRMS, GOV.UK and the US State Department. The
+         README in that folder gives each source's terms and credit.
