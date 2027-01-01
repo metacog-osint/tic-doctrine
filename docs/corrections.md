@@ -11,7 +11,39 @@ Dates are UTC.
 [Verdict](https://verdict.theintelligence.company/), the suite's public forecast ledger, scores the forecasts registered there and keeps their
 corrections. They are not copied here.
 
-67 corrections, newest first.
+71 corrections, newest first.
+
+## C-2027-004: Verdict, wording
+
+Published 2026-11-19; found 2026-12-28; fixed 2027-01-01. [Where](https://github.com/metacog-osint/verdict#readme).
+
+- **What we published.** Verdict's README said that an evidence file is "Written with each resolution".
+- **What was wrong.** The files began on 19 November 2026 UTC. The eight resolutions made before that date have only the evidence link on their ledger line, and so does the forecast that was voided on 7 December 2026.
+- **The fix.** The README now gives the start date and says which lines have no file.
+
+## C-2027-003: Verdict, wording
+
+Published 2026-12-15; found 2026-12-30; fixed 2027-01-01. [Where](https://github.com/metacog-osint/verdict/pull/47).
+
+- **What we published.** Verdict's page said that two of COP's direction words were void "because too few days were read".
+- **What was wrong.** Every layer that was followed up had been read on all seven days. The two words were void because a logged correction of 27 November 2026 left their press layer out of the check, after Watchfloor had widened the count behind it.
+- **The fix.** The page now says that a layer that had moved could not be compared the next week. The count of two did not change.
+
+## C-2027-002: Verdict, data
+
+Published 2026-11-16; found 2026-12-30; fixed 2027-01-01. [Where](https://github.com/metacog-osint/verdict/pull/47).
+
+- **What we published.** On most days from 16 November 2026, the "Ledger updated" line on Verdict's page gave a date that was later than the newest ledger entry. From 8 to 28 December it gave dates up to 28 December, and the newest entry was from 7 December.
+- **What was wrong.** The line also took in the day on which an event was added to Verdict's calendar, which does not change the ledger.
+- **The fix.** The line now follows the forecasts, resolutions and clusters in the ledger alone. No ledger entry changed.
+
+## C-2027-001: Verdict, wording
+
+Published 2026-11-28; found 2026-12-30; fixed 2027-01-01. [Where](https://github.com/metacog-osint/verdict/pull/47).
+
+- **What we published.** From 28 November 2026, Verdict's page said that Vis's own figures "were built from a different copy of the stores, so they were not compared" with Verdict's scores of Vis's forecasts.
+- **What was wrong.** The check set Verdict's total of forecasts beside a Vis total that also counts its low ceiling and thunderstorm trials, so the two could not match. On the stores of 30 December 2026, both programs had 195,672 forecasts for the hazards that Verdict scores, and their figures agreed.
+- **The fix.** The check now counts forecasts by hazard. The page gives the real reason and says at how many scorings the two were compared. No score changed.
 
 ## C-2026-067: Watchfloor, wording
 
